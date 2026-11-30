@@ -63,6 +63,7 @@ const SCROLL_STEP = 8;
 export function BottomNav({ basePath, items }: { basePath: string; items: BottomNavItem[] }) {
   const pathname = usePathname();
   const [hidden, setHidden] = useState(false);
+  const crowded = items.length > 5;
   const lastY = useRef(0);
 
   useEffect(() => {
@@ -111,6 +112,8 @@ export function BottomNav({ basePath, items }: { basePath: string; items: Bottom
                   aria-current={active ? "page" : undefined}
                   className={cn(
                     "flex h-16 flex-col items-center justify-center gap-1 px-1 text-[11px] font-medium transition-colors",
+                    // Com 6 itens (profissional com "Meu plano") a letra e a margem diminuem para nenhum nome ser cortado.
+                    crowded && "px-0 text-[10px] tracking-tight",
                     active ? "font-semibold text-primary-ink" : "text-muted-foreground"
                   )}
                 >
