@@ -3,6 +3,7 @@
 import { createClient } from "@/lib/supabase/server";
 import { todayBR } from "@/lib/dates";
 import { getSoloStudentId } from "@/lib/team/solo";
+import { canHaveOwnPlan } from "@/lib/modules";
 import { getMyBodyData } from "@/lib/data/body-data";
 import { quotaMessage } from "@/lib/quota";
 import { revalidateModule } from "@/lib/actions/revalidate";
@@ -33,7 +34,7 @@ async function buildPlan(rawAnswers: unknown): Promise<Built> {
   if (!user) return { error: "Não autenticado." };
 
   const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();
-  if (profile?.role !== "standard") return { error: "O gerador de treino é só para o Usuário Padrão." };
+  if (!canHaveOwnPlan(profile?.role)) return { error: "O gerador de treino é só para o seu plano próprio." };
 
   const studentId = await getSoloStudentId();
   if (!studentId) return { error: "Não foi possível carregar o seu plano. Tente novamente." };

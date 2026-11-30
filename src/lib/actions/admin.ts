@@ -73,7 +73,9 @@ export async function deleteTrainer(trainerId: string) {
   const { count, error: countError } = await admin
     .from("students")
     .select("id", { count: "exact", head: true })
-    .eq("trainer_id", trainerId);
+    .eq("trainer_id", trainerId)
+    // O plano próprio do profissional não é aluno (e sai junto com a conta).
+    .neq("profile_id", trainerId);
 
   if (countError) return { error: "Não foi possível verificar os alunos deste profissional." };
   if (count && count > 0) {

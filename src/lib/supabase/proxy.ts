@@ -3,6 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import type { Database } from "@/lib/types/database.types";
 import { HOME_BY_KEY, HOME_HINT_COOKIE, ONBOARDING_PATH, homeKeyOf, roleHome } from "@/lib/auth/roles";
 import { SUPABASE_JWKS } from "@/lib/supabase/jwks";
+import { MODULES_PATH, needsModuleChoice } from "@/lib/modules";
 
 const TRAINER_HOME = "/dashboard";
 const STUDENT_HOME = "/aluno";
@@ -75,14 +76,19 @@ export async function updateSession(request: NextRequest) {
 
   const { data: profile } = await supabase
     .from("profiles")
-    .select("role, onboarded")
+    .select("role, onboarded, modules_chosen")
     .eq("id", userId)
     .single();
 
-  const home = profile?.onboarded === false ? ONBOARDING_PATH : roleHome(profile?.role);
+  const home =
+    profile?.onboarded === false
+      ? ONBOARDING_PATH
+      : needsModuleChoice(profile)
+        ? MODULES_PATH
+        : roleHome(profile?.role);
   const response = redirectTo(home, request, supabaseResponse);
-  // Só guarda a home definitiva; o perfil ainda não escolhido (onboarding) é consultado de novo.
-  if (profile && home !== ONBOARDING_PATH) {
+  // Só guarda a home definitiva; o primeiro acesso (perfil ou telas ainda não escolhidos) é consultado de novo.
+  if (profile && home !== ONBOARDING_PATH && home !== MODULES_PATH) {
     response.cookies.set(HOME_HINT_COOKIE, `${userId}|${home}`, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",

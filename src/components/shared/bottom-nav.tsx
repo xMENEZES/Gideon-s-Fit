@@ -7,6 +7,7 @@ import {
   BellRing,
   ChartNoAxesColumn,
   Dumbbell,
+  HeartPulse,
   LayoutTemplate,
   MessageSquareQuote,
   Trophy,
@@ -26,7 +27,8 @@ export type BottomNavIcon =
   | "alunos"
   | "modelos"
   | "mensagens"
-  | "alertas";
+  | "alertas"
+  | "plano";
 export type BottomNavItem = {
   href: string;
   label: string;
@@ -49,6 +51,7 @@ const ICONS: Record<BottomNavIcon, LucideIcon> = {
   modelos: LayoutTemplate,
   mensagens: MessageSquareQuote,
   alertas: BellRing,
+  plano: HeartPulse,
 };
 
 // Quanto a tela precisa rolar de uma vez para a barra reagir (ignora tremidas do dedo).

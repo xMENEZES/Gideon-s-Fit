@@ -16,7 +16,7 @@ Legenda: **A** = dá para automatizar ou checar no preview local; **C** = só no
 - [ ] **A** Login com Google continua funcionando e a sessão do login por e-mail vale em todas as áreas (profissional, aluno e usuário padrão), inclusive após recarregar.
 - [ ] **A** CAPTCHA: no login, no cadastro e no "esqueci a senha" o botão só libera depois do widget gerar o token (invisível na maior parte das vezes); depois de cada envio o botão espera um token novo; sem a chave do site (`NEXT_PUBLIC_TURNSTILE_SITE_KEY`) nada aparece e tudo funciona como antes; com a chave de teste que sempre barra, o erro "verificação de segurança" aparece e não conta tentativa; o login com Google segue sem CAPTCHA.
 - [ ] **A** Sair encerra a sessão (voltar a uma rota protegida pede login).
-- [ ] **A** Perfil (ícone de pessoa) abre em **Meus Dados**, com as opções em lista **Meus Dados** e **Informações da Conta**; `/conta` leva a Meus Dados (administrador: só Informações da Conta). Em Informações da Conta, a exclusão de conta pede a confirmação do e-mail (não excluir de verdade fora de conta de teste) e o aviso de descanso aparece para aluno e Usuário Padrão.
+- [ ] **A** Perfil (ícone de pessoa) abre em **Meus Dados**, com as opções em lista **Meus Dados**, **Configurações** e **Informações da Conta**; `/conta` leva a Meus Dados (administrador: só Informações da Conta). Em Informações da Conta, a exclusão de conta pede a confirmação do e-mail (não excluir de verdade fora de conta de teste) e o aviso de descanso aparece para aluno e Usuário Padrão.
 - [ ] **A** Meus Dados: salvar sem marcar o aceite não é possível (botão desabilitado); salvar com data de nascimento, altura (ex.: 175) e peso (ex.: `72,5`) mostra "Dados salvos" e, ao recarregar, os valores e "Aceite do uso dos dados registrado em..." (sem a caixa). Recusas com a mensagem certa: nascimento que dê menos de 18 anos ("só para maiores de 18 anos"), data inexistente, altura 99 ou 251, peso 29,9 ou 300,1, peso com duas casas. Altura e peso podem ficar em branco. "Apagar meus dados" confirma, apaga e volta a pedir o aceite. Cabe em 360 px nos dois temas.
 - [ ] **A** Meus Dados e o profissional: o aluno de time vê o aviso "Seu profissional pode ver estes dados"; o Usuário Padrão vê o aviso do time; o profissional não vê aviso. Na ficha do aluno (profissional) a aba **Dados** mostra nascimento (com a idade), altura, peso e a data da atualização, ou "ainda não informou"; ao o aluno sair do time, o profissional deixa de ver. Nenhum campo é editável pelo profissional.
 
@@ -25,8 +25,12 @@ Legenda: **A** = dá para automatizar ou checar no preview local; **C** = só no
 
 - [ ] **A** Margem lateral no celular (360 px): cartões, abas, listas e a barra do topo encostam a 12 px das bordas, sem rolagem horizontal, nos temas claro e escuro, nas telas do profissional, do aluno, do Usuário Padrão e em Minha conta; em tablet e computador (a partir de 640 px) o espaçamento segue como antes.
 
+- [ ] **A** Escolha de telas no primeiro acesso: conta nova de Usuário Padrão (e-mail e Google, depois de escolher o perfil) cai em "O que você quer usar?" com Treino e Dieta marcados e o aviso "Você pode mudar isso depois em Perfil > Configurações"; desmarcar as duas desabilita o botão; só Dieta abre direto na dieta e o menu não tem Treino. A tela não volta depois de escolher. Conta antiga (já existente antes da 0039) não vê a tela.
+- [ ] **A** Escolha de telas do profissional novo: título "Quer usar o app também para você?", texto deixando claro que é só para ele e não muda nada para os alunos; "nenhuma" é aceito e leva ao painel sem "Meu plano".
+- [ ] **A** Perfil > Configurações: Usuário Padrão liga e desliga Treino/Dieta (pelo menos uma), "Configurações salvas", o menu e o Status seguem a escolha e, ao religar, o treino/dieta montados continuam lá; acessar `/meu-plano/treino` com o Treino desligado leva à dieta. Aluno de time vê as telas "Ligada/Desligada" sem poder mudar, com o aviso do profissional. Administrador não tem Configurações.
+
 ## Usuário Padrão
-- [ ] **A** Abas Treino, Alimentar, Status e Time; a barra de baixo some ao rolar para baixo e volta ao rolar para cima.
+- [ ] **A** Abas Treino, Alimentar, Status e Time (Treino e Alimentar conforme a escolha de telas); a barra de baixo some ao rolar para baixo e volta ao rolar para cima.
 - [ ] **A** Registrar carga: valor simples, conjugado com o botão "+", séries preenchidas e em branco.
 - [ ] **A** Histórico de carga (toque em "X kg atual"): com 2 a 7 registros, cada ponto do gráfico tem a data (dd/mm) embaixo, sem rótulo escondido nem ponto cortado nas bordas; com mais de 7, mostra os 7 mais recentes e a nota; confira também em tela estreita (320 px) e no tema escuro.
 - [ ] **A** Registrar carga com equipamento: marcar halter, máquina, barra ou cross (tocar de novo desmarca; no celular os 4 botões ficam na mesma linha, sem cortar o texto), salvar sem escolher, e conferir que o próximo registro do mesmo exercício já vem com a última escolha e que o Status mostra o equipamento no fim da linha.
@@ -43,7 +47,7 @@ Legenda: **A** = dá para automatizar ou checar no preview local; **C** = só no
 ## Aluno do time
 - [ ] **A** Abas conforme o que o profissional liberou (treino e/ou alimentação), Status, Time.
 - [ ] **A** Ranking: a aba só aparece com o ranking ligado; aviso de participação, participar, ver a lista, sair.
-- [ ] **A** Sair do time devolve o plano próprio.
+- [ ] **A** Sair do time devolve o plano próprio, com as telas que a pessoa tinha escolhido antes de entrar.
 
 ## Profissional
 - [ ] **A** Alunos: lista, ficha de um aluno, treino e dieta do aluno, Status do aluno (somente leitura do descanso).
@@ -54,7 +58,8 @@ Legenda: **A** = dá para automatizar ou checar no preview local; **C** = só no
 - [ ] **A** Ranking: tela própria com o cartão do ranking (ligar e desligar), e a aba Ranking aparece ou some para os alunos.
 - [ ] **A** Ranking do profissional: com o ranking ligado e alunos participando, a "Classificação do mês" lista só os participantes, com posição, nome (apelido ou primeiro nome) e pontos batendo com a tela do aluno, mostra o aviso de quantos não participam, e some com o ranking desligado ou sem participantes; a tela do aluno segue igual.
 - [ ] **A** Menu do profissional: no celular fica embaixo (Alunos, Modelos, Mensagens, Ranking, Alertas) com as contagens em Alunos e Alertas, some ao rolar para baixo e volta ao rolar para cima; em tela larga os links ficam no topo.
-- [ ] **A** Alertas e solicitações de entrada (aprovar e recusar).
+- [ ] **A** Alertas e solicitações de entrada (aprovar e recusar). "Aprovar" abre a escolha das telas do aluno, já marcada com o que a pessoa usa (ou as duas); não aprova com as duas desmarcadas; o aluno entra só com as telas marcadas.
+- [ ] **A** Plano próprio do profissional: em Perfil > Configurações ligar Treino e/ou Dieta faz aparecer "Meu plano" (topo e barra de baixo); em "Meu plano" funcionam Treino, Alimentar, Status, Editar plano e Gerar meu treino, sem "Entrar no Time", e a barra de baixo tem o atalho Alunos; `/meu-plano/time` não abre. O profissional **não** aparece em "Meus alunos", nos Alertas (nem na contagem), no ranking do time nem no admin (contagem e lista de alunos; excluir o profissional não pede para remover alunos). Em Modelos > Aplicar aparece "Meu plano (você)" só no tipo que ele usa. Desligar as duas telas tira "Meu plano" e `/meu-plano` volta ao painel.
 
 ## Administrador
 - [ ] **A** `/admin` abre e convida profissional.
@@ -70,7 +75,7 @@ Legenda: **A** = dá para automatizar ou checar no preview local; **C** = só no
 - [ ] **A** Nenhum segredo, e-mail pessoal ou dado real nos arquivos alterados.
 
 - [ ] **A** Descanso opcional: em Editar exercício, esvaziar o campo "Descanso" e salvar tira o selo "Xs descanso" e o cronômetro do cartão; preencher (ex.: 90) devolve os dois; criar exercício à mão continua vindo com 60 preenchido; treino de aluno do profissional e modelos continuam iguais.
-- [ ] **A** Gerar meu treino (Usuário Padrão): aparece em "Editar plano" (botão e convite quando não há treino). Sem altura ou peso em Meus Dados, mostra o formulário com os três obrigatórios; com tudo preenchido, as 5 perguntas (só avança com resposta; "Nenhuma" nas dores), a prévia com dias, séries, repetições, cardio quando o objetivo pede e os avisos, **sem nenhum tempo de descanso**; "Gerar outra variação" muda o treino; "Voltar e ajustar" volta às perguntas; "Usar este treino" grava e leva ao Treino de hoje (com confirmação se já havia treino, que vai para o histórico, com as cargas). Cabe em 360 px nos dois temas. Aluno de time, profissional e administrador não veem o botão nem entram em `/meu-plano`.
+- [ ] **A** Gerar meu treino (Usuário Padrão): aparece em "Editar plano" (botão e convite quando não há treino). Sem altura ou peso em Meus Dados, mostra o formulário com os três obrigatórios; com tudo preenchido, as 5 perguntas (só avança com resposta; "Nenhuma" nas dores), a prévia com dias, séries, repetições, cardio quando o objetivo pede e os avisos, **sem nenhum tempo de descanso**; "Gerar outra variação" muda o treino; "Voltar e ajustar" volta às perguntas; "Usar este treino" grava e leva ao Treino de hoje (com confirmação se já havia treino, que vai para o histórico, com as cargas). Cabe em 360 px nos dois temas. Aluno de time e administrador não veem o botão nem entram em `/meu-plano`; o profissional só usa no "Meu plano" dele.
 - [ ] **A** O treino gerado funciona como qualquer outro: registrar carga, histórico, Status, editar e apagar exercício, e as observações do protocolo mostram os avisos.
 
 ## Banco (quando houver migração)

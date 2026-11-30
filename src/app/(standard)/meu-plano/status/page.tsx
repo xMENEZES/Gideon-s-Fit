@@ -1,4 +1,4 @@
-import { getSoloStudentId } from "@/lib/team/solo";
+import { getOwnPlan } from "@/lib/team/solo";
 import { StatusReport, type StatusSearchParams } from "@/components/shared/status-report";
 
 export default async function MeuStatusPage({
@@ -6,8 +6,8 @@ export default async function MeuStatusPage({
 }: {
   searchParams: Promise<StatusSearchParams>;
 }) {
-  const studentId = await getSoloStudentId();
-  if (!studentId) {
+  const plan = await getOwnPlan();
+  if (!plan) {
     return (
       <p className="py-12 text-center text-muted-foreground">
         Não foi possível carregar o seu status. Tente novamente.
@@ -15,11 +15,14 @@ export default async function MeuStatusPage({
     );
   }
 
+  // Só mostra o que a pessoa usa (Perfil > Configurações).
   return (
     <StatusReport
-      studentId={studentId}
+      studentId={plan.id}
       basePath="/meu-plano/status"
       searchParams={await searchParams}
+      showWorkout={plan.workout}
+      showDiet={plan.diet}
       canMarkRest
     />
   );

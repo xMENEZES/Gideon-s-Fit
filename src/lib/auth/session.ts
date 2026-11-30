@@ -18,7 +18,7 @@ export const getProfile = cache(async () => {
   const supabase = await createClient();
   const { data } = await supabase
     .from("profiles")
-    .select("role, full_name, onboarded")
+    .select("role, full_name, onboarded, modules_chosen")
     .eq("id", userId)
     .single();
   return data;

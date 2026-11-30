@@ -1,6 +1,7 @@
 import { cache } from "react";
 import { createClient } from "@/lib/supabase/server";
 import { getSessionUserId } from "@/lib/auth/session";
+import { getOwnPlan } from "@/lib/team/solo";
 import { Badge } from "@/components/ui/badge";
 
 // As bolinhas do menu do profissional são carregadas em segundo plano (dentro de um
@@ -27,11 +28,15 @@ const getAlertsCount = cache(async () => {
   const cutoff = cutoffDate.toISOString().slice(0, 10);
 
   const supabase = await createClient();
-  const { count } = await supabase
+  let query = supabase
     .from("protocols")
     .select("id", { count: "exact", head: true })
     .eq("is_active", true)
     .lte("end_date", cutoff);
+  // O plano próprio do profissional não é de aluno: não entra nos alertas.
+  const ownPlan = await getOwnPlan();
+  if (ownPlan) query = query.neq("student_id", ownPlan.id);
+  const { count } = await query;
   return count ?? 0;
 });
 

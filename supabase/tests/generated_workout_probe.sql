@@ -180,7 +180,7 @@ begin
   v_out := v_out || format('nao grava no plano de outra pessoa: %s | ', case when v_ok then 'ok' else 'FALHOU' end);
   reset role;
 
-  -- 6) Aluno de time e profissional não usam a função.
+  -- 6) Aluno de time não usa a função; o profissional não grava no plano de outra pessoa.
   perform set_config('request.jwt.claims', json_build_object('sub', v_stu, 'role', 'authenticated')::text, true);
   set local role authenticated;
   begin
@@ -193,8 +193,9 @@ begin
   set local role authenticated;
   begin
     perform public.create_generated_workout(v_solo, current_date, current_date + 56, null, v_valid::jsonb); v_ok := false;
-  exception when others then v_ok := (sqlerrm = 'generated_workout_forbidden'); end;
-  v_out := v_out || format('profissional recusado: %s | ', case when v_ok then 'ok' else 'FALHOU' end);
+  -- Desde a 0039 o profissional pode gerar no plano próprio dele; no plano de outra pessoa continua recusado.
+  exception when others then v_ok := (sqlerrm in ('generated_workout_forbidden', 'generated_workout_student')); end;
+  v_out := v_out || format('profissional recusado no plano de outra pessoa: %s | ', case when v_ok then 'ok' else 'FALHOU' end);
   reset role;
 
   -- 7) Sem login (anon) a função nem executa.

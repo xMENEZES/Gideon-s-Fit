@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AlertTriangle, User } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
+import { getOwnPlan } from "@/lib/team/solo";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
@@ -22,12 +23,16 @@ export default async function AlertasPage() {
   cutoffDate.setDate(cutoffDate.getDate() + 7);
   const cutoff = cutoffDate.toISOString().slice(0, 10);
 
-  const { data: alerts } = await supabase
+  let query = supabase
     .from("protocols")
     .select("id, type, end_date, students(id, nickname, profiles!students_profile_id_fkey(full_name))")
     .eq("is_active", true)
     .lte("end_date", cutoff)
     .order("end_date", { ascending: true });
+  // O plano próprio do profissional não é de aluno: não entra nos alertas.
+  const ownPlan = await getOwnPlan();
+  if (ownPlan) query = query.neq("student_id", ownPlan.id);
+  const { data: alerts } = await query;
 
   return (
     <div className="flex flex-col gap-6">

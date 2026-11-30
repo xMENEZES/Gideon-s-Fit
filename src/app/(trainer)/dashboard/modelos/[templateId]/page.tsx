@@ -2,6 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
+import { getSessionUserId } from "@/lib/auth/session";
+import { toStudentOptions } from "@/lib/student-options";
 import { AddMealDialog } from "@/components/shared/add-meal-dialog";
 import { AddWorkoutDayDialog } from "@/components/shared/add-workout-day-dialog";
 import { ApplyProtocolDialog, type StudentOption } from "@/components/shared/apply-protocol-dialog";
@@ -28,7 +30,7 @@ export default async function ModeloPage({ params }: { params: Promise<{ templat
   const [{ data: students }, content] = await Promise.all([
     supabase
       .from("students")
-      .select("id, nickname, profiles!students_profile_id_fkey(full_name)")
+      .select("id, nickname, profile_id, has_workout, has_diet, profiles!students_profile_id_fkey(full_name)")
       .order("full_name", { referencedTable: "profiles" }),
     template.type === "workout"
       ? supabase
@@ -49,10 +51,8 @@ export default async function ModeloPage({ params }: { params: Promise<{ templat
           .order("sort_order", { referencedTable: "meal_options", ascending: true }),
   ]);
 
-  const studentOptions: StudentOption[] = (students ?? []).map((student) => ({
-    id: student.id,
-    name: student.nickname ?? student.profiles?.full_name ?? "Aluno",
-  }));
+  // Alunos do time e, quando ele usa a tela, o plano próprio do profissional ("Meu plano").
+  const studentOptions: StudentOption[] = toStudentOptions(students ?? [], (await getSessionUserId())!, template.type);
 
   return (
     <div className="flex flex-col gap-4">

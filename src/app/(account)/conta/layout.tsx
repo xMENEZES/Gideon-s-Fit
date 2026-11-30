@@ -12,9 +12,9 @@ const ROLE_LABEL: Record<string, string> = {
   standard: "Usuário Padrão",
 };
 
-// Perfil (antes "Minha conta"): duas opções em lista, "Meus Dados" (data de nascimento, altura e
-// peso) e "Informações da Conta" (aviso de descanso e exclusão). O administrador não treina, então
-// só tem "Informações da Conta".
+// Perfil (antes "Minha conta"): "Meus Dados" (data de nascimento, altura e peso), "Configurações"
+// (telas de Treino e/ou Dieta) e "Informações da Conta" (aviso de descanso e exclusão). O
+// administrador não treina, então só tem "Informações da Conta".
 export default async function ProfileLayout({ children }: { children: React.ReactNode }) {
   const profile = await getProfile();
   const userId = await getSessionUserId();
@@ -30,6 +30,7 @@ export default async function ProfileLayout({ children }: { children: React.Reac
 
   const tabs = [
     role !== "admin" && { href: "/dados", label: "Meus Dados" },
+    role !== "admin" && { href: "/configuracoes", label: "Configurações" },
     { href: "/informacoes", label: "Informações da Conta" },
   ].filter((tab): tab is { href: string; label: string } => Boolean(tab));
 

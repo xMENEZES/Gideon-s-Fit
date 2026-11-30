@@ -18,7 +18,9 @@ export default async function AdminPage() {
       const { count } = await admin
         .from("students")
         .select("id", { count: "exact", head: true })
-        .eq("trainer_id", trainer.id);
+        .eq("trainer_id", trainer.id)
+        // O plano próprio do profissional não é aluno.
+        .neq("profile_id", trainer.id);
       return { ...trainer, studentCount: count ?? 0 };
     })
   );
