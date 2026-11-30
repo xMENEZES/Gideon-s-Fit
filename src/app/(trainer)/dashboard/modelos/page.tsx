@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Dumbbell, LayoutTemplate, UtensilsCrossed } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
+import { getSessionUserId } from "@/lib/auth/session";
+import { toStudentOptions } from "@/lib/student-options";
 import type { ProtocolType } from "@/lib/types/database.types";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -10,6 +12,7 @@ import { NewTemplateDialog } from "@/components/shared/template-dialogs";
 
 export default async function ModelosPage() {
   const supabase = await createClient();
+  const userId = await getSessionUserId();
 
   const [{ data: templates }, { data: students }] = await Promise.all([
     supabase
@@ -19,14 +22,13 @@ export default async function ModelosPage() {
       .order("created_at", { ascending: false }),
     supabase
       .from("students")
-      .select("id, nickname, profiles!students_profile_id_fkey(full_name)")
+      .select("id, nickname, profile_id, has_workout, has_diet, profiles!students_profile_id_fkey(full_name)")
       .order("full_name", { referencedTable: "profiles" }),
   ]);
 
-  const studentOptions: StudentOption[] = (students ?? []).map((student) => ({
-    id: student.id,
-    name: student.nickname ?? student.profiles?.full_name ?? "Aluno",
-  }));
+  // Alunos do time e, quando ele usa a tela, o plano próprio do profissional ("Meu plano").
+  const workoutOptions: StudentOption[] = toStudentOptions(students ?? [], userId!, "workout");
+  const dietOptions: StudentOption[] = toStudentOptions(students ?? [], userId!, "diet");
 
   const workoutTemplates = (templates ?? []).filter((template) => template.type === "workout");
   const dietTemplates = (templates ?? []).filter((template) => template.type === "diet");
@@ -60,13 +62,13 @@ export default async function ModelosPage() {
             title="Protocolos de treino"
             icon={<Dumbbell className="size-4" />}
             templates={workoutTemplates}
-            students={studentOptions}
+            students={workoutOptions}
           />
           <TemplateSection
             title="Protocolos alimentares"
             icon={<UtensilsCrossed className="size-4" />}
             templates={dietTemplates}
-            students={studentOptions}
+            students={dietOptions}
           />
         </>
       )}

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { User } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { getSessionUserId } from "@/lib/auth/session";
+import { requesterModules } from "@/lib/team/requester-modules";
 import { Card, CardContent } from "@/components/ui/card";
 import { TeamCodeCard } from "@/components/shared/team-code-card";
 import { JoinRequestsList } from "@/components/shared/join-requests-list";
@@ -19,18 +20,23 @@ export default async function DashboardPage() {
     supabase
       .from("students")
       .select("id, nickname, email, profiles!students_profile_id_fkey(full_name)")
+      // O plano próprio do profissional (ele mesmo) não é aluno do time.
+      .neq("profile_id", userId!)
       .order("full_name", { referencedTable: "profiles" }),
     supabase.from("team_codes").select("code").eq("trainer_id", userId!).maybeSingle(),
     supabase
       .from("team_join_requests")
-      .select("id, profiles!team_join_requests_user_id_fkey(full_name, email)")
+      .select("id, user_id, profiles!team_join_requests_user_id_fkey(full_name, email)")
       .eq("trainer_id", userId!)
       .eq("status", "pending")
       .order("created_at", { ascending: true }),
   ]);
 
+  // Sugestão de telas na aprovação: as que a pessoa já usa no plano próprio dela.
+  const suggested = await requesterModules((requests ?? []).map((request) => request.user_id));
   const pendingRequests = (requests ?? []).map((request) => ({
     id: request.id,
+    modules: suggested.get(request.user_id) ?? { workout: true, diet: true },
     name: request.profiles?.full_name ?? "",
     email: request.profiles?.email ?? "",
   }));

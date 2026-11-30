@@ -251,7 +251,7 @@ export async function StatusReport({
   return (
     <div className="flex flex-col gap-6">
       <Suspense fallback={null}>
-        <AchievementsPanel studentId={studentId} />
+        <AchievementsPanel studentId={studentId} showWorkout={showWorkout} showDiet={showDiet} />
       </Suspense>
 
       <StatusExplorer

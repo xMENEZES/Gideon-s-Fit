@@ -2,7 +2,7 @@
 
 ## O que é
 
-Gerador que monta o treino do Usuário Padrão a partir de respostas. O código fica em `src/lib/workout-generator/` (classificação dos exercícios, regras e motor); a tela é o assistente **Gerar meu treino** (`/meu-plano/treino/gerar`): cinco perguntas, uma prévia com "Gerar outra variação" e a gravação do treino. Só para **maiores de 18 anos**.
+Gerador que monta o treino do plano próprio (Usuário Padrão e, desde a `0039`, o profissional que usa o app para si) a partir de respostas. O código fica em `src/lib/workout-generator/` (classificação dos exercícios, regras e motor); a tela é o assistente **Gerar meu treino** (`/meu-plano/treino/gerar`): cinco perguntas, uma prévia com "Gerar outra variação" e a gravação do treino. Só para **maiores de 18 anos**.
 
 O gerador é **determinístico** (mesmas respostas e mesma semente, mesmo treino) e feito de **regras**, não de IA: é gratuito, instantâneo, testável e os dados de saúde não saem do sistema.
 
@@ -30,12 +30,12 @@ O gerador é **determinístico** (mesmas respostas e mesma semente, mesmo treino
 
 ## A tela
 
-- **Quem vê:** só o Usuário Padrão, por "Gerar meu treino" na tela de montagem do treino (`/meu-plano/treino/editar`), no cabeçalho do protocolo e quando ainda não há treino.
+- **Quem vê:** quem tem plano próprio com Treino ligado (Usuário Padrão e profissional em "Meu plano"), por "Gerar meu treino" na tela de montagem do treino (`/meu-plano/treino/editar`), no cabeçalho do protocolo e quando ainda não há treino.
 - **Antes das perguntas:** precisa de nascimento, altura e peso de Meus Dados. Se faltar algo, a própria tela mostra o formulário de Meus Dados com os três obrigatórios. Menor de 18 anos vê o aviso de que o gerador é só para maiores.
 - **Perguntas:** já treinou e há quanto tempo (faixas), dias por semana (2 a 6), objetivo, onde treina e dores ou lesões. As respostas **não são guardadas** em tabela: só o treino gerado fica gravado; as observações do protocolo podem citar as articulações evitadas.
 - **Prévia:** mostra os dias, séries, repetições ou minutos e os avisos, sem gravar nada. "Gerar outra variação" muda a semente e pode ser repetido; "Voltar e ajustar" volta às perguntas.
 - **Usar este treino:** o servidor **refaz o treino** a partir das respostas e da semente (o gerador é determinístico) e chama a função `create_generated_workout` (migração `0038`), que grava protocolo, dias e exercícios numa transação. O treino ativo anterior vai para o histórico (com as cargas registradas), a dieta não é tocada, e o novo vale por 8 semanas. Se já havia treino com exercícios, a tela pede confirmação.
-- **Segurança:** o celular só envia respostas e semente, nunca o plano; o servidor lê nascimento, altura e peso do banco; a função só aceita Usuário Padrão e o plano próprio dele, e valida o formato de tudo (tamanhos, tipos, limites das cotas).
+- **Segurança:** o celular só envia respostas e semente, nunca o plano; o servidor lê nascimento, altura e peso do banco; a função só aceita Usuário Padrão ou profissional, e só no plano próprio da pessoa (o profissional nunca gera no plano de um aluno), e valida o formato de tudo (tamanhos, tipos, limites das cotas).
 
 ## Por que assim
 

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { addDays } from "@/lib/dates";
-import { computeStreaks, sealsToAward, type ScoreRow } from "@/lib/streaks";
+import { computeStreaks, sealsToAward, visibleSealLines, type ScoreRow } from "@/lib/streaks";
 
 const START = "2026-10-05"; // segunda-feira
 
@@ -142,5 +142,20 @@ describe("marcos e selos", () => {
 
   it("nada a premiar sem sequência", () => {
     expect(sealsToAward(computeStreaks(days("T-T"), day(2)), [])).toEqual([]);
+  });
+});
+
+describe("linhas de selo visíveis conforme as telas", () => {
+  it("as três com Treino e Dieta ligados", () => {
+    expect(visibleSealLines(true, true)).toEqual(["workout", "diet", "both"]);
+  });
+  it("só a do treino com a Dieta desligada", () => {
+    expect(visibleSealLines(true, false)).toEqual(["workout"]);
+  });
+  it("só a da dieta com o Treino desligado", () => {
+    expect(visibleSealLines(false, true)).toEqual(["diet"]);
+  });
+  it("nenhuma se as duas estiverem desligadas", () => {
+    expect(visibleSealLines(false, false)).toEqual([]);
   });
 });

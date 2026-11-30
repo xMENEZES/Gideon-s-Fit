@@ -1,0 +1,31 @@
+# Escolha de telas e plano próprio do profissional
+
+## O que é
+
+Cada pessoa escolhe quais telas usa **para si mesma**: **Treino** e/ou **Dieta**. A escolha é feita no primeiro acesso, na tela "O que você quer usar?" (`/escolher-telas`), e muda depois em **Perfil > Configurações** (`/conta/configuracoes`). O profissional também pode usar o app para o **próprio** treino e dieta, na área "Meu plano".
+
+## Regras
+
+- **Onde fica a escolha:** na linha do plano próprio (`students` com `trainer_id = profile_id`), nas colunas `has_workout`/`has_diet` que já existiam para os alunos de time. `profiles.modules_chosen` só marca se a pessoa já passou pela tela de escolha (migração `0039`).
+- **Quem vê a tela de escolha:** contas **novas** de Usuário Padrão e de profissional, logo depois de escolher o perfil. As contas que existiam antes da `0039` saíram marcadas como "já escolheu" e continuam como estavam (Usuário Padrão com as duas telas, profissional sem "Meu plano"). A tela mostra o aviso de que a escolha muda em Perfil > Configurações.
+- **Usuário Padrão:** precisa de pelo menos uma tela. O menu (Treino, Alimentar, Status, Time), a tela inicial e o Status (inclusive o cartão Conquistas, que só mostra as sequências das telas ligadas) seguem a escolha; quem usa só a Dieta abre direto na dieta. Status e Time sempre aparecem.
+- **Profissional:** a escolha é **só para ele**, não muda nada para os alunos. Pode escolher "nenhuma" (só acompanha os alunos). Com Treino ou Dieta ligados, ganha o item **"Meu plano"** no menu (no topo e na barra de baixo do celular, que com 6 itens usa letra um pouco menor para nenhum nome ser cortado) e usa as mesmas telas do Usuário Padrão em `/meu-plano`, sem "Entrar no Time"; no celular, a barra de baixo do "Meu plano" tem o atalho "Alunos". Também pode usar o gerador de treino (mesmas regras de 18 anos e Meus Dados) e aplicar os próprios modelos em si mesmo (opção "Meu plano (você)", só quando usa aquela tela).
+- **Aluno de time:** quem define é o profissional. Na **aprovação** da entrada no time, o profissional marca as telas do aluno, já preenchidas com o que a pessoa usa no plano próprio (ou as duas, se ela não tiver plano próprio); depois continua mudando na configuração do aluno. Em Perfil > Configurações o aluno só vê o que foi definido.
+- **Ao sair do time** a pessoa volta ao plano próprio, com a escolha que tinha antes (a linha do plano próprio não é apagada ao entrar no time).
+- **Desligar uma tela só a esconde:** protocolos, registros e históricos continuam guardados e voltam ao religar.
+- **O plano próprio do profissional nunca é aluno:** fica fora de "Meus alunos", dos alertas de vencimento, do ranking do time, da cota de 200 alunos e das contagens e da trava de exclusão no admin (todos filtram `profile_id <> trainer_id`). Os alunos não enxergam o plano próprio do profissional (RLS).
+
+## Por que assim
+
+- Reaproveitar `has_workout`/`has_diet` na linha do plano próprio evita uma segunda fonte da verdade e faz a volta ao plano próprio (ao sair do time) funcionar sem código extra.
+- A linha do plano próprio do profissional só nasce quando ele liga alguma tela: quem não usa não ganha nada no banco nem no menu.
+- `modules_chosen` e a criação da linha só mudam pelo servidor (service role): a pessoa não tem permissão de alterar essa coluna nem de inserir em `students`.
+
+## Limites e riscos
+
+- A tela de escolha só aparece uma vez; quem pular (fechando o app) volta a ela no próximo acesso.
+- Contas criadas entre a migração e a publicação do código também verão a tela (inofensivo).
+
+## Onde está
+
+`src/lib/modules.ts` (regras, testadas em `modules.test.ts`), `src/lib/actions/modules.ts`, `src/lib/team/solo.ts`, `src/lib/team/requester-modules.ts`, `src/lib/student-options.ts`, `src/app/(auth)/escolher-telas`, `src/app/(account)/conta/configuracoes`, `src/components/shared/modules-form.tsx`, `trainer-nav.tsx`, `join-requests-list.tsx` e os layouts de `(standard)` e `(trainer)`. Migração `0039_module_choice.sql` (teste: `supabase/tests/module_choice_probe.sql`).

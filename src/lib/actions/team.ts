@@ -5,6 +5,8 @@ import { revalidatePath } from "next/cache";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { quotaMessage } from "@/lib/quota";
 import { getProfile, getSessionUserId } from "@/lib/auth/session";
+import type { OwnModules } from "@/lib/modules";
+import { requesterModules } from "@/lib/team/requester-modules";
 
 // Sem 0/O/1/I para o código ser fácil de ler e digitar.
 const CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
@@ -124,9 +126,23 @@ export async function cancelJoinRequest(requestId: string) {
   return { success: true };
 }
 
-export async function decideJoinRequest(requestId: string, decision: "approve" | "reject") {
+// Na aprovação o profissional define as telas do aluno (`modules`); sem elas, valem as que a pessoa usa
+// no plano próprio dela (ou as duas, se ela não tiver plano próprio).
+export async function decideJoinRequest(
+  requestId: string,
+  decision: "approve" | "reject",
+  modules?: OwnModules
+) {
   const trainerId = await requireTrainer();
   if (!trainerId) return { error: "Apenas profissionais podem decidir solicitações." };
+  if (decision === "approve" && modules !== undefined) {
+    if (typeof modules?.workout !== "boolean" || typeof modules?.diet !== "boolean") {
+      return { error: "Escolha inválida." };
+    }
+    if (!modules.workout && !modules.diet) {
+      return { error: "Habilite pelo menos Prot. Treino ou Prot. Alimentar para o aluno" };
+    }
+  }
 
   const admin = createAdminClient();
   const { data: request } = await admin
@@ -168,12 +184,14 @@ export async function decideJoinRequest(requestId: string, decision: "approve" |
     return { error: "Essa pessoa já não pode entrar no time (ela já está em outro time)." };
   }
 
+  const teamModules =
+    modules ?? (await requesterModules([request.user_id])).get(request.user_id) ?? { workout: true, diet: true };
   const { error: insertError } = await admin.from("students").insert({
     trainer_id: trainerId,
     profile_id: request.user_id,
     email: requester.email,
-    has_workout: true,
-    has_diet: true,
+    has_workout: teamModules.workout,
+    has_diet: teamModules.diet,
   });
   if (insertError) {
     return { error: quotaMessage(insertError) ?? "Não foi possível adicionar a pessoa ao time." };

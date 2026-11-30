@@ -1,6 +1,6 @@
 import { createClient } from "@/lib/supabase/server";
 import { todayBR } from "@/lib/dates";
-import { MILESTONES, SEAL_LINES, computeStreaks } from "@/lib/streaks";
+import { MILESTONES, SEAL_LINES, computeStreaks, visibleSealLines } from "@/lib/streaks";
 import { SEAL_THEME, sealName } from "@/lib/seals";
 import type { SealLine } from "@/lib/types/database.types";
 import { SealBadge } from "@/components/shared/seal-badge";
@@ -13,8 +13,20 @@ function shortDate(iso: string) {
 
 // Sequências atuais e só os selos que a pessoa já conquistou (sem os bloqueados, para não
 // poluir a tela). Vale para o dono do plano e para o profissional do time (o RLS limita os
-// dados a quem pode ver aquele plano).
-export async function AchievementsPanel({ studentId }: { studentId: string }) {
+// dados a quem pode ver aquele plano). Só mostra as linhas das telas que a pessoa usa (sem Dieta, nada de
+// sequência de dieta nem de "treino + dieta").
+export async function AchievementsPanel({
+  studentId,
+  showWorkout = true,
+  showDiet = true,
+}: {
+  studentId: string;
+  showWorkout?: boolean;
+  showDiet?: boolean;
+}) {
+  const lines = visibleSealLines(showWorkout, showDiet);
+  if (!lines.length) return null;
+
   const supabase = await createClient();
   const [{ data: rows }, { data: earned }] = await Promise.all([
     supabase.from("daily_scores").select("score_date, workout_done, diet_done").eq("student_id", studentId),
@@ -33,7 +45,7 @@ export async function AchievementsPanel({ studentId }: { studentId: string }) {
   }
   for (const seal of earned ?? []) earnedOn.set(`${seal.line}:${seal.milestone}`, seal.earned_on);
 
-  const seals = SEAL_LINES.flatMap((line) =>
+  const seals = lines.flatMap((line) =>
     MILESTONES.filter((milestone) => earnedOn.has(`${line}:${milestone}`)).map((milestone) => ({
       line,
       milestone,
@@ -47,13 +59,15 @@ export async function AchievementsPanel({ studentId }: { studentId: string }) {
         <CardTitle>Conquistas</CardTitle>
         <CardDescription>
           {seals.length === 0
-            ? "Seu primeiro selo vem com 3 dias seguidos de treino ou de dieta."
+            ? `Seu primeiro selo vem com 3 dias seguidos de ${
+                showWorkout && showDiet ? "treino ou de dieta" : showWorkout ? "treino" : "dieta"
+              }.`
             : `${seals.length} ${seals.length === 1 ? "selo conquistado" : "selos conquistados"}`}
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         <div className="grid grid-cols-3 gap-2">
-          {SEAL_LINES.map((line: SealLine) => {
+          {lines.map((line: SealLine) => {
             const theme = SEAL_THEME[line];
             return (
               <div key={line} className="flex flex-col gap-0.5 rounded-lg border border-border px-2 py-2">

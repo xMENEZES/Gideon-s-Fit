@@ -20,6 +20,7 @@ export interface Database {
           full_name: string;
           email: string;
           onboarded: boolean;
+          modules_chosen: boolean;
           created_at: string;
         };
         Insert: {
@@ -28,6 +29,7 @@ export interface Database {
           full_name: string;
           email: string;
           onboarded?: boolean;
+          modules_chosen?: boolean;
           created_at?: string;
         };
         Update: Partial<{
@@ -35,6 +37,7 @@ export interface Database {
           full_name: string;
           email: string;
           onboarded: boolean;
+          modules_chosen: boolean;
         }>;
         Relationships: [];
       };

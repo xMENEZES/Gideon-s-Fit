@@ -6,14 +6,15 @@ import { todayBR } from "@/lib/dates";
 import { getMyBodyData } from "@/lib/data/body-data";
 import { loadActiveWorkout } from "@/lib/data/protocols";
 import { getSoloStudentId } from "@/lib/team/solo";
+import { getProfile } from "@/lib/auth/session";
 import { hasWorkoutContent } from "@/lib/today";
 import { BodyDataForm } from "@/components/shared/body-data-form";
 import { GeneratorWizard } from "@/components/shared/generator-wizard";
 
-// "Gerar meu treino": só para o Usuário Padrão (a área /meu-plano já é só dele). Precisa dos três dados
+// "Gerar meu treino": só no plano próprio (Usuário Padrão ou profissional que usa o app para si). Precisa dos três dados
 // de Meus Dados (nascimento, altura e peso) e de maioridade; se faltar algo, mostra o formulário.
 export default async function GerarTreinoPage() {
-  const studentId = await getSoloStudentId();
+  const [studentId, profile] = await Promise.all([getSoloStudentId(), getProfile()]);
   const body = await getMyBodyData();
 
   const header = (
@@ -53,7 +54,7 @@ export default async function GerarTreinoPage() {
         <BodyDataForm
           key={body?.updated_at ?? "novo"}
           requireMeasures
-          audience="standard"
+          audience={profile?.role === "trainer" ? "trainer" : "standard"}
           initial={
             body
               ? {

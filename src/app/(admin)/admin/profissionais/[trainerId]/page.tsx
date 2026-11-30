@@ -25,6 +25,8 @@ export default async function AdminTrainerStudentsPage({
     .from("students")
     .select("id, email, profiles!students_profile_id_fkey(full_name)")
     .eq("trainer_id", trainerId)
+    // O plano próprio do profissional não é aluno.
+    .neq("profile_id", trainerId)
     .order("full_name", { referencedTable: "profiles" });
 
   return (

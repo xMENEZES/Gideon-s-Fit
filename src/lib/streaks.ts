@@ -101,3 +101,12 @@ export function sealsToAward(streaks: Streaks, existing: EarnedSeal[]): SealToAw
   }
   return missing;
 }
+
+// Linhas de selo que fazem sentido para quem usa só parte das telas: com o Treino desligado não há
+// sequência de treino nem de "treino + dieta", e vice-versa. Os selos já conquistados continuam no banco;
+// só deixam de aparecer enquanto a tela estiver desligada.
+export function visibleSealLines(showWorkout: boolean, showDiet: boolean): SealLine[] {
+  return SEAL_LINES.filter((line) =>
+    line === "workout" ? showWorkout : line === "diet" ? showDiet : showWorkout && showDiet
+  );
+}

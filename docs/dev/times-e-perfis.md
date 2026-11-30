@@ -4,8 +4,8 @@
 
 | Perfil | O que faz |
 |---|---|
-| **Profissional** | Monta treino e protocolo alimentar dos alunos, usa modelos, edita as mensagens de incentivo, liga o ranking e aprova entradas no time. Cadastro livre, sem aprovação. |
-| **Usuário Padrão** (`standard`) | Plano próprio em `/meu-plano`: monta e treina o próprio protocolo. Pode pedir para entrar num time. |
+| **Profissional** | Monta treino e protocolo alimentar dos alunos, usa modelos, edita as mensagens de incentivo, liga o ranking e aprova entradas no time (escolhendo as telas do aluno). Pode também ter o próprio treino/dieta em "Meu plano" ([escolha-de-telas](escolha-de-telas.md)). Cadastro livre, sem aprovação. |
+| **Usuário Padrão** (`standard`) | Plano próprio em `/meu-plano`: monta e treina o próprio protocolo, com as telas que escolheu (Treino e/ou Dieta). Pode pedir para entrar num time. |
 | **Aluno do time** | Segue o protocolo montado pelo profissional, em `/aluno`. Registra carga e refeições. |
 | **Administrador** | Área `/admin`: convida profissionais. |
 
@@ -13,7 +13,7 @@ O cadastro é aberto (Google ou e-mail e senha). O **convite por e-mail de aluno
 
 ## Plano próprio
 
-Quem usa o plano próprio tem uma linha "solo" em `students` com `trainer_id = profile_id`. Assim, o plano próprio e o de aluno compartilham as mesmas tabelas e telas.
+Quem usa o plano próprio tem uma linha "solo" em `students` com `trainer_id = profile_id`. Assim, o plano próprio e o de aluno compartilham as mesmas tabelas e telas. O Usuário Padrão sempre tem essa linha; o profissional só quando liga Treino ou Dieta para si mesmo. Essa linha nunca conta como aluno (listas, alertas, ranking, cota e admin a ignoram).
 
 ## Entrar e sair do time
 
