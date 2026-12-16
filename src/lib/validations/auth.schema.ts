@@ -24,7 +24,7 @@ export const cadastroSchema = z
     confirmPassword: z.string(),
     acceptTerms: z
       .boolean()
-      .refine((value) => value === true, "Aceite a política de privacidade para continuar"),
+      .refine((value) => value === true, "Aceite os Termos de Uso e a Política de Privacidade para continuar"),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "As senhas não coincidem",

@@ -23,10 +23,9 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Mail } from "lucide-react";
-import { BrandMark } from "@/components/shared/brand-mark";
+import { EntradaShell } from "@/components/shared/entrada-shell";
 import { LastLoginTag } from "@/components/shared/last-login-tag";
 import { readLastLogin, saveLastLogin, type LoginMethod } from "@/lib/last-login";
-import { cn } from "@/lib/utils";
 
 // O valor só muda quando a pessoa entra (e sai desta tela), então não há o que observar.
 const noSubscription = () => () => {};
@@ -112,24 +111,7 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-dvh flex-col bg-background px-4">
-      {/* Metade de cima: a marca. Quando o formulário de e-mail abre, ela encolhe para dar espaço. */}
-      <div
-        className={cn(
-          "flex shrink-0 flex-col items-center justify-end gap-3 pb-8 pt-12 text-center",
-          emailOpen ? "min-h-0" : "min-h-[50dvh]"
-        )}
-      >
-        <BrandMark className="h-16 w-auto text-brand sm:h-20" />
-        <span className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-          Gideon&apos;s Fit
-        </span>
-        <p className="text-sm text-muted-foreground">Acesse sua conta</p>
-      </div>
-
-      {/* Metade de baixo: o bloco de login começa por volta do meio da tela. */}
-      <div className="flex flex-1 flex-col items-center pb-10">
-        <div className="flex w-full max-w-sm flex-col gap-3">
+    <EntradaShell subtitle="Acesse sua conta" compact={emailOpen}>
           <GoogleButton label="Continuar com Google" lastUsed={lastLogin === "google"} className="h-11" />
 
           <div className="relative">
@@ -195,18 +177,6 @@ export default function LoginPage() {
             </Link>
           </p>
 
-          {/* Logo abaixo do bloco de login. */}
-          <nav aria-label="Documentos" className="flex items-center justify-center gap-2 text-xs text-muted-foreground">
-            <Link href="/privacidade" className="hover:text-foreground hover:underline">
-              Política de Privacidade
-            </Link>
-            <span aria-hidden="true">·</span>
-            <Link href="/termos" className="hover:text-foreground hover:underline">
-              Termos de Uso
-            </Link>
-          </nav>
-        </div>
-      </div>
-    </div>
+    </EntradaShell>
   );
 }
