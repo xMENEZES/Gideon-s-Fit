@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   capitalize,
+  currentExerciseId,
   daysUntil,
   fullDate,
   hasDietContent,
@@ -107,5 +108,30 @@ describe("datas", () => {
     expect(daysUntil("2026-10-09", "2026-10-09")).toBe(0);
     expect(daysUntil("2026-10-07", "2026-10-09")).toBe(-2);
     expect(daysUntil("2026-11-01", "2026-10-31")).toBe(1);
+  });
+});
+
+describe("currentExerciseId (exercício da vez)", () => {
+  const ex = (id: string, ...dates: string[]) => ({ id, exercise_load_logs: dates.map((logged_at) => ({ logged_at })) });
+
+  it("é o primeiro sem registro hoje", () => {
+    expect(currentExerciseId([ex("a"), ex("b"), ex("c")], TODAY)).toBe("a");
+  });
+
+  it("depois de registrar o primeiro, passa para o próximo", () => {
+    expect(currentExerciseId([ex("a", TODAY), ex("b"), ex("c")], TODAY)).toBe("b");
+  });
+
+  it("registro de outro dia não conta", () => {
+    expect(currentExerciseId([ex("a", "2026-10-08"), ex("b")], TODAY)).toBe("a");
+  });
+
+  it("pula um exercício já feito no meio da lista", () => {
+    expect(currentExerciseId([ex("a", TODAY), ex("b", TODAY), ex("c"), ex("d", TODAY)], TODAY)).toBe("c");
+  });
+
+  it("nenhum quando tudo foi feito ou o dia está vazio", () => {
+    expect(currentExerciseId([ex("a", TODAY)], TODAY)).toBeNull();
+    expect(currentExerciseId([], TODAY)).toBeNull();
   });
 });

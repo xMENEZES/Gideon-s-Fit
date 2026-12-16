@@ -1,6 +1,7 @@
 "use client";
 
-import { Check } from "lucide-react";
+import { useEffect, useRef } from "react";
+import { Check, ChevronsRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { VideoEmbed } from "@/components/shared/video-embed";
 import { LoadHistoryDialog } from "@/components/shared/load-history-dialog";
@@ -14,6 +15,7 @@ import { deleteExercise } from "@/lib/actions/workouts";
 import { formatCardioAmount } from "@/lib/cardio";
 import { lastEquipment } from "@/lib/equipment";
 import type { ExerciseKind } from "@/lib/types/database.types";
+import { cn } from "@/lib/utils";
 
 export type ExerciseWithLogs = {
   id: string;
@@ -46,6 +48,7 @@ export function ExerciseCard({
   editable,
   canLog,
   today,
+  current = false,
 }: {
   exercise: ExerciseWithLogs;
   studentId: string;
@@ -55,7 +58,20 @@ export function ExerciseCard({
   canLog?: boolean;
   // Quando informado (telas diárias), mostra o selo "Registrado hoje" se houver registro nessa data.
   today?: string;
+  // Exercício da vez no treino do dia (o primeiro ainda sem registro hoje): fica em destaque.
+  current?: boolean;
 }) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const wasCurrent = useRef(current);
+  // Quando o destaque chega a este card depois de um registro (não na abertura da tela), rola até ele.
+  useEffect(() => {
+    if (current && !wasCurrent.current && cardRef.current) {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      cardRef.current.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
+    }
+    wasCurrent.current = current;
+  }, [current]);
+
   const logging = canLog ?? !editable;
   const isCardio = exercise.kind === "cardio";
   const loggedToday = !!today && exercise.exercise_load_logs.some((log) => log.logged_at === today);
@@ -66,11 +82,24 @@ export function ExerciseCard({
   const cardioLogs = exercise.exercise_load_logs.filter((log) => log.weight_kg == null);
 
   return (
-    <div className="flex flex-col gap-3 rounded-lg border border-border p-4">
+    <div
+      ref={cardRef}
+      aria-current={current ? "step" : undefined}
+      className={cn(
+        "flex scroll-mt-24 flex-col gap-3 rounded-lg border border-border p-4 transition-colors",
+        current && "border-primary-ink bg-accent/40 ring-2 ring-primary-ink/30"
+      )}
+    >
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
           <p className="font-medium">{exercise.name}</p>
           <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+            {current && (
+              <Badge className="gap-1 bg-primary-ink text-background">
+                <ChevronsRight className="size-3" />
+                Exercício da vez
+              </Badge>
+            )}
             {isCardio ? (
               <>
                 <Badge variant="outline">Cardio</Badge>
