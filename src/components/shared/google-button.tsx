@@ -3,6 +3,9 @@
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
+import { saveLastLogin } from "@/lib/last-login";
+import { LastLoginTag } from "@/components/shared/last-login-tag";
+import { cn } from "@/lib/utils";
 
 function GoogleIcon() {
   return (
@@ -31,10 +34,15 @@ export function GoogleButton({
   label = "Continuar com Google",
   profile,
   disabled = false,
+  lastUsed = false,
+  className,
 }: {
   label?: string;
   profile?: "trainer" | "standard";
   disabled?: boolean;
+  // Mostra o selo "Último acesso" (tela de login).
+  lastUsed?: boolean;
+  className?: string;
 }) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -42,6 +50,8 @@ export function GoogleButton({
   async function handleClick() {
     setPending(true);
     setError(null);
+    // Lembra neste aparelho que a última forma de acesso foi o Google (selo na tela de login).
+    saveLastLogin("google");
     const supabase = createClient();
     const query = profile ? `?perfil=${profile}` : "";
     const { error } = await supabase.auth.signInWithOAuth({
@@ -55,8 +65,9 @@ export function GoogleButton({
   }
 
   return (
-    <div className="flex flex-col gap-2">
-      <Button type="button" variant="outline" className="w-full" onClick={handleClick} disabled={pending || disabled}>
+    <div className="relative flex flex-col gap-2">
+      {lastUsed && <LastLoginTag />}
+      <Button type="button" variant="outline" className={cn("w-full", className)} onClick={handleClick} disabled={pending || disabled}>
         <GoogleIcon />
         {pending ? "Redirecionando..." : label}
       </Button>

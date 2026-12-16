@@ -6,7 +6,8 @@ Legenda: **A** = dá para automatizar ou checar no preview local; **C** = só no
 
 ## Público (sem login)
 - [ ] **A** `/` mostra a página de divulgação, com botões "Criar conta" e "Entrar".
-- [ ] **A** `/login`, `/cadastro`, `/esqueci-senha`, `/privacidade`, `/excluir-conta` e `/offline` abrem.
+- [ ] **A** `/login`, `/cadastro`, `/esqueci-senha`, `/privacidade`, `/termos`, `/excluir-conta` e `/offline` abrem.
+- [ ] **A** Tela de login (360 px e computador, nos dois temas): logo maior com o "G" em cima de "Gideon's Fit" na metade de cima; o bloco começa no meio da tela com "Continuar com Google" e "Entrar com e-mail"; tocar em "Entrar com e-mail" abre o formulário (e-mail, senha, "Esqueci minha senha", verificação anti-robô) e a logo sobe para dar espaço; logo abaixo do bloco ficam "Criar conta" e os links de Política de Privacidade e Termos de Uso. O selo "Último acesso" aparece no botão usado da última vez neste aparelho (Google ao tocar no botão do Google; e-mail depois de entrar por e-mail), continua depois de sair da conta e não aparece em aparelho/navegador novo.
 - [ ] **A** Rota protegida sem login (`/aluno/treino`, `/meu-plano/treino`, `/dashboard`, `/admin`, `/conta`) leva a `/login`.
 - [ ] **A** `/abrindo/<destino>` abre a tela de abertura e `/abrindo/xyz` dá 404.
 
