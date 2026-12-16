@@ -15,9 +15,12 @@ const MAX_POINTS = 7;
 export function LoadHistoryDialog({
   exerciseName,
   logs,
+  inPill = false,
 }: {
   exerciseName: string;
   logs: LoadLogPoint[];
+  // Dentro do balão da carga atual (junto com o lápis de edição): o gatilho não tem fundo próprio.
+  inPill?: boolean;
 }) {
   const sorted = [...logs].sort((a, b) => a.logged_at.localeCompare(b.logged_at));
   const lastLog = sorted.at(-1);
@@ -27,9 +30,17 @@ export function LoadHistoryDialog({
   return (
     <Dialog>
       <DialogTrigger
-        nativeButton={false}
+        nativeButton={inPill}
         render={
-          <Badge className="cursor-pointer hover:opacity-80" title="Ver histórico de carga" />
+          inPill ? (
+            <button
+              type="button"
+              className="flex h-full cursor-pointer items-center pl-2 pr-1.5 hover:bg-primary-foreground/15"
+              title="Ver histórico de carga"
+            />
+          ) : (
+            <Badge className="cursor-pointer hover:opacity-80" title="Ver histórico de carga" />
+          )
         }
       >
         {lastLog.weight_text ?? lastLog.weight_kg} kg atual

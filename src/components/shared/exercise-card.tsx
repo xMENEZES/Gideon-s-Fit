@@ -13,7 +13,8 @@ import { EditExerciseDialog } from "@/components/shared/edit-exercise-dialog";
 import { RestTimer } from "@/components/shared/rest-timer";
 import { deleteExercise } from "@/lib/actions/workouts";
 import { formatCardioAmount } from "@/lib/cardio";
-import { lastEquipment } from "@/lib/equipment";
+import { isLoadEquipment, lastEquipment } from "@/lib/equipment";
+import { latestLog } from "@/lib/load-log-edit";
 import type { ExerciseKind } from "@/lib/types/database.types";
 import { cn } from "@/lib/utils";
 
@@ -31,6 +32,11 @@ export type ExerciseWithLogs = {
   video_url: string | null;
   notes: string | null;
   exercise_load_logs: {
+    // Só a tela do dia busca o id e os detalhes: servem para editar e apagar o registro.
+    id?: string;
+    reps_done?: number | null;
+    reps_text?: string | null;
+    sets_done?: number | null;
     logged_at: string;
     weight_kg: number | null;
     weight_text?: string | null;
@@ -77,9 +83,10 @@ export function ExerciseCard({
   const loggedToday = !!today && exercise.exercise_load_logs.some((log) => log.logged_at === today);
 
   const strengthLogs = exercise.exercise_load_logs.flatMap((log) =>
-    log.weight_kg == null ? [] : [{ logged_at: log.logged_at, weight_kg: log.weight_kg, weight_text: log.weight_text ?? null }]
+    log.weight_kg == null ? [] : [{ ...log, weight_kg: log.weight_kg }]
   );
   const cardioLogs = exercise.exercise_load_logs.filter((log) => log.weight_kg == null);
+  const latestStrength = latestLog(strengthLogs);
 
   return (
     <div
@@ -128,7 +135,32 @@ export function ExerciseCard({
             {isCardio ? (
               <CardioHistoryDialog exerciseName={exercise.name} logs={cardioLogs} />
             ) : (
-              <LoadHistoryDialog exerciseName={exercise.name} logs={strengthLogs} />
+              logging && latestStrength?.id ? (
+              // Balão da carga atual com o lápis dentro: o valor abre o histórico e o lápis corrige (ou
+              // apaga) o registro mais recente. Só para quem treina.
+              <span className="inline-flex h-5 shrink-0 items-center overflow-hidden whitespace-nowrap rounded-4xl bg-primary text-xs font-medium text-primary-foreground">
+                <LoadHistoryDialog exerciseName={exercise.name} logs={strengthLogs} inPill />
+                {(
+                  <AddLoadLogDialog
+                    studentId={studentId}
+                    exerciseId={exercise.id}
+                    plannedSets={exercise.sets}
+                    editing={{
+                      logId: latestStrength.id,
+                      date: latestStrength.logged_at,
+                      weight: latestStrength.weight_text ?? String(latestStrength.weight_kg),
+                      reps:
+                        latestStrength.reps_text ??
+                        (latestStrength.reps_done != null ? String(latestStrength.reps_done) : ""),
+                      sets: latestStrength.sets_done ?? null,
+                      equipment: isLoadEquipment(latestStrength.equipment) ? latestStrength.equipment : null,
+                    }}
+                  />
+                )}
+              </span>
+              ) : (
+                <LoadHistoryDialog exerciseName={exercise.name} logs={strengthLogs} />
+              )
             )}
           </div>
         </div>
