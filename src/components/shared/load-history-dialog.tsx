@@ -15,6 +15,7 @@ import { deleteLoadLog } from "@/lib/actions/workouts";
 import { formatChartDate } from "@/lib/load-chart-data";
 import { describeWorkoutSet } from "@/lib/status";
 import { isLoadEquipment } from "@/lib/equipment";
+import { canChangeLog } from "@/lib/load-log-edit";
 
 const MAX_POINTS = 7;
 const MAX_ROWS = 10;
@@ -101,7 +102,8 @@ export function LoadHistoryDialog({
                     distance_km: null,
                   })}
                 </span>
-                {edit && log.id && (
+                {/* Só o último treino do exercício pode ser corrigido ou apagado; o resto é só consulta. */}
+                {edit && log.id && canChangeLog(log, sorted) && (
                   <span className="flex shrink-0 items-center">
                     <AddLoadLogDialog
                       studentId={edit.studentId}

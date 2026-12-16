@@ -5,6 +5,7 @@ import { revalidateModule } from "@/lib/actions/revalidate";
 import { quotaMessage } from "@/lib/quota";
 import { todayBR } from "@/lib/dates";
 import { parseLoadValue } from "@/lib/load-values";
+import { canChangeLog } from "@/lib/load-log-edit";
 import { awardSeals } from "@/lib/gamification/award";
 import { exerciseFields } from "@/lib/exercise-row";
 import {
@@ -180,6 +181,22 @@ export async function createLoadLog(
   return { success: true };
 }
 
+const ONLY_LAST_WORKOUT = "Só dá para alterar os registros do último treino deste exercício.";
+
+// O registro é do último treino daquele exercício (o dia mais recente com registro dele)? Só esses
+// podem ser corrigidos ou apagados; o histórico mais antigo fica só para consulta (regra em
+// src/lib/load-log-edit.ts, a mesma que a tela usa para mostrar o lápis e a lixeira).
+async function isFromLastWorkout(supabase: Client, log: { exercise_id: string; logged_at: string }) {
+  const { data: latest } = await supabase
+    .from("exercise_load_logs")
+    .select("logged_at")
+    .eq("exercise_id", log.exercise_id)
+    .order("logged_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  return canChangeLog(log, latest ? [latest] : []);
+}
+
 // Corrige um registro de carga já feito: carga, repetições, séries e equipamento. A data não muda
 // (o dia treinado, as sequências e os selos dependem dela). Só quem registrou consegue (regras de
 // acesso da migração 0040); para os demais a alteração simplesmente não acontece.
@@ -193,11 +210,12 @@ export async function updateLoadLog(studentId: string, logId: string, input: Loa
 
   const { data: log } = await supabase
     .from("exercise_load_logs")
-    .select("id, created_by, exercises(kind, sets)")
+    .select("id, created_by, exercise_id, logged_at, exercises(kind, sets)")
     .eq("id", logId)
     .maybeSingle();
   if (!log || log.created_by !== user.id) return { error: "Registro não encontrado." };
   if (log.exercises?.kind !== "strength") return { error: "Este registro é de cardio." };
+  if (!(await isFromLastWorkout(supabase, log))) return { error: ONLY_LAST_WORKOUT };
 
   const weight = parseLoadValue(parsed.data.weightKg, "weight");
   const reps = parsed.data.repsDone ? parseLoadValue(parsed.data.repsDone, "reps") : null;
@@ -222,11 +240,20 @@ export async function updateLoadLog(studentId: string, logId: string, input: Loa
 }
 
 // Apaga um registro de carga ou de cardio. O resultado do dia é recalculado pelo banco; os selos já
-// conquistados ficam. Só quem registrou consegue (regras de acesso da migração 0040).
+// conquistados ficam. Só quem registrou consegue (regras de acesso da migração 0040), e só os
+// registros do último treino daquele exercício.
 export async function deleteLoadLog(studentId: string, logId: string) {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return { error: "Não autenticado." };
+
+  const { data: log } = await supabase
+    .from("exercise_load_logs")
+    .select("id, created_by, exercise_id, logged_at")
+    .eq("id", logId)
+    .maybeSingle();
+  if (!log || log.created_by !== user.id) return { error: "Registro não encontrado." };
+  if (!(await isFromLastWorkout(supabase, log))) return { error: ONLY_LAST_WORKOUT };
 
   const { data: deleted, error } = await supabase
     .from("exercise_load_logs")
