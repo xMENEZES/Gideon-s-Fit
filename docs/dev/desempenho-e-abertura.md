@@ -21,6 +21,12 @@ O app tem de abrir rápido no celular, mesmo depois de parado (partida fria da f
 - **Regras de acesso rápidas.** As políticas das tabelas filhas usam funções `security definer` (`can_read_*`, `can_write_*`, migração `0021`), o que baixou as consultas aninhadas de cerca de 300 ms para cerca de 80 ms.
 - **Marcação otimista** das refeições (✓/✕): a tela muda na hora e o servidor confirma depois.
 
+## JavaScript da primeira tela
+
+- **Carregar sob demanda o que não aparece na abertura.** A biblioteca do gráfico de carga (recharts, ~110 KB compactado) só é baixada quando o histórico do exercício é aberto (`next/dynamic` em `load-history-dialog.tsx`). A validação dos formulários de registro (zod e o resolver, ~45 KB) só é carregada no primeiro envio (`lazyZodResolver` em `src/lib/lazy-zod-resolver.ts`), com as mesmas mensagens de erro. Os diálogos de montagem (novo exercício, editar exercício, editar dia) também são carregados à parte, porque o treino do dia nunca os mostra.
+- **Medida (16/12/2026, versão de produção local, tela de treino do aluno):** de 435 KB para 277 KB de JavaScript compactado (−36%); sem compressão, de 1,44 MB para 0,91 MB, que é o que o celular precisa processar ao abrir.
+- **Regra:** ao acrescentar uma biblioteca grande ou um diálogo que só aparece depois de um toque, carregar sob demanda. Para conferir, compilar (`next build`), rodar (`next start`) e somar os arquivos `/_next/static` que a página pede.
+
 ## Medidas
 
 A tela do aluno faz cerca de 7 consultas em paralelo. Sozinha leva cerca de 0,1 s; o comportamento sob muitos acessos simultâneos está em [TESTE_DE_CONCORRENCIA](../TESTE_DE_CONCORRENCIA.md). O que sobra de lentidão é a partida fria da função (cerca de 1,4 s) mais a primeira conexão ao banco.
