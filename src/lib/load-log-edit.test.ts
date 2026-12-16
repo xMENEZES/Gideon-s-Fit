@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { canChangeLog, lastLoggedDate } from "./load-log-edit";
+import { canChangeLog, lastLoggedDate, latestLog } from "./load-log-edit";
 
 const logs = [{ logged_at: "2026-11-03" }, { logged_at: "2026-11-10" }, { logged_at: "2026-11-07" }, { logged_at: "2026-11-10" }];
 
@@ -19,5 +19,21 @@ describe("registro que pode ser corrigido (último treino do exercício)", () =>
     const withToday = [...logs, { logged_at: "2026-12-16" }];
     expect(canChangeLog({ logged_at: "2026-12-16" }, withToday)).toBe(true);
     expect(canChangeLog({ logged_at: "2026-11-10" }, withToday)).toBe(false);
+  });
+});
+
+describe("registro que o lápis edita (o mais recente)", () => {
+  it("é o do dia mais recente e, no mesmo dia, o último criado", () => {
+    const list = [
+      { id: "a", logged_at: "2026-11-03", created_at: "2026-11-03T10:00:00Z" },
+      { id: "b", logged_at: "2026-11-10", created_at: "2026-11-10T10:00:00Z" },
+      { id: "c", logged_at: "2026-11-10", created_at: "2026-11-10T10:05:00Z" },
+      { id: "d", logged_at: "2026-11-07", created_at: "2026-11-07T10:00:00Z" },
+    ];
+    expect(latestLog(list)?.id).toBe("c");
+  });
+
+  it("nenhum sem registros", () => {
+    expect(latestLog([])).toBeNull();
   });
 });

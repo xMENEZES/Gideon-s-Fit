@@ -10,3 +10,19 @@ export function lastLoggedDate(logs: { logged_at: string }[]): string | null {
 export function canChangeLog(log: { logged_at: string }, logs: { logged_at: string }[]): boolean {
   return log.logged_at === lastLoggedDate(logs);
 }
+
+// O registro mais recente do exercício (o que aparece como "carga atual"): é o que o lápis edita.
+// No mesmo dia vale o último criado.
+export function latestLog<T extends { logged_at: string; created_at?: string | null }>(logs: T[]): T | null {
+  let latest: T | null = null;
+  for (const log of logs) {
+    if (
+      latest === null ||
+      log.logged_at > latest.logged_at ||
+      (log.logged_at === latest.logged_at && (log.created_at ?? "") > (latest.created_at ?? ""))
+    ) {
+      latest = log;
+    }
+  }
+  return latest;
+}
