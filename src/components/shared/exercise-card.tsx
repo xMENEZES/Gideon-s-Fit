@@ -29,6 +29,11 @@ export type ExerciseWithLogs = {
   video_url: string | null;
   notes: string | null;
   exercise_load_logs: {
+    // Só a tela do dia busca o id e os detalhes: servem para editar e apagar o registro.
+    id?: string;
+    reps_done?: number | null;
+    reps_text?: string | null;
+    sets_done?: number | null;
     logged_at: string;
     weight_kg: number | null;
     weight_text?: string | null;
@@ -61,7 +66,7 @@ export function ExerciseCard({
   const loggedToday = !!today && exercise.exercise_load_logs.some((log) => log.logged_at === today);
 
   const strengthLogs = exercise.exercise_load_logs.flatMap((log) =>
-    log.weight_kg == null ? [] : [{ logged_at: log.logged_at, weight_kg: log.weight_kg, weight_text: log.weight_text ?? null }]
+    log.weight_kg == null ? [] : [{ ...log, weight_kg: log.weight_kg }]
   );
   const cardioLogs = exercise.exercise_load_logs.filter((log) => log.weight_kg == null);
 
@@ -99,7 +104,12 @@ export function ExerciseCard({
             {isCardio ? (
               <CardioHistoryDialog exerciseName={exercise.name} logs={cardioLogs} />
             ) : (
-              <LoadHistoryDialog exerciseName={exercise.name} logs={strengthLogs} />
+              <LoadHistoryDialog
+                exerciseName={exercise.name}
+                logs={strengthLogs}
+                // Quem treina corrige e apaga os próprios registros pelo histórico.
+                edit={logging ? { studentId, exerciseId: exercise.id, plannedSets: exercise.sets } : undefined}
+              />
             )}
           </div>
         </div>

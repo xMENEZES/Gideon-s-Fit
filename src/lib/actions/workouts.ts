@@ -180,6 +180,66 @@ export async function createLoadLog(
   return { success: true };
 }
 
+// Corrige um registro de carga já feito: carga, repetições, séries e equipamento. A data não muda
+// (o dia treinado, as sequências e os selos dependem dela). Só quem registrou consegue (regras de
+// acesso da migração 0040); para os demais a alteração simplesmente não acontece.
+export async function updateLoadLog(studentId: string, logId: string, input: LoadLogInput) {
+  const parsed = loadLogSchema.safeParse(input);
+  if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Dados inválidos." };
+
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return { error: "Não autenticado." };
+
+  const { data: log } = await supabase
+    .from("exercise_load_logs")
+    .select("id, created_by, exercises(kind, sets)")
+    .eq("id", logId)
+    .maybeSingle();
+  if (!log || log.created_by !== user.id) return { error: "Registro não encontrado." };
+  if (log.exercises?.kind !== "strength") return { error: "Este registro é de cardio." };
+
+  const weight = parseLoadValue(parsed.data.weightKg, "weight");
+  const reps = parsed.data.repsDone ? parseLoadValue(parsed.data.repsDone, "reps") : null;
+  if (!weight) return { error: "Informe a carga em kg." };
+
+  const { data: updated, error } = await supabase
+    .from("exercise_load_logs")
+    .update({
+      weight_kg: weight.first,
+      weight_text: weight.text,
+      reps_done: reps?.first ?? null,
+      reps_text: reps?.text ?? null,
+      sets_done: parsed.data.setsDone ?? log.exercises?.sets ?? null,
+      equipment: parsed.data.equipment ?? null,
+    })
+    .eq("id", logId)
+    .select("id");
+  if (error || !updated?.length) return { error: "Não foi possível alterar o registro." };
+
+  revalidateModule(studentId, "treino");
+  return { success: true };
+}
+
+// Apaga um registro de carga ou de cardio. O resultado do dia é recalculado pelo banco; os selos já
+// conquistados ficam. Só quem registrou consegue (regras de acesso da migração 0040).
+export async function deleteLoadLog(studentId: string, logId: string) {
+  const supabase = await createClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return { error: "Não autenticado." };
+
+  const { data: deleted, error } = await supabase
+    .from("exercise_load_logs")
+    .delete()
+    .eq("id", logId)
+    .eq("created_by", user.id)
+    .select("id");
+  if (error || !deleted?.length) return { error: "Não foi possível apagar o registro." };
+
+  revalidateModule(studentId, "treino");
+  return { success: true };
+}
+
 // Sessão de cardio realizada (duração e/ou distância), no histórico do exercício.
 export async function createCardioLog(
   studentId: string,

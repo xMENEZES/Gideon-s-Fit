@@ -32,6 +32,7 @@ Legenda: **A** = dá para automatizar ou checar no preview local; **C** = só no
 ## Usuário Padrão
 - [ ] **A** Abas Treino, Alimentar, Status e Time (Treino e Alimentar conforme a escolha de telas); a barra de baixo some ao rolar para baixo e volta ao rolar para cima.
 - [ ] **A** Registrar carga: valor simples, conjugado com o botão "+", séries preenchidas e em branco.
+- [ ] **A** Editar e apagar registro: no histórico do exercício, a lista mostra os registros (mais recentes primeiro); o lápis abre o formulário com os valores do registro (carga com vírgula, conjugado, séries e equipamento) e "Salvar alteração" atualiza a lista, o gráfico e a "carga atual"; a lixeira pede confirmação e apaga; apagar o único registro do dia desfaz o dia treinado no Status. O profissional vê a lista sem lápis nem lixeira; os históricos de protocolos antigos também não têm.
 - [ ] **A** Histórico de carga (toque em "X kg atual"): com 2 a 7 registros, cada ponto do gráfico tem a data (dd/mm) embaixo, sem rótulo escondido nem ponto cortado nas bordas; com mais de 7, mostra os 7 mais recentes e a nota; confira também em tela estreita (320 px) e no tema escuro.
 - [ ] **A** Registrar carga com equipamento: marcar halter, máquina, barra ou cross (tocar de novo desmarca; no celular os 4 botões ficam na mesma linha, sem cortar o texto), salvar sem escolher, e conferir que o próximo registro do mesmo exercício já vem com a última escolha e que o Status mostra o equipamento no fim da linha.
 - [ ] **A** Cronômetro: iniciar, pausar, ajustar, reiniciar.

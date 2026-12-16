@@ -3,14 +3,15 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Plus, TrendingUp } from "lucide-react";
+import { Pencil, Plus, TrendingUp } from "lucide-react";
 import { toast } from "sonner";
 import {
   loadLogSchema,
   type LoadLogInput,
   type LoadLogFormInput,
 } from "@/lib/validations/workout.schema";
-import { createLoadLog } from "@/lib/actions/workouts";
+import { createLoadLog, updateLoadLog } from "@/lib/actions/workouts";
+import { formatChartDate } from "@/lib/load-chart-data";
 import { EQUIPMENT_OPTIONS, type LoadEquipment } from "@/lib/equipment";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -46,6 +47,7 @@ export function AddLoadLogDialog({
   exerciseId,
   plannedSets,
   defaultEquipment,
+  editing,
 }: {
   studentId: string;
   exerciseId: string;
@@ -53,9 +55,19 @@ export function AddLoadLogDialog({
   plannedSets?: number | null;
   // Última escolha de equipamento desse exercício: já vem marcada ao abrir.
   defaultEquipment?: LoadEquipment | null;
+  // Edição de um registro já feito (histórico): o formulário abre com os valores dele. A data não muda.
+  editing?: {
+    logId: string;
+    date: string;
+    weight: string;
+    reps: string;
+    sets: number | null;
+    equipment: LoadEquipment | null;
+  };
 }) {
   const [open, setOpen] = useState(false);
-  const [equipment, setEquipment] = useState<LoadEquipment | null>(defaultEquipment ?? null);
+  const initialEquipment = editing ? editing.equipment : (defaultEquipment ?? null);
+  const [equipment, setEquipment] = useState<LoadEquipment | null>(initialEquipment);
   const {
     register,
     handleSubmit,
@@ -76,7 +88,10 @@ export function AddLoadLogDialog({
   }
 
   async function onSubmit(values: LoadLogInput) {
-    const result = await createLoadLog(studentId, exerciseId, { ...values, equipment: equipment ?? undefined });
+    const payload = { ...values, equipment: equipment ?? undefined };
+    const result = editing
+      ? await updateLoadLog(studentId, editing.logId, payload)
+      : await createLoadLog(studentId, exerciseId, payload);
     if (result?.error) {
       toast.error(result.error);
       return;
@@ -87,19 +102,39 @@ export function AddLoadLogDialog({
 
   function onOpenChange(next: boolean) {
     // Ao abrir, volta para a última escolha salva (a tela já foi atualizada com o último registro).
-    if (next) setEquipment(defaultEquipment ?? null);
+    // Na edição, o formulário começa com os valores do registro (vírgula como separador decimal).
+    if (next) {
+      setEquipment(initialEquipment);
+      if (editing) {
+        reset({
+          weightKg: editing.weight.replace(/(\d)\.(\d)/g, "$1,$2"),
+          repsDone: editing.reps,
+          setsDone: editing.sets != null ? String(editing.sets) : "",
+        });
+      }
+    }
     setOpen(next);
   }
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogTrigger render={<Button variant="ghost" size="sm" />}>
-        <TrendingUp />
-        Registrar carga
-      </DialogTrigger>
+      {editing ? (
+        <DialogTrigger
+          render={<Button variant="ghost" size="icon-sm" className="text-muted-foreground" />}
+          aria-label={`Editar o registro de ${formatChartDate(editing.date)}`}
+          title="Editar registro"
+        >
+          <Pencil />
+        </DialogTrigger>
+      ) : (
+        <DialogTrigger render={<Button variant="ghost" size="sm" />}>
+          <TrendingUp />
+          Registrar carga
+        </DialogTrigger>
+      )}
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Registrar carga</DialogTitle>
+          <DialogTitle>{editing ? `Editar registro de ${formatChartDate(editing.date)}` : "Registrar carga"}</DialogTitle>
         </DialogHeader>
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
@@ -185,7 +220,7 @@ export function AddLoadLogDialog({
           </div>
           <DialogFooter>
             <Button type="submit" disabled={isSubmitting}>
-              {isSubmitting ? "Salvando..." : "Salvar"}
+              {isSubmitting ? "Salvando..." : editing ? "Salvar alteração" : "Salvar"}
             </Button>
           </DialogFooter>
         </form>
