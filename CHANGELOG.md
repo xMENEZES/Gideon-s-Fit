@@ -4,6 +4,18 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ## Não lançado
 
+## [1.10.0] - 2026-12-16
+
+Deploy em produção com a migração `0040_edit_load_logs.sql` (rodada antes do deploy; só acrescenta permissões; tag no commit `3dafe8b`).
+
+### Adicionado
+- **Exercício da vez**: no treino do dia, o primeiro exercício sem registro hoje fica em destaque; ao registrar a carga, o destaque passa ao próximo e a tela rola até ele.
+- **Peso no gráfico**: o histórico de carga mostra o peso de cada dia sobre o ponto ("42,5"; conjugado "10 + 15").
+- **Corrigir e apagar o último registro de carga**: lápis dentro do balão da carga atual, que abre a edição do registro mais recente do exercício (carga, repetições, séries e equipamento; a data não muda), com "Apagar registro" dentro da edição. Só o último treino de cada exercício pode ser alterado, só por quem registrou; o profissional continua só vendo. Exige a migração `0040_edit_load_logs.sql` (regras de acesso de edição e exclusão, conferência do tipo na edição e recálculo do dia ao apagar).
+
+### Alterado
+- **Status com tela desligada**: desligar Treino ou Dieta não esconde mais o histórico de quem já usou a tela (calendário, protocolos, sequências e selos). Quem nunca usou continua sem ver.
+
 ## [1.9.0] - 2026-11-30
 
 Deploy em produção com a migração `0039_module_choice.sql` (rodada antes do deploy; só acrescenta; tag no commit `864443c`). As contas que já existiam continuam como estavam: ninguém é parado na tela nova.
