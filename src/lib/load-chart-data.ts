@@ -12,6 +12,8 @@ export type LoadChartPoint = {
   date: string;
   carga: number;
   texto: string;
+  // Valor escrito sobre o ponto, no formato brasileiro ("42,5"; conjugado: "10 + 15").
+  rotulo: string;
 };
 
 const DATE_FORMAT = new Intl.DateTimeFormat("pt-BR", {
@@ -31,5 +33,15 @@ export function toChartData(logs: LoadChartLog[]): LoadChartPoint[] {
     date: formatChartDate(log.logged_at),
     carga: log.weight_kg,
     texto: log.weight_text ?? String(log.weight_kg),
+    rotulo: pointLabel(log),
   }));
+}
+
+const NUMBER_FORMAT = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 });
+
+// Peso mostrado sobre cada ponto do gráfico: número com vírgula; o conjugado mostra o texto todo.
+export function pointLabel(log: Pick<LoadChartLog, "weight_kg" | "weight_text">): string {
+  const text = log.weight_text?.trim();
+  if (text && text !== String(log.weight_kg)) return text.replace(/(\d)\.(\d)/g, "$1,$2");
+  return NUMBER_FORMAT.format(log.weight_kg);
 }

@@ -96,3 +96,12 @@ export function daysUntil(date: string, today: string): number {
   };
   return Math.round((toUtc(date) - toUtc(today)) / 86_400_000);
 }
+
+// Exercício "da vez" no treino do dia: o primeiro, na ordem do dia, que ainda não tem registro na data.
+// Ao registrar carga e repetições, o destaque passa para o próximo. Null quando todos já foram feitos.
+export function currentExerciseId(
+  exercises: { id: string; exercise_load_logs: { logged_at: string }[] }[],
+  today: string
+): string | null {
+  return exercises.find((exercise) => !exercise.exercise_load_logs.some((log) => log.logged_at === today))?.id ?? null;
+}
