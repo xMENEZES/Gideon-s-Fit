@@ -2,14 +2,10 @@
 
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { Pencil, Plus, Trash2, TrendingUp } from "lucide-react";
 import { toast } from "sonner";
-import {
-  loadLogSchema,
-  type LoadLogInput,
-  type LoadLogFormInput,
-} from "@/lib/validations/workout.schema";
+import type { LoadLogInput, LoadLogFormInput } from "@/lib/validations/workout.schema";
+import { lazyZodResolver } from "@/lib/lazy-zod-resolver";
 import { createLoadLog, deleteLoadLog, updateLoadLog } from "@/lib/actions/workouts";
 import { formatChartDate } from "@/lib/load-chart-data";
 import { EQUIPMENT_OPTIONS, type LoadEquipment } from "@/lib/equipment";
@@ -78,7 +74,10 @@ export function AddLoadLogDialog({
     setFocus,
     formState: { errors, isSubmitting },
   } = useForm<LoadLogFormInput, unknown, LoadLogInput>({
-    resolver: zodResolver(loadLogSchema),
+    // A validação (zod) só é carregada no primeiro envio: não pesa na abertura da tela de treino.
+    resolver: lazyZodResolver<LoadLogFormInput, LoadLogInput>(() =>
+      import("@/lib/validations/workout.schema").then((m) => m.loadLogSchema)
+    ),
   });
 
   function addValue(field: "weightKg" | "repsDone") {

@@ -9,7 +9,7 @@ import { AddLoadLogDialog } from "@/components/shared/add-load-log-dialog";
 import { AddCardioLogDialog } from "@/components/shared/add-cardio-log-dialog";
 import { CardioHistoryDialog } from "@/components/shared/cardio-history-dialog";
 import { ConfirmDeleteButton } from "@/components/shared/confirm-delete-button";
-import { EditExerciseDialog } from "@/components/shared/edit-exercise-dialog";
+import dynamic from "next/dynamic";
 import { RestTimer } from "@/components/shared/rest-timer";
 import { deleteExercise } from "@/lib/actions/workouts";
 import { formatCardioAmount } from "@/lib/cardio";
@@ -17,6 +17,11 @@ import { isLoadEquipment, lastEquipment } from "@/lib/equipment";
 import { latestLog } from "@/lib/load-log-edit";
 import type { ExerciseKind } from "@/lib/types/database.types";
 import { cn } from "@/lib/utils";
+
+// Diálogo de montagem: só aparece nas telas de edição. Carregado à parte, não pesa no treino do dia.
+const EditExerciseDialog = dynamic(() =>
+  import("@/components/shared/edit-exercise-dialog").then((m) => m.EditExerciseDialog)
+);
 
 export type ExerciseWithLogs = {
   id: string;

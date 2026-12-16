@@ -1,10 +1,16 @@
 "use client";
 
 import { Card, CardAction, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { AddExerciseDialog } from "@/components/shared/add-exercise-dialog";
+import dynamic from "next/dynamic";
 import { CARD_ACTIONS_CLASS } from "@/components/shared/card-actions";
 import { ConfirmDeleteButton } from "@/components/shared/confirm-delete-button";
-import { EditWorkoutDayDialog } from "@/components/shared/edit-workout-day-dialog";
+// Diálogos de montagem: só aparecem nas telas de edição. Carregados à parte, não pesam no treino do dia.
+const AddExerciseDialog = dynamic(() =>
+  import("@/components/shared/add-exercise-dialog").then((m) => m.AddExerciseDialog)
+);
+const EditWorkoutDayDialog = dynamic(() =>
+  import("@/components/shared/edit-workout-day-dialog").then((m) => m.EditWorkoutDayDialog)
+);
 import { ExerciseCard, type ExerciseWithLogs } from "@/components/shared/exercise-card";
 import { deleteWorkoutDay } from "@/lib/actions/workouts";
 import { currentExerciseId } from "@/lib/today";
