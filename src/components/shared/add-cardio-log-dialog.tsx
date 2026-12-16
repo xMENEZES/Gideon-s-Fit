@@ -2,14 +2,10 @@
 
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 import { TrendingUp } from "lucide-react";
 import { toast } from "sonner";
-import {
-  cardioLogSchema,
-  type CardioLogInput,
-  type CardioLogFormInput,
-} from "@/lib/validations/workout.schema";
+import type { CardioLogInput, CardioLogFormInput } from "@/lib/validations/workout.schema";
+import { lazyZodResolver } from "@/lib/lazy-zod-resolver";
 import { createCardioLog } from "@/lib/actions/workouts";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -38,7 +34,10 @@ export function AddCardioLogDialog({
     reset,
     formState: { errors, isSubmitting },
   } = useForm<CardioLogFormInput, unknown, CardioLogInput>({
-    resolver: zodResolver(cardioLogSchema),
+    // A validação (zod) só é carregada no primeiro envio: não pesa na abertura da tela de treino.
+    resolver: lazyZodResolver<CardioLogFormInput, CardioLogInput>(() =>
+      import("@/lib/validations/workout.schema").then((m) => m.cardioLogSchema)
+    ),
   });
 
   async function onSubmit(values: CardioLogInput) {

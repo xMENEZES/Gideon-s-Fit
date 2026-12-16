@@ -8,7 +8,15 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { LoadChart, type LoadLogPoint } from "@/components/shared/load-chart";
+import dynamic from "next/dynamic";
+import type { LoadLogPoint } from "@/components/shared/load-chart";
+
+// A biblioteca do gráfico é grande (~110 KB): só é carregada quando o histórico é aberto, não junto com
+// a tela de treino. O espaço do gráfico fica reservado enquanto ela chega.
+const LoadChart = dynamic(() => import("@/components/shared/load-chart").then((m) => m.LoadChart), {
+  ssr: false,
+  loading: () => <div className="h-40 w-full animate-pulse rounded-md bg-muted/40" aria-hidden="true" />,
+});
 
 const MAX_POINTS = 7;
 
