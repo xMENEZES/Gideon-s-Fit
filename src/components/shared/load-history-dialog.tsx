@@ -40,6 +40,7 @@ export function LoadHistoryDialog({
         </DialogHeader>
         {sorted.length > 1 ? (
           <>
+            <p className="-mt-2 text-xs text-muted-foreground">Carga em kg em cada dia treinado.</p>
             <LoadChart logs={recent} />
             {sorted.length > MAX_POINTS && (
               <p className="text-xs text-muted-foreground">

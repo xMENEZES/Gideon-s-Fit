@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatChartDate, toChartData } from "@/lib/load-chart-data";
+import { formatChartDate, pointLabel, toChartData } from "@/lib/load-chart-data";
 
 describe("formatChartDate", () => {
   it("mostra dia e mês, sem perder um dia por causa do fuso", () => {
@@ -31,5 +31,26 @@ describe("toChartData", () => {
 
   it("devolve lista vazia sem registros", () => {
     expect(toChartData([])).toEqual([]);
+  });
+});
+
+describe("pointLabel (peso escrito sobre o ponto)", () => {
+  it("usa vírgula e não mostra casas à toa", () => {
+    expect(pointLabel({ weight_kg: 42.5 })).toBe("42,5");
+    expect(pointLabel({ weight_kg: 40 })).toBe("40");
+    expect(pointLabel({ weight_kg: 12.25 })).toBe("12,25");
+  });
+
+  it("conjugado mostra o texto inteiro, com vírgula nos decimais", () => {
+    expect(pointLabel({ weight_kg: 10, weight_text: "10 + 15" })).toBe("10 + 15");
+    expect(pointLabel({ weight_kg: 10.5, weight_text: "10.5 + 12.5" })).toBe("10,5 + 12,5");
+  });
+
+  it("texto igual ao número cai no formato numérico", () => {
+    expect(pointLabel({ weight_kg: 12.5, weight_text: "12.5" })).toBe("12,5");
+  });
+
+  it("vem junto em cada ponto do gráfico", () => {
+    expect(toChartData([{ logged_at: "2026-11-01", weight_kg: 22.5 }])[0].rotulo).toBe("22,5");
   });
 });

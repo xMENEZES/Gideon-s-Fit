@@ -7,6 +7,7 @@ import { ConfirmDeleteButton } from "@/components/shared/confirm-delete-button";
 import { EditWorkoutDayDialog } from "@/components/shared/edit-workout-day-dialog";
 import { ExerciseCard, type ExerciseWithLogs } from "@/components/shared/exercise-card";
 import { deleteWorkoutDay } from "@/lib/actions/workouts";
+import { currentExerciseId } from "@/lib/today";
 
 export type WorkoutDayWithExercises = {
   id: string;
@@ -27,6 +28,9 @@ export function WorkoutDayCard({
   canLog?: boolean;
   today?: string;
 }) {
+  // Só no treino do dia (quem registra, sem edição): destaca o exercício da vez.
+  const currentId = today && !editable && (canLog ?? true) ? currentExerciseId(day.exercises, today) : null;
+
   return (
     <Card>
       <CardHeader>
@@ -54,6 +58,7 @@ export function WorkoutDayCard({
               editable={editable}
               canLog={canLog}
               today={today}
+              current={exercise.id === currentId}
             />
           ))
         )}

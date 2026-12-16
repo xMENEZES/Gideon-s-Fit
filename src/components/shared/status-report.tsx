@@ -96,13 +96,14 @@ export async function StatusReport({
   studentId,
   basePath,
   searchParams,
-  showWorkout = true,
-  showDiet = true,
+  showWorkout: workoutEnabled = true,
+  showDiet: dietEnabled = true,
   canMarkRest = false,
 }: {
   studentId: string;
   basePath: string;
   searchParams: StatusSearchParams;
+  // Telas ligadas. Uma tela desligada continua aparecendo se já tiver histórico (protocolos), só para consulta.
   showWorkout?: boolean;
   showDiet?: boolean;
   // Só a própria pessoa (aluno do time ou Usuário Padrão) marca dia de descanso; o profissional só vê.
@@ -120,6 +121,10 @@ export async function StatusReport({
   const periods = (data ?? []) as ProtocolPeriod[];
   const workoutPeriods = periods.filter((period) => period.type === "workout");
   const dietPeriods = periods.filter((period) => period.type === "diet");
+  // Tela desligada (Configurações ou pelo profissional): quem já usou continua vendo o histórico dela
+  // aqui, só para consulta. Quem nunca usou não vê a parte da tela desligada.
+  const showWorkout = workoutEnabled || workoutPeriods.length > 0;
+  const showDiet = dietEnabled || dietPeriods.length > 0;
 
   // Intervalo dos atalhos (?de=&ate=): vale para treino e alimentação e pode atravessar protocolos.
   const customRange =
