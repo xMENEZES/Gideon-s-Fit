@@ -4,6 +4,17 @@ import type { Database } from "@/lib/types/database.types";
 import { HOME_BY_KEY, HOME_HINT_COOKIE, ONBOARDING_PATH, homeKeyOf, roleHome } from "@/lib/auth/roles";
 import { SUPABASE_JWKS } from "@/lib/supabase/jwks";
 import { MODULES_PATH, needsModuleChoice } from "@/lib/modules";
+import { SESSION_COOKIE_OPTIONS } from "@/lib/supabase/cookie-options";
+import {
+  ACTIVITY_COOKIE,
+  ACTIVITY_COOKIE_MAX_AGE,
+  activityValue,
+  parseActivity,
+  sessionStartedAt,
+  sessionVerdict,
+  shouldTouchActivity,
+  type SessionEndReason,
+} from "@/lib/session-policy";
 
 const TRAINER_HOME = "/dashboard";
 const STUDENT_HOME = "/aluno";
@@ -23,6 +34,7 @@ export async function updateSession(request: NextRequest) {
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
+      cookieOptions: SESSION_COOKIE_OPTIONS,
       cookies: {
         getAll() {
           return request.cookies.getAll();
@@ -57,12 +69,52 @@ export async function updateSession(request: NextRequest) {
     return supabaseResponse;
   }
 
+  // Encerra a sessão neste aparelho e volta ao login com o motivo. Os cookies da sessão são apagados
+  // aqui mesmo se o Supabase não responder, para não haver redirecionamento em círculo.
+  const endSession = async (reason: SessionEndReason) => {
+    await supabase.auth.signOut({ scope: "local" }).catch(() => undefined);
+    const response = redirectTo(`/login?sessao=${reason}`, request, supabaseResponse);
+    for (const { name } of request.cookies.getAll()) {
+      if (name.startsWith("sb-") || name === HOME_HINT_COOKIE || name === ACTIVITY_COOKIE) {
+        response.cookies.set(name, "", { path: "/", maxAge: 0 });
+      }
+    }
+    return response;
+  };
+
+  // Sessão encerrada em outro lugar ("Sair de todos os aparelhos", troca de senha): o banco recusa o
+  // token e a página manda para cá. Confirma com o Supabase antes de sair, para que um link com esse
+  // parâmetro não derrube uma sessão válida.
+  if (pathname === "/login" && request.nextUrl.searchParams.get("sessao") === "encerrada") {
+    const { error } = await supabase.auth.getUser();
+    if (error) return endSession("encerrada");
+  }
+
+  // Tempo máximo de sessão e inatividade (src/lib/session-policy.ts).
+  const now = Date.now();
+  const lastActivity = parseActivity(request.cookies.get(ACTIVITY_COOKIE)?.value, userId);
+  const verdict = sessionVerdict({ startedAt: sessionStartedAt(claimsData?.claims), lastActivity, now });
+  if (verdict !== "ok") return endSession(verdict);
+  const touch = shouldTouchActivity(lastActivity, now);
+  const finish = (response: NextResponse) => {
+    if (touch) {
+      response.cookies.set(ACTIVITY_COOKIE, activityValue(userId, now), {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax",
+        path: "/",
+        maxAge: ACTIVITY_COOKIE_MAX_AGE,
+      });
+    }
+    return response;
+  };
+
   // Só precisa do papel para decidir a home de quem cai na raiz ou numa página
   // pública. As áreas protegidas validam o papel nos próprios layouts (e
   // redirecionam), então não gastamos uma consulta ao banco em cada navegação.
   const isAuthReturn = pathname.startsWith("/auth/");
   const needsHome = pathname === "/" || (isPublicPath && !isAuthReturn);
-  if (!needsHome) return supabaseResponse;
+  if (!needsHome) return finish(supabaseResponse);
 
   // Dica da home já descoberta (cookie): evita a ida ao banco no momento da abertura do app.
   // É só uma dica de navegação, sem valor de segurança: os layouts de cada área validam o papel.
@@ -71,7 +123,9 @@ export async function updateSession(request: NextRequest) {
     // Na abertura do app (raiz) mostra a tela estática de abertura, que responde na hora mesmo com
     // o servidor frio, e ela leva à home. Nas páginas públicas (login etc.) segue o redirect direto.
     const key = pathname === "/" ? homeKeyOf(hinted) : null;
-    return key ? rewriteTo(`/abrindo/${key}`, request, supabaseResponse) : redirectTo(hinted, request, supabaseResponse);
+    return finish(
+      key ? rewriteTo(`/abrindo/${key}`, request, supabaseResponse) : redirectTo(hinted, request, supabaseResponse)
+    );
   }
 
   const { data: profile } = await supabase
@@ -97,7 +151,7 @@ export async function updateSession(request: NextRequest) {
       maxAge: HOME_HINT_MAX_AGE,
     });
   }
-  return response;
+  return finish(response);
 }
 
 const HOME_HINT_MAX_AGE = 60 * 60 * 24 * 30;

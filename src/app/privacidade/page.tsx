@@ -6,7 +6,7 @@ export const metadata = {
 };
 
 const CONTACT_EMAIL = "gabrielprojects97@gmail.com";
-const UPDATED_AT = "16 de dezembro de 2026";
+const UPDATED_AT = "17 de dezembro de 2026";
 
 const sections: { title: string; body: React.ReactNode }[] = [
   {
@@ -54,7 +54,8 @@ const sections: { title: string; body: React.ReactNode }[] = [
           plano, e as observações dele podem citar as articulações que foram evitadas.
         </li>
         <li>
-          <strong>Dados técnicos essenciais:</strong> cookies de sessão para manter você conectado,
+          <strong>Dados técnicos essenciais:</strong> cookies de sessão para manter você conectado (e
+          encerrar a sessão por segurança após 90 dias ou 30 dias sem uso),
           a preferência de tema (claro/escuro) e, só no seu aparelho, a última forma de acesso usada
           (Google ou e-mail), para indicar o botão &quot;Último acesso&quot; na tela de login. Essa
           informação não é enviada para nós.

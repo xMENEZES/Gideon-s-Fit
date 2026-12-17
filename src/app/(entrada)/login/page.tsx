@@ -26,9 +26,13 @@ import { Mail } from "lucide-react";
 import { EntradaShell } from "@/components/shared/entrada-shell";
 import { LastLoginTag } from "@/components/shared/last-login-tag";
 import { readLastLogin, saveLastLogin, type LoginMethod } from "@/lib/last-login";
+import { SESSION_END_MESSAGES, parseSessionEndReason, type SessionEndReason } from "@/lib/session-policy";
 
 // O valor só muda quando a pessoa entra (e sai desta tela), então não há o que observar.
 const noSubscription = () => () => {};
+
+// Motivo de a sessão ter terminado (/login?sessao=...), lido do endereço depois de montar.
+const readSessionEnd = () => parseSessionEndReason(new URLSearchParams(window.location.search).get("sessao"));
 
 export default function LoginPage() {
   const router = useRouter();
@@ -41,6 +45,7 @@ export default function LoginPage() {
   const [emailOpen, setEmailOpen] = useState(false);
   // Selo "Último acesso": lido depois de montar (só existe no navegador, não no servidor).
   const lastLogin = useSyncExternalStore<LoginMethod | null>(noSubscription, readLastLogin, () => null);
+  const sessionEnd = useSyncExternalStore<SessionEndReason | null>(noSubscription, readSessionEnd, () => null);
   const {
     register,
     handleSubmit,
@@ -112,6 +117,12 @@ export default function LoginPage() {
 
   return (
     <EntradaShell subtitle="Acesse sua conta" compact={emailOpen}>
+          {sessionEnd && (
+            <Alert role="status">
+              <AlertDescription>{SESSION_END_MESSAGES[sessionEnd]}</AlertDescription>
+            </Alert>
+          )}
+
           <GoogleButton label="Continuar com Google" lastUsed={lastLogin === "google"} className="h-11" />
 
           <div className="relative">
