@@ -1,42 +1,74 @@
 import Link from "next/link";
+import { Check, User, Users, type LucideIcon } from "lucide-react";
 import { BrandMark } from "@/components/shared/brand-mark";
 import { Button } from "@/components/ui/button";
-import { FeatureCarousel } from "@/components/shared/feature-carousel";
+
+// Página de divulgação (quem abre o app sem login). Mostra em dois cartões o que cada uso oferece,
+// sem textos longos: "Uso Pessoal" (quem treina e/ou faz dieta por conta própria) e "Uso
+// Profissional" (personal trainer ou nutricionista com alunos). Só cita o que o app já tem.
+const USES: { icon: LucideIcon; title: string; items: string[] }[] = [
+  {
+    icon: User,
+    title: "Uso Pessoal",
+    items: ["Gere ou monte seu treino", "Registre cargas e veja sua evolução", "Dieta, Status e conquistas"],
+  },
+  {
+    icon: Users,
+    title: "Uso Profissional",
+    items: ["Treino e/ou dieta para cada aluno", "Acompanhe cargas e/ou refeições", "Ranking do time"],
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex min-h-dvh flex-1 flex-col items-center justify-between gap-6 bg-background px-6 py-6 text-center sm:py-8 short:gap-3 short:py-3 tiny:gap-2 tiny:py-2">
-      <header className="flex items-center gap-3 text-brand">
-        <BrandMark className="h-9 w-auto sm:h-11 short:h-7 tiny:h-6" />
-        <span className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl short:text-2xl tiny:text-xl">
-          Gideon&apos;s Fit
-        </span>
-      </header>
+    <div className="flex min-h-dvh flex-1 flex-col bg-background px-6 py-5 sm:py-8 short:py-3">
+      <div className="mx-auto flex w-full max-w-md flex-1 flex-col gap-8 md:max-w-3xl short:gap-4">
+        <header className="flex items-center gap-2.5">
+          <BrandMark className="h-7 w-auto text-brand sm:h-8" />
+          <span className="text-xl font-bold tracking-tight sm:text-2xl">Gideon&apos;s Fit</span>
+        </header>
 
-      <main className="flex w-full flex-col items-center gap-6 sm:gap-8 short:gap-3 tiny:gap-2">
-        <div className="flex max-w-2xl flex-col items-center gap-4 short:gap-2 tiny:gap-1.5">
-          <h1 className="text-3xl font-bold tracking-tight sm:text-5xl short:text-2xl tiny:text-xl">
-            Protocolos de treino e alimentar{" "}
-            <span className="text-primary-ink">em um só lugar</span>
+        <main className="flex flex-1 flex-col justify-center gap-6 short:gap-3">
+          {/* Duas linhas fixas; abaixo de 360 px a fonte diminui para a 1ª linha não quebrar. */}
+          <h1 className="text-center text-2xl font-bold leading-tight tracking-tight max-[359px]:text-xl sm:text-4xl md:text-5xl">
+            <span className="block">Seu treino e sua dieta</span>
+            <span className="block text-primary-ink">em um só app</span>
           </h1>
-          <p className="max-w-lg text-base text-muted-foreground sm:text-lg short:text-sm tiny:hidden">
-            Organize a sua rotina de treino e alimentação ou acompanhe seus alunos
-            com precisão. Tudo centralizado, sem planilhas e sem PDFs espalhados.
-          </p>
-          <div className="mt-1 flex gap-3">
-            <Button size="lg" nativeButton={false} render={<Link href="/cadastro" />}>
-              Criar conta
-            </Button>
-            <Button size="lg" variant="outline" nativeButton={false} render={<Link href="/login" />}>
+
+          <ul className="grid gap-3 md:grid-cols-2 md:gap-4" aria-label="O que o app oferece">
+            {USES.map((use) => (
+              <li key={use.title} className="rounded-xl border border-border bg-card p-4 short:p-3">
+                <div className="flex items-center gap-3">
+                  <span className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-primary-ink">
+                    <use.icon className="size-5" strokeWidth={1.75} aria-hidden="true" />
+                  </span>
+                  <h2 className="text-base font-semibold">{use.title}</h2>
+                </div>
+                <ul className="mt-3 flex flex-col gap-1.5 text-sm text-muted-foreground short:mt-2 short:gap-1">
+                  {use.items.map((item) => (
+                    <li key={item} className="flex items-start gap-2">
+                      <Check className="mt-0.5 size-4 shrink-0 text-primary-ink" aria-hidden="true" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </main>
+
+        <footer className="mx-auto flex w-full max-w-sm flex-col items-center gap-3">
+          <Button size="lg" className="h-12 w-full text-base" nativeButton={false} render={<Link href="/cadastro" />}>
+            Criar conta
+          </Button>
+          <p className="text-sm text-muted-foreground">
+            Já tem conta?{" "}
+            <Link href="/login" className="font-medium text-primary-ink underline-offset-4 hover:underline">
               Entrar
-            </Button>
-          </div>
-        </div>
-
-        <FeatureCarousel />
-      </main>
-
-      <div aria-hidden="true" />
+            </Link>
+          </p>
+        </footer>
+      </div>
     </div>
   );
 }
