@@ -15,7 +15,7 @@ function Row({ label, value }: { label: string; value: string }) {
 }
 
 // Dados corporais do aluno, somente leitura. Só chegam aqui os de alunos do time (RLS do banco);
-// quem altera ou apaga é o próprio aluno, em Perfil > Meus Dados.
+// quem altera ou apaga é o próprio aluno, em Configurações > Informações de Perfil.
 export default async function AlunoDadosPage({ params }: { params: Promise<{ studentId: string }> }) {
   const { studentId } = await params;
   const student = await getTrainerStudent(studentId);
@@ -29,7 +29,7 @@ export default async function AlunoDadosPage({ params }: { params: Promise<{ stu
       <CardHeader>
         <CardTitle>Dados do aluno</CardTitle>
         <CardDescription>
-          Informados pelo próprio aluno, em Perfil &gt; Meus Dados. Somente leitura.
+          Informados pelo próprio aluno, em Configurações &gt; Informações de Perfil. Somente leitura.
         </CardDescription>
       </CardHeader>
       <CardContent>

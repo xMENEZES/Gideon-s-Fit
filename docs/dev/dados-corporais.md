@@ -1,8 +1,8 @@
-# Dados corporais (Perfil > Meus Dados)
+# Dados corporais (Configurações > Informações de Perfil)
 
 ## O que é
 
-Cada pessoa pode informar a **data de nascimento**, a **altura** e o **peso** em **Perfil > Meus Dados**. O Perfil (antes "Minha conta") tem duas opções em lista: **Meus Dados** e **Informações da Conta** (aviso de descanso e exclusão da conta, o que a antiga tela já tinha). O administrador não treina e só tem "Informações da Conta". Os dados vão servir de base para o gerador de treino do Usuário Padrão (etapas seguintes; hoje só são guardados e mostrados).
+Cada pessoa pode informar a **data de nascimento**, a **altura** e o **peso** em **Configurações > Informações de Perfil**. O Perfil (antes "Minha conta") tem duas opções em lista: **Informações de Perfil** e **Permissões** (aviso de descanso e exclusão da conta, o que a antiga tela já tinha). O administrador não treina e só tem "Permissões". Os dados vão servir de base para o gerador de treino do Usuário Padrão (etapas seguintes; hoje só são guardados e mostrados).
 
 ## Regras
 
@@ -22,7 +22,7 @@ Cada pessoa pode informar a **data de nascimento**, a **altura** e o **peso** em
 
 - A tela mostra a idade, mas ela não é gravada.
 - Quem entra no time depois de aceitar fica visível ao profissional sem novo aviso além do texto do aceite.
-- Contas de menores já existentes não são afetadas: simplesmente não conseguem salvar Meus Dados.
+- Contas de menores já existentes não são afetadas: simplesmente não conseguem salvar Informações de Perfil.
 
 ## Onde está
 

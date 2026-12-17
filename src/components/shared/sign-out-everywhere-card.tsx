@@ -6,7 +6,7 @@ import { signOutEverywhere } from "@/lib/actions/auth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
-// Perfil > Informações da Conta: encerra a sessão em todos os aparelhos (inclusive este).
+// Configurações > Permissões: encerra a sessão em todos os aparelhos (inclusive este).
 export function SignOutEverywhereCard() {
   return (
     <Card>

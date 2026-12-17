@@ -22,7 +22,7 @@ const noSubscription = () => () => {};
 const dateFormat = new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeZone: "America/Sao_Paulo" });
 const formatDate = (iso?: string) => (iso ? dateFormat.format(new Date(iso)) : null);
 
-// Perfil > Informações da Conta: criar, ver e remover chaves de acesso (entrar com a digital, o
+// Configurações > Permissões: criar, ver e remover chaves de acesso (entrar com a digital, o
 // rosto ou o PIN do aparelho). Criar exige login recente (src/lib/passkey.ts). Veja
 // docs/dev/chave-de-acesso.md.
 export function PasskeysCard() {

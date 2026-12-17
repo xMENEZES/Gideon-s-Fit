@@ -32,7 +32,7 @@ const OPTIONS: { key: keyof OwnModules; title: string; description: Record<Role,
   },
 ];
 
-// Escolha de telas do plano próprio: no primeiro acesso ("first-access") e em Perfil > Configurações.
+// Escolha de telas do plano próprio: no primeiro acesso ("first-access") e em Configurações > Opções de Uso.
 export function ModulesForm({
   role,
   initial,
@@ -64,7 +64,7 @@ export function ModulesForm({
       window.location.href = "/";
       return;
     }
-    toast.success("Configurações salvas.");
+    toast.success("Opções de uso salvas.");
     setPending(false);
     router.refresh();
   }
@@ -118,7 +118,7 @@ export function ModulesForm({
         <p className="flex items-start gap-2 rounded-lg border border-border bg-muted/50 p-3 text-xs text-muted-foreground">
           <Info className="mt-0.5 size-4 shrink-0 text-primary-ink" />
           <span>
-            Você pode mudar isso depois em <strong className="text-foreground">Perfil &gt; Configurações</strong>.
+            Você pode mudar isso depois em <strong className="text-foreground">Configurações &gt; Opções de Uso</strong>.
           </span>
         </p>
       )}

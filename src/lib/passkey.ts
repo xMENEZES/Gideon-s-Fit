@@ -1,5 +1,5 @@
 // Chave de acesso (passkey): regras puras usadas na tela de login e no cartão "Chaves de acesso"
-// (Perfil > Informações da Conta). Veja docs/dev/chave-de-acesso.md.
+// (Configurações > Permissões). Veja docs/dev/chave-de-acesso.md.
 import { lastAuthenticatedAt } from "@/lib/session-policy";
 import { CAPTCHA_FAILED_MESSAGE } from "@/lib/login-throttle";
 

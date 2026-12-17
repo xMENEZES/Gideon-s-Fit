@@ -1,7 +1,7 @@
 import type { UserRole } from "@/lib/types/database.types";
 
 // Telas que a pessoa usa para SI MESMA (plano próprio): Treino e/ou Dieta.
-// - Usuário Padrão: escolhe no primeiro acesso e muda em Perfil > Configurações; precisa de pelo menos uma.
+// - Usuário Padrão: escolhe no primeiro acesso e muda em Configurações > Opções de Uso; precisa de pelo menos uma.
 // - Profissional: pode também usar o app para o próprio treino/dieta; aqui "nenhuma" vale (ele só acompanha
 //   os alunos). A escolha dele não muda nada para os alunos.
 // - Aluno de time: quem define é o profissional (na aprovação e na configuração do aluno).

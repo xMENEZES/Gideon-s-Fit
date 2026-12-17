@@ -6,8 +6,8 @@ import { SignOutEverywhereCard } from "@/components/shared/sign-out-everywhere-c
 import { PasskeysCard } from "@/components/shared/passkeys-card";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
-// "Informações da Conta": aviso de descanso, chaves de acesso, sair de todos os aparelhos e exclusão da conta. O cabeçalho (nome, e-mail, perfil e as
-// opções Meus Dados / Informações da Conta) vem do layout do Perfil.
+// "Permissões": aviso de descanso, chaves de acesso, sair de todos os aparelhos e exclusão da conta. O
+// cabeçalho (nome, e-mail, perfil e as abas) vem do layout de Configurações.
 export default async function ContaInformacoesPage() {
   const profile = await getProfile();
   const userId = await getSessionUserId();

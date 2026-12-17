@@ -10,8 +10,8 @@ O gerador é **determinístico** (mesmas respostas e mesma semente, mesmo treino
 
 | Resposta | Para que serve |
 |---|---|
-| Data de nascimento (vem de Meus Dados) | Idade: a partir de 50 e de 60 anos o treino é mais leve; só maiores de 18. |
-| Altura e peso (de Meus Dados) | IMC, só por dentro: IMC 30 ou mais evita corrida e impacto. Não é mostrado. |
+| Data de nascimento (vem de Informações de Perfil) | Idade: a partir de 50 e de 60 anos o treino é mais leve; só maiores de 18. |
+| Altura e peso (de Informações de Perfil) | IMC, só por dentro: IMC 30 ou mais evita corrida e impacto. Não é mostrado. |
 | Já treinou? Há quantos meses? | Nível: menos de 6 meses (ou nunca) é iniciante; 6 meses a menos de 2 anos, intermediário; 2 anos ou mais, avançado. |
 | Dias por semana (2 a 6) | Divisão do treino e número de séries. |
 | Objetivo | Ganhar massa, emagrecer ou condicionamento: faixas de repetições e cardio. |
@@ -31,7 +31,7 @@ O gerador é **determinístico** (mesmas respostas e mesma semente, mesmo treino
 ## A tela
 
 - **Quem vê:** quem tem plano próprio com Treino ligado (Usuário Padrão e profissional em "Meu plano"), por "Gerar meu treino" na tela de montagem do treino (`/meu-plano/treino/editar`), no cabeçalho do protocolo e quando ainda não há treino.
-- **Antes das perguntas:** precisa de nascimento, altura e peso de Meus Dados. Se faltar algo, a própria tela mostra o formulário de Meus Dados com os três obrigatórios. Menor de 18 anos vê o aviso de que o gerador é só para maiores.
+- **Antes das perguntas:** precisa de nascimento, altura e peso de Informações de Perfil. Se faltar algo, a própria tela mostra o formulário de Informações de Perfil com os três obrigatórios. Menor de 18 anos vê o aviso de que o gerador é só para maiores.
 - **Perguntas:** já treinou e há quanto tempo (faixas), dias por semana (2 a 6), objetivo, onde treina e dores ou lesões. As respostas **não são guardadas** em tabela: só o treino gerado fica gravado; as observações do protocolo podem citar as articulações evitadas.
 - **Prévia:** mostra os dias, séries, repetições ou minutos e os avisos, sem gravar nada. "Gerar outra variação" muda a semente e pode ser repetido; "Voltar e ajustar" volta às perguntas.
 - **Usar este treino:** o servidor **refaz o treino** a partir das respostas e da semente (o gerador é determinístico) e chama a função `create_generated_workout` (migração `0038`), que grava protocolo, dias e exercícios numa transação. O treino ativo anterior vai para o histórico (com as cargas registradas), a dieta não é tocada, e o novo vale por 8 semanas. Se já havia treino com exercícios, a tela pede confirmação.

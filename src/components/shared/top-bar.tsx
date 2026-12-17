@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LogOut, UserRound } from "lucide-react";
+import { LogOut, Settings } from "lucide-react";
 import { BrandMark } from "@/components/shared/brand-mark";
 import { Button } from "@/components/ui/button";
 import { ThemeToggle } from "@/components/shared/theme-toggle";
@@ -38,10 +38,10 @@ function AccountLink() {
       size="icon-sm"
       nativeButton={false}
       render={<Link href="/conta" />}
-      title="Perfil"
+      title="Configurações"
     >
-      <UserRound />
-      <span className="sr-only">Perfil</span>
+      <Settings />
+      <span className="sr-only">Configurações</span>
     </Button>
   );
 }

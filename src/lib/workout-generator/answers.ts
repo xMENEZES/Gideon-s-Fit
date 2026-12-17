@@ -2,7 +2,7 @@
 // relógio), para valer igual na tela, no servidor e nos testes.
 //
 // As respostas NÃO são guardadas em tabela: só o treino gerado fica gravado. A data de nascimento,
-// a altura e o peso vêm de Meus Dados (lidos pelo servidor), nunca do que o celular envia.
+// a altura e o peso vêm de Informações de Perfil (lidos pelo servidor), nunca do que o celular envia.
 
 import { z } from "zod";
 import { addDays } from "@/lib/dates";
@@ -43,7 +43,7 @@ export const generatorAnswersSchema = z.object({
 });
 export type GeneratorAnswers = z.infer<typeof generatorAnswersSchema>;
 
-// Dados de Meus Dados que o gerador usa.
+// Dados de Informações de Perfil que o gerador usa.
 export type BodyForGenerator = { birthDate: string; heightCm: number; weightKg: number };
 
 export function toGeneratorInput(answers: GeneratorAnswers, body: BodyForGenerator): GeneratorInput {

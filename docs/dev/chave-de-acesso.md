@@ -6,7 +6,7 @@ Entrar com a digital, o rosto ou o PIN do aparelho, sem digitar senha. O aparelh
 
 ## Regras
 
-- **Criar** (Perfil > Informações da Conta > **Chaves de acesso**, todos os perfis): `supabase.auth.registerPasskey()`. Só para quem já tem conta (o Supabase não cria conta por chave de acesso). Quando o Supabase devolve o nome genérico "Passkey" (gerenciador de senhas não reconhecido), o app troca pelo do aparelho (`deviceLabel`, ex.: "Android · Chrome").
+- **Criar** (Configurações > Permissões > **Chaves de acesso**, todos os perfis): `supabase.auth.registerPasskey()`. Só para quem já tem conta (o Supabase não cria conta por chave de acesso). Quando o Supabase devolve o nome genérico "Passkey" (gerenciador de senhas não reconhecido), o app troca pelo do aparelho (`deviceLabel`, ex.: "Android · Chrome").
 - **Login recente para criar: 15 minutos** (`PASSKEY_RECENT_LOGIN_MINUTES`, conferido pelo claim `amr` do token, o login mais recente da sessão). Sem isso, quem pegasse uma sessão esquecida aberta cadastraria a própria chave e continuaria entrando depois da troca de senha. Fora do prazo, o cartão mostra o aviso e "Entrar de novo" sai deste aparelho e volta ao login com o motivo (`/login?sessao=chave`).
 - **Entrar** (tela de login, abaixo de "Entrar com e-mail"): `supabase.auth.signInWithPasskey()`. **O Supabase exige o CAPTCHA aqui também** (conferido no banco de testes): o botão tem o próprio widget do Turnstile e só libera quando o token chega. O selo "Último acesso" ganha o valor `passkey`.
 - **Remover:** `supabase.auth.passkey.delete()`, com confirmação. A chave continua no gerenciador de senhas do aparelho, mas deixa de entrar (o aviso sugere apagá-la lá também).

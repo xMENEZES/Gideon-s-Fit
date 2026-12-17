@@ -15,7 +15,7 @@ export async function signOut() {
   redirect("/login");
 }
 
-// "Sair de todos os aparelhos" (Perfil > Informações da Conta): encerra todas as sessões da conta,
+// "Sair de todos os aparelhos" (Configurações > Permissões): encerra todas as sessões da conta,
 // inclusive esta. Útil para celular perdido ou computador emprestado.
 export async function signOutEverywhere() {
   const supabase = await createClient();

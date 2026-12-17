@@ -42,7 +42,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
           redobrado.
         </li>
         <li>
-          <strong>Dados de saúde (Perfil &gt; Meus Dados):</strong> data de nascimento, altura e peso,
+          <strong>Dados de saúde (Configurações &gt; Informações de Perfil):</strong> data de nascimento, altura e peso,
           que você informa por vontade própria. São dados pessoais sensíveis, guardados somente com o
           seu consentimento específico, que você dá ao salvá-los e pode retirar a qualquer momento
           apagando os dados. Só são aceitos de maiores de 18 anos.
@@ -64,7 +64,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
           <strong>Chave de acesso (opcional):</strong> se você criar uma, guardamos só a parte pública
           da chave, o nome do aparelho (ex.: &quot;Android · Chrome&quot;) e as datas de criação e de
           último uso. A digital, o rosto ou o PIN são conferidos pelo próprio aparelho e nunca chegam até
-          nós. Você pode remover a chave a qualquer momento em Perfil &gt; Informações da Conta.
+          nós. Você pode remover a chave a qualquer momento em Configurações &gt; Permissões.
         </li>
       </ul>
     ),
@@ -114,7 +114,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
     body: (
       <p>
         Mantemos seus dados enquanto sua conta existir. Você pode excluir a sua conta e todos os
-        dados associados a qualquer momento, direto no aplicativo (menu &quot;Perfil&quot;, opção &quot;Informações da Conta&quot;), ou
+        dados associados a qualquer momento, direto no aplicativo (menu &quot;Configurações&quot;, opção &quot;Permissões&quot;), ou
         pedir a exclusão pelo e-mail de contato. Veja o passo a passo em{" "}
         <Link className="text-primary-ink underline" href="/excluir-conta">
           Como excluir sua conta

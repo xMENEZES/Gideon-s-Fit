@@ -26,7 +26,7 @@ export const SESSION_END_MESSAGES: Record<SessionEndReason, string> = {
   expirada: "Por segurança, sua sessão expirou. Entre novamente.",
   inativa: "Você ficou um tempo sem usar o app. Por segurança, entre novamente.",
   todas: "Você saiu de todos os aparelhos.",
-  chave: "Entre de novo para criar a sua chave de acesso (Perfil > Informações da Conta).",
+  chave: "Entre de novo para criar a sua chave de acesso (Configurações > Permissões).",
 };
 
 export function parseSessionEndReason(value: string | null | undefined): SessionEndReason | null {
