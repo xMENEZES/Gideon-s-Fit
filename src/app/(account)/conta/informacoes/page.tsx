@@ -2,9 +2,10 @@ import { createClient } from "@/lib/supabase/server";
 import { getProfile, getSessionUserId } from "@/lib/auth/session";
 import { DeleteAccountForm } from "@/components/shared/delete-account-form";
 import { PushSettingsCard } from "@/components/shared/push-settings-card";
+import { SignOutEverywhereCard } from "@/components/shared/sign-out-everywhere-card";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
-// "Informações da Conta": aviso de descanso e exclusão da conta. O cabeçalho (nome, e-mail, perfil e as
+// "Informações da Conta": aviso de descanso, sair de todos os aparelhos e exclusão da conta. O cabeçalho (nome, e-mail, perfil e as
 // opções Meus Dados / Informações da Conta) vem do layout do Perfil.
 export default async function ContaInformacoesPage() {
   const profile = await getProfile();
@@ -22,6 +23,8 @@ export default async function ContaInformacoesPage() {
   return (
     <div className="flex flex-col gap-6">
       {(role === "student" || role === "standard") && <PushSettingsCard />}
+
+      <SignOutEverywhereCard />
 
       <Card className="border-destructive/40">
         <CardHeader>
