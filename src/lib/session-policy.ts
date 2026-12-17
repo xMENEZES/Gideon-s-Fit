@@ -18,14 +18,15 @@ export const ACTIVITY_REFRESH_MS = 12 * 60 * 60 * 1000;
 export const ACTIVITY_COOKIE_MAX_AGE = 400 * 24 * 60 * 60;
 
 // Motivo mostrado na tela de login (/login?sessao=...).
-export type SessionEndReason = "encerrada" | "expirada" | "inativa" | "todas";
-const REASONS: readonly SessionEndReason[] = ["encerrada", "expirada", "inativa", "todas"];
+export type SessionEndReason = "encerrada" | "expirada" | "inativa" | "todas" | "chave";
+const REASONS: readonly SessionEndReason[] = ["encerrada", "expirada", "inativa", "todas", "chave"];
 
 export const SESSION_END_MESSAGES: Record<SessionEndReason, string> = {
   encerrada: "Sua sessão foi encerrada. Entre novamente.",
   expirada: "Por segurança, sua sessão expirou. Entre novamente.",
   inativa: "Você ficou um tempo sem usar o app. Por segurança, entre novamente.",
   todas: "Você saiu de todos os aparelhos.",
+  chave: "Entre de novo para criar a sua chave de acesso (Configurações > Permissões).",
 };
 
 export function parseSessionEndReason(value: string | null | undefined): SessionEndReason | null {
@@ -43,6 +44,17 @@ export function sessionStartedAt(claims: { amr?: unknown } | null | undefined): 
     .map((entry) => entry?.timestamp)
     .filter((t): t is number => typeof t === "number" && Number.isFinite(t) && t > 0);
   return times.length ? Math.min(...times) * 1000 : null;
+}
+
+// Último momento em que a pessoa se identificou nesta sessão (ms): o login mais recente do claim
+// "amr" (senha, Google, chave de acesso, link de recuperação). Sem o claim, null.
+export function lastAuthenticatedAt(claims: { amr?: unknown } | null | undefined): number | null {
+  const amr = claims?.amr;
+  if (!Array.isArray(amr)) return null;
+  const times = (amr as AmrEntry[])
+    .map((entry) => entry?.timestamp)
+    .filter((t): t is number => typeof t === "number" && Number.isFinite(t) && t > 0);
+  return times.length ? Math.max(...times) * 1000 : null;
 }
 
 // Lê o cookie de atividade; só vale para o mesmo usuário.

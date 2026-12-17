@@ -7,14 +7,15 @@ import { SectionTabs } from "@/components/shared/section-tabs";
 
 const ROLE_LABEL: Record<string, string> = {
   admin: "Administrador",
-  trainer: "Profissional",
+  trainer: "Uso Profissional",
   student: "Aluno de um time",
-  standard: "Usuário Padrão",
+  standard: "Uso Pessoal",
 };
 
-// Perfil (antes "Minha conta"): "Meus Dados" (data de nascimento, altura e peso), "Configurações"
-// (telas de Treino e/ou Dieta) e "Informações da Conta" (aviso de descanso e exclusão). O
-// administrador não treina, então só tem "Informações da Conta".
+// Configurações (ícone de engrenagem; antes "Perfil" e "Minha conta"): "Informações de Perfil" (data
+// de nascimento, altura e peso), "Opções de Uso" (telas de Treino e/ou Dieta) e "Permissões" (aviso de
+// descanso, chaves de acesso, aparelhos conectados e exclusão). O administrador não treina, então só
+// tem "Permissões". Os endereços continuam /conta/dados, /conta/configuracoes e /conta/informacoes.
 export default async function ProfileLayout({ children }: { children: React.ReactNode }) {
   const profile = await getProfile();
   const userId = await getSessionUserId();
@@ -29,10 +30,10 @@ export default async function ProfileLayout({ children }: { children: React.Reac
   const email = account?.email ?? "";
 
   const tabs = [
-    role !== "admin" && { href: "/dados", label: "Meus Dados" },
-    role !== "admin" && { href: "/configuracoes", label: "Configurações" },
-    { href: "/informacoes", label: "Informações da Conta" },
-  ].filter((tab): tab is { href: string; label: string } => Boolean(tab));
+    role !== "admin" && { href: "/dados", label: "Informações de Perfil", shortLabel: "Perfil" },
+    role !== "admin" && { href: "/configuracoes", label: "Opções de Uso" },
+    { href: "/informacoes", label: "Permissões" },
+  ].filter((tab): tab is { href: string; label: string; shortLabel?: string } => Boolean(tab));
 
   return (
     <div className="flex flex-col gap-6">
@@ -45,10 +46,12 @@ export default async function ProfileLayout({ children }: { children: React.Reac
       </Link>
 
       <div>
-        <h1 className="text-2xl font-bold tracking-tight">Perfil</h1>
+        <h1 className="text-2xl font-bold tracking-tight">Configurações</h1>
         <p className="text-sm text-muted-foreground">
-          {profile?.full_name} · {email} · {ROLE_LABEL[role]}
+          {profile?.full_name} · {email}
         </p>
+        {/* O tipo de uso fica numa linha própria: sem separador sobrando no fim da linha de cima. */}
+        <p className="text-sm text-muted-foreground">{ROLE_LABEL[role]}</p>
       </div>
 
       <SectionTabs basePath="/conta" items={tabs} />

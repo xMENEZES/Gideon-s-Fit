@@ -6,7 +6,7 @@ import { ModulesForm } from "@/components/shared/modules-form";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 // Primeiro acesso, depois de escolher o perfil: quais telas a pessoa quer usar para si mesma.
-// Aparece uma vez só (profiles.modules_chosen); depois a escolha muda em Perfil > Configurações.
+// Aparece uma vez só (profiles.modules_chosen); depois a escolha muda em Configurações > Opções de Uso.
 export default async function EscolherTelasPage() {
   const profile = await getProfile();
   if (!profile) redirect("/login");

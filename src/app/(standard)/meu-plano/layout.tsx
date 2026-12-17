@@ -5,7 +5,7 @@ import { BottomNav, type BottomNavItem } from "@/components/shared/bottom-nav";
 
 type Tab = { href: string; label: string; nav: string; icon: BottomNavItem["icon"] };
 
-// Abas do plano próprio conforme a escolha de telas (Perfil > Configurações). Status sempre aparece.
+// Abas do plano próprio conforme a escolha de telas (Configurações > Opções de Uso). Status sempre aparece.
 // Usuário Padrão tem "Entrar no Time"; o profissional tem, no celular, o atalho de volta para os alunos.
 export default async function MeuPlanoLayout({ children }: { children: React.ReactNode }) {
   const [profile, plan] = await Promise.all([getProfile(), getOwnPlan()]);

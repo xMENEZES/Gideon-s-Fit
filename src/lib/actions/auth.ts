@@ -15,7 +15,7 @@ export async function signOut() {
   redirect("/login");
 }
 
-// "Sair de todos os aparelhos" (Perfil > Informações da Conta): encerra todas as sessões da conta,
+// "Sair de todos os aparelhos" (Configurações > Permissões): encerra todas as sessões da conta,
 // inclusive esta. Útil para celular perdido ou computador emprestado.
 export async function signOutEverywhere() {
   const supabase = await createClient();
@@ -26,6 +26,15 @@ export async function signOutEverywhere() {
   }
   await clearAppCookies();
   redirect(error ? "/login" : "/login?sessao=todas");
+}
+
+// "Entrar de novo" do cartão Chaves de acesso: criar uma chave exige login recente. Sai só deste
+// aparelho e volta ao login com o aviso.
+export async function signOutForPasskey() {
+  const supabase = await createClient();
+  await supabase.auth.signOut({ scope: "local" });
+  await clearAppCookies();
+  redirect("/login?sessao=chave");
 }
 
 async function clearAppCookies() {

@@ -7,7 +7,7 @@ Como a sessão de login começa, se renova e termina, e o que o app e o banco fa
 ## Regras
 
 - **Sair** (barra do topo) encerra só a sessão **deste aparelho**, no servidor também. Os outros aparelhos continuam conectados.
-- **Sair de todos os aparelhos** (Perfil > Informações da Conta, todos os perfis) encerra todas as sessões da conta, inclusive a atual, e mostra "Você saiu de todos os aparelhos." no login. Se o Supabase não responder, sai só deste aparelho e não mostra a frase.
+- **Sair de todos os aparelhos** (Configurações > Permissões, todos os perfis) encerra todas as sessões da conta, inclusive a atual, e mostra "Você saiu de todos os aparelhos." no login. Se o Supabase não responder, sai só deste aparelho e não mostra a frase.
 - **Token de sessão encerrada não lê nem grava no banco** (migração 0041): antes de cada pedido o PostgREST roda `public.check_session()` (`db_pre_request`), que confere em `auth.sessions` se a sessão do token (`session_id`) ainda existe, não passou do `not_after` e tem no máximo **90 dias**. Se não, responde 401 com o código `session_expired`. Visitante e servidor (`service_role`) não passam pela conferência.
 - **Página aberta com a sessão encerrada em outro lugar** (Sair de todos, troca de senha): o token ainda passa na conferência local do middleware, mas `getProfile()` recebe `session_expired` do banco e manda para `/login?sessao=encerrada`. O middleware **confirma com o Supabase** (`getUser`) antes de limpar a sessão, para que um link com esse parâmetro não derrube uma sessão válida.
 - **Tempo máximo de sessão: 90 dias** desde o login, contado pelo claim `amr` do token (não muda na renovação). Imposto no middleware (volta ao login com "sua sessão expirou") e no banco.
@@ -27,7 +27,7 @@ Como a sessão de login começa, se renova e termina, e o que o app e o banco fa
 - Sem a 0041, o token de acesso de quem saiu valia no banco até expirar (até 1 h). Encurtar a validade do token só diminuiria a janela; a conferência por pedido fecha. Custo: uma busca por chave primária em `auth.sessions` por pedido.
 - "Sair" só deste aparelho: antes saía de todos (padrão da biblioteca), e sair do computador derrubava o celular. Quem quer sair de todos tem o botão próprio.
 - Sessão amarrada ao IP ou ao aparelho ficou de fora: IP muda o tempo todo no celular (Wi-Fi e 4G), e quem rouba o token fala direto com o Supabase, sem passar pelo app.
-- Login por chave de acesso (biometria, passkey): avaliado; a biblioteca já suporta. Fica para uma mudança própria.
+- Login por chave de acesso (biometria, passkey): ver [chave-de-acesso](chave-de-acesso.md). "Sair de todos os aparelhos" não apaga as chaves; a remoção é no cartão Chaves de acesso.
 
 ## Limites e riscos
 

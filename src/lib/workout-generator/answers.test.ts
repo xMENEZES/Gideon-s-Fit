@@ -91,7 +91,7 @@ describe("faixas de experiência", () => {
 });
 
 describe("toGeneratorInput", () => {
-  it("junta as respostas com os dados de Meus Dados", () => {
+  it("junta as respostas com os dados de Informações de Perfil", () => {
     expect(toGeneratorInput({ ...valid, limitations: ["ombro"], seed: 4 }, body)).toEqual({
       ...body,
       trainedBefore: true,

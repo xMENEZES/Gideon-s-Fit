@@ -82,7 +82,7 @@ export async function saveGeneratedWorkout(rawAnswers: unknown) {
   });
   if (error || !data) {
     if (error?.message?.includes("generated_workout_forbidden")) {
-      return { error: "O gerador de treino é só para o Usuário Padrão." };
+      return { error: "O gerador de treino é só para contas de Uso Pessoal." };
     }
     return { error: quotaMessage(error) ?? "Não foi possível salvar o treino. Tente novamente." };
   }

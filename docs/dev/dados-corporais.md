@@ -1,14 +1,14 @@
-# Dados corporais (Perfil > Meus Dados)
+# Dados corporais (Configurações > Informações de Perfil)
 
 ## O que é
 
-Cada pessoa pode informar a **data de nascimento**, a **altura** e o **peso** em **Perfil > Meus Dados**. O Perfil (antes "Minha conta") tem duas opções em lista: **Meus Dados** e **Informações da Conta** (aviso de descanso e exclusão da conta, o que a antiga tela já tinha). O administrador não treina e só tem "Informações da Conta". Os dados vão servir de base para o gerador de treino do Usuário Padrão (etapas seguintes; hoje só são guardados e mostrados).
+Cada pessoa pode informar a **data de nascimento**, a **altura** e o **peso** em **Configurações > Informações de Perfil**. Configurações (ícone de engrenagem; antes "Perfil" e "Minha conta") tem as abas **Informações de Perfil**, **Opções de Uso** e **Permissões**. O administrador não treina e só tem "Permissões". Os dados servem de base para o gerador de treino do Uso Pessoal.
 
 ## Regras
 
 - **São dados de saúde** (LGPD, art. 11). Só são gravados com **consentimento específico**: na primeira vez a pessoa marca a caixa de aceite (o texto diz o que é guardado, para quê e quem pode ver) e o banco registra o instante em `consented_at`. O cliente não grava esse campo (permissão por coluna). **Apagar os dados** retira o consentimento; para informar de novo, é preciso aceitar outra vez. Apagar a conta apaga a linha (cascata).
 - **Só maiores de 18 anos.** A data de nascimento é **obrigatória** (é ela que garante a idade) e precisa dar de 18 a 100 anos em "hoje" de Brasília. Altura (100 a 250 cm, inteiro) e peso (30 a 300 kg, uma casa decimal, aceita vírgula) são opcionais. As mesmas regras valem na tela (`src/lib/body-data.ts` e o schema), no servidor (a ação valida de novo) e no banco (restrições e o gatilho `body_data_guard`). O gerador de treino também será só para maiores de 18.
-- **Quem lê:** a própria pessoa e, somente leitura, o **profissional do time em que ela é aluna** (aba **Dados** da ficha do aluno). Ao sair do time, o profissional deixa de ver (a política consulta o vínculo na hora). O plano próprio do profissional (linha "solo") não conta. Quem é Usuário Padrão e entrar num time passa a ser visto pelo profissional; o texto do aceite avisa isso. Ninguém além da pessoa altera ou apaga.
+- **Quem lê:** a própria pessoa e, somente leitura, o **profissional do time em que ela é aluna** (aba **Dados** da ficha do aluno). Ao sair do time, o profissional deixa de ver (a política consulta o vínculo na hora). O plano próprio do profissional (linha "solo") não conta. Quem é Uso Pessoal e entrar num time passa a ser visto pelo profissional; o texto do aceite avisa isso. Ninguém além da pessoa altera ou apaga.
 - **O peso guarda só o valor atual.** O histórico de peso fica para uma etapa futura. O IMC não aparece em nenhum lugar.
 - `students.birth_date` (da `0002`) é um campo antigo, por vínculo com o profissional, sem uso na tela. **Não é reaproveitado**: os dados corporais são da pessoa, não do vínculo.
 
@@ -22,7 +22,7 @@ Cada pessoa pode informar a **data de nascimento**, a **altura** e o **peso** em
 
 - A tela mostra a idade, mas ela não é gravada.
 - Quem entra no time depois de aceitar fica visível ao profissional sem novo aviso além do texto do aceite.
-- Contas de menores já existentes não são afetadas: simplesmente não conseguem salvar Meus Dados.
+- Contas de menores já existentes não são afetadas: simplesmente não conseguem salvar Informações de Perfil.
 
 ## Onde está
 

@@ -3,10 +3,11 @@ import { getProfile, getSessionUserId } from "@/lib/auth/session";
 import { DeleteAccountForm } from "@/components/shared/delete-account-form";
 import { PushSettingsCard } from "@/components/shared/push-settings-card";
 import { SignOutEverywhereCard } from "@/components/shared/sign-out-everywhere-card";
+import { PasskeysCard } from "@/components/shared/passkeys-card";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
-// "Informações da Conta": aviso de descanso, sair de todos os aparelhos e exclusão da conta. O cabeçalho (nome, e-mail, perfil e as
-// opções Meus Dados / Informações da Conta) vem do layout do Perfil.
+// "Permissões": aviso de descanso, chaves de acesso, sair de todos os aparelhos e exclusão da conta. O
+// cabeçalho (nome, e-mail, perfil e as abas) vem do layout de Configurações.
 export default async function ContaInformacoesPage() {
   const profile = await getProfile();
   const userId = await getSessionUserId();
@@ -24,6 +25,8 @@ export default async function ContaInformacoesPage() {
     <div className="flex flex-col gap-6">
       {(role === "student" || role === "standard") && <PushSettingsCard />}
 
+      <PasskeysCard />
+
       <SignOutEverywhereCard />
 
       <Card className="border-destructive/40">
@@ -38,7 +41,7 @@ export default async function ContaInformacoesPage() {
         <CardContent className="flex flex-col gap-4">
           {role === "trainer" && (
             <p className="rounded-lg border border-border bg-muted/40 p-3 text-sm text-muted-foreground">
-              Os alunos do seu time continuam com a conta deles e voltam a ser Usuários Padrão. O que
+              Os alunos do seu time continuam com a conta deles e voltam a ser contas de Uso Pessoal. O que
               você montou para eles (protocolos do time) e os seus modelos serão apagados.
             </p>
           )}

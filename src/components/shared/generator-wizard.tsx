@@ -91,7 +91,7 @@ export function GeneratorWizard({
   summary,
   hasActiveWorkout,
 }: {
-  // Dados de Meus Dados que o gerador vai usar (só para mostrar).
+  // Dados de Informações de Perfil que o gerador vai usar (só para mostrar).
   summary: { age: number; heightCm: number; weightKg: string };
   // Já existe um treino ativo com exercícios: ao usar o novo, o atual vai para o histórico.
   hasActiveWorkout: boolean;
@@ -122,7 +122,7 @@ export function GeneratorWizard({
     setBusy(null);
     if ("error" in result) {
       toast.error(result.error);
-      // Os dados de Meus Dados mudaram ou sumiram: volta para o formulário.
+      // Os dados de Informações de Perfil mudaram ou sumiram: volta para o formulário.
       if ("needsData" in result && result.needsData) router.refresh();
       return;
     }

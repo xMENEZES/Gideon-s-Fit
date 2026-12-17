@@ -6,7 +6,7 @@ export const metadata = {
 };
 
 const CONTACT_EMAIL = "gabrielprojects97@gmail.com";
-const UPDATED_AT = "16 de dezembro de 2026";
+const UPDATED_AT = "17 de dezembro de 2026";
 
 const link = "text-primary-ink underline";
 
@@ -30,16 +30,18 @@ const sections: { title: string; body: React.ReactNode }[] = [
     body: (
       <ul className="list-disc space-y-1 pl-5">
         <li>
-          Você pode entrar com sua conta Google ou com e-mail e senha. As informações da conta devem ser verdadeiras e
+          Você pode entrar com sua conta Google, com e-mail e senha ou com uma chave de acesso (digital, rosto ou
+          PIN do aparelho) criada em Configurações &gt; Permissões. As informações da conta devem ser verdadeiras e
           mantidas atualizadas.
         </li>
         <li>
-          Você é responsável por manter sua senha em segredo e por tudo o que for feito na sua conta. Se perceber uso
-          indevido, troque a senha e fale com a gente.
+          Você é responsável por manter sua senha em segredo, por proteger com bloqueio os aparelhos onde criou chaves
+          de acesso e por tudo o que for feito na sua conta. Se perceber uso indevido, troque a senha, use &quot;Sair de
+          todos os aparelhos&quot;, remova as chaves de acesso que não reconhecer e fale com a gente.
         </li>
         <li>
           O serviço não é destinado a menores de 18 anos sem a supervisão de um responsável legal. Os dados de saúde
-          (Perfil &gt; Meus Dados) e a geração de treino pelo aplicativo são exclusivos para maiores de 18 anos.
+          (Configurações &gt; Informações de Perfil) e a geração de treino pelo aplicativo são exclusivos para maiores de 18 anos.
         </li>
         <li>Cada pessoa deve ter a sua própria conta; não compartilhe o acesso.</li>
       </ul>
@@ -50,15 +52,15 @@ const sections: { title: string; body: React.ReactNode }[] = [
     body: (
       <ul className="list-disc space-y-1 pl-5">
         <li>
-          <strong>Usuário Padrão:</strong> monta e acompanha o próprio plano de treino e de alimentação.
+          <strong>Uso Pessoal:</strong> monta e acompanha o próprio plano de treino e de alimentação.
         </li>
         <li>
-          <strong>Profissional:</strong> monta protocolos para os alunos do seu time e, se quiser, para si mesmo.
+          <strong>Uso Profissional:</strong> monta protocolos para os alunos do seu time e, se quiser, para si mesmo.
         </li>
         <li>
           <strong>Aluno de um time:</strong> segue os protocolos montados pelo profissional. Ao entrar num time (pelo
           código e com a aprovação do profissional), você autoriza o profissional a ver o seu plano, os seus registros
-          de treino e alimentação e, se informados, os seus dados de Meus Dados, somente para acompanhar você. Você
+          de treino e alimentação e, se informados, os seus dados de Informações de Perfil, somente para acompanhar você. Você
           pode sair do time a qualquer momento.
         </li>
       </ul>
@@ -143,7 +145,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
     title: "10. Encerramento da conta",
     body: (
       <p>
-        Você pode excluir sua conta a qualquer momento em Perfil &gt; Informações da Conta (veja também{" "}
+        Você pode excluir sua conta a qualquer momento em Configurações &gt; Permissões (veja também{" "}
         <Link className={link} href="/excluir-conta">
           como excluir sua conta
         </Link>

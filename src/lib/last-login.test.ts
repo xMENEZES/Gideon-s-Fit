@@ -15,6 +15,7 @@ describe("última forma de acesso", () => {
   it("só aceita Google ou e-mail", () => {
     expect(parseLoginMethod("google")).toBe("google");
     expect(parseLoginMethod("email")).toBe("email");
+    expect(parseLoginMethod("passkey")).toBe("passkey");
     expect(parseLoginMethod("apple")).toBeNull();
     expect(parseLoginMethod(null)).toBeNull();
   });

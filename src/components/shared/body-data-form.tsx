@@ -119,7 +119,7 @@ export function BodyDataForm({
     <>
       <Card>
         <CardHeader>
-          <CardTitle>Meus Dados</CardTitle>
+          <CardTitle>Informações de Perfil</CardTitle>
           <CardDescription>
             {requireMeasures
               ? "Para gerar o seu treino, informe a data de nascimento, a altura e o peso."

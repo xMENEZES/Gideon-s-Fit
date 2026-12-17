@@ -32,8 +32,8 @@ export default function ExcluirContaPage() {
           <ol className="list-decimal space-y-1 pl-5 text-sm leading-relaxed text-muted-foreground">
             <li>Entre na sua conta no Gideon&apos;s Fit.</li>
             <li>
-              Toque no ícone de pessoa no topo da tela (<strong>Perfil</strong>) e abra a opção{" "}
-              <strong>Informações da Conta</strong>.
+              Toque no ícone de engrenagem no topo da tela (<strong>Configurações</strong>) e abra a opção{" "}
+              <strong>Permissões</strong>.
             </li>
             <li>
               Na seção <strong>Excluir minha conta</strong>, digite o e-mail da conta para confirmar e
@@ -71,7 +71,7 @@ export default function ExcluirContaPage() {
             </li>
             <li>
               Para <strong>profissionais</strong>: os modelos e o que foi montado para o time. As
-              contas dos alunos do time continuam existindo e voltam a ser contas de Usuário Padrão.
+              contas dos alunos do time continuam existindo e voltam a ser contas de Uso Pessoal.
             </li>
           </ul>
           <p className="text-sm leading-relaxed text-muted-foreground">

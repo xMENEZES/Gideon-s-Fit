@@ -12,7 +12,7 @@ import { BodyDataForm } from "@/components/shared/body-data-form";
 import { GeneratorWizard } from "@/components/shared/generator-wizard";
 
 // "Gerar meu treino": só no plano próprio (Usuário Padrão ou profissional que usa o app para si). Precisa dos três dados
-// de Meus Dados (nascimento, altura e peso) e de maioridade; se faltar algo, mostra o formulário.
+// de Informações de Perfil (nascimento, altura e peso) e de maioridade; se faltar algo, mostra o formulário.
 export default async function GerarTreinoPage() {
   const [studentId, profile] = await Promise.all([getSoloStudentId(), getProfile()]);
   const body = await getMyBodyData();
@@ -46,7 +46,7 @@ export default async function GerarTreinoPage() {
     );
   }
 
-  // Falta nascimento, altura ou peso: o formulário de Meus Dados, com os três obrigatórios.
+  // Falta nascimento, altura ou peso: o formulário de Informações de Perfil, com os três obrigatórios.
   if (!body || body.height_cm == null || body.weight_kg == null) {
     return (
       <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">

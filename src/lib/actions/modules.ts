@@ -11,7 +11,7 @@ export async function chooseModules(input: OwnModules) {
   return saveOwnModules(input, true);
 }
 
-// Perfil > Configurações: muda a escolha depois.
+// Configurações > Opções de Uso: muda a escolha depois.
 export async function updateOwnModules(input: OwnModules) {
   return saveOwnModules(input, false);
 }

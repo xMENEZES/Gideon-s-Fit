@@ -9,20 +9,23 @@ const OPTIONS: {
   value: ProfileType;
   title: string;
   description: string;
+  // Observação curta abaixo da descrição (ex.: o que o app não faz por segurança).
+  note?: string;
   icon: typeof User;
 }[] = [
   {
     value: "trainer",
-    title: "Profissional",
+    title: "Uso Profissional",
     description:
-      "Personal trainer ou nutricionista. Monte protocolos e acompanhe os alunos do seu time.",
+      "Personal trainer ou nutricionista. Monte protocolos de treino e/ou alimentação e acompanhe os alunos do seu time.",
     icon: Dumbbell,
   },
   {
     value: "standard",
-    title: "Usuário Padrão",
+    title: "Uso Pessoal",
     description:
-      "Treina por conta própria. Monte seus protocolos de treino e alimentar ou entre no time de um profissional.",
+      "Treina por conta própria. Monte seus protocolos de treino e/ou alimentação, gere um treino usando o app ou entre no time de um profissional.",
+    note: "Por segurança, o app não gera dieta. Se você já tem uma (de um nutricionista, por exemplo), pode cadastrá-la.",
     icon: User,
   },
 ];
@@ -56,6 +59,7 @@ export function ProfileTypeSelector({
             <span className="flex flex-col gap-0.5">
               <span className="text-sm font-medium">{option.title}</span>
               <span className="text-xs text-muted-foreground">{option.description}</span>
+              {option.note && <span className="text-xs italic text-muted-foreground">{option.note}</span>}
             </span>
           </button>
         );

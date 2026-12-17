@@ -6,7 +6,7 @@ import { getOwnPlan } from "@/lib/team/solo";
 import { ModulesForm } from "@/components/shared/modules-form";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
-// Perfil > Configurações: telas que a pessoa usa (Treino e/ou Dieta).
+// Configurações > Opções de Uso: telas que a pessoa usa (Treino e/ou Dieta).
 // - Usuário Padrão e profissional mudam aqui (o profissional, só para o próprio treino/dieta).
 // - Aluno de time só vê: quem define é o profissional. Ao sair do time volta a valer a escolha dele.
 export default async function ConfiguracoesPage() {
