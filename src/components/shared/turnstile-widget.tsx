@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { preconnect, preload } from "react-dom";
 
 // CAPTCHA do Cloudflare Turnstile para o login, o cadastro e o "esqueci a senha". O token que o
 // widget gera vale uma vez só e vai ao Supabase (opção captchaToken), que confere com a Cloudflare.
@@ -40,6 +41,14 @@ function loadTurnstile(): Promise<TurnstileApi> {
   return scriptPromise;
 }
 
+// Começa a baixar o script do Turnstile junto com a página (dica ao navegador, emitida já no HTML do
+// servidor), para o token ficar pronto mais cedo. Chame no render da tela que usa o CAPTCHA.
+export function preloadTurnstile() {
+  if (SITE_KEY === "") return;
+  preconnect("https://challenges.cloudflare.com");
+  preload(SCRIPT_SRC, { as: "script" });
+}
+
 // Estado do CAPTCHA de um formulário. `ready` libera o botão de enviar: sempre true quando o CAPTCHA
 // está desligado; com ele ligado, só depois que o widget entregar um token. O token vale uma vez,
 // então chame `reset()` depois de cada envio.
@@ -54,7 +63,8 @@ export function useCaptcha() {
   return { enabled, token, setToken, resetSignal, reset, ready: !enabled || token !== null };
 }
 
-export type Captcha = ReturnType<typeof useCaptcha>;
+// setToken aceita só o valor (o botão da chave de acesso o envolve para seguir quando o token chega).
+export type Captcha = Omit<ReturnType<typeof useCaptcha>, "setToken"> & { setToken: (value: string | null) => void };
 
 export function TurnstileWidget({ captcha }: { captcha: Captcha }) {
   const { enabled, setToken, resetSignal } = captcha;

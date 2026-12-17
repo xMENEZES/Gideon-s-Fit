@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { loginSchema, type LoginInput } from "@/lib/validations/auth.schema";
-import { TurnstileWidget, useCaptcha } from "@/components/shared/turnstile-widget";
+import { TurnstileWidget, preloadTurnstile, useCaptcha } from "@/components/shared/turnstile-widget";
 import {
   CAPTCHA_FAILED_MESSAGE,
   INVALID_MESSAGE,
@@ -36,6 +36,8 @@ const noSubscription = () => () => {};
 const readSessionEnd = () => parseSessionEndReason(new URLSearchParams(window.location.search).get("sessao"));
 
 export default function LoginPage() {
+  // A verificação anti-robô começa a baixar junto com a página (o botão da chave de acesso a usa logo).
+  preloadTurnstile();
   const router = useRouter();
   const [serverError, setServerError] = useState<string | null>(null);
   // Espera imposta pelo servidor: de quanto, para qual e-mail, e o que falta (atualizado a cada segundo).
