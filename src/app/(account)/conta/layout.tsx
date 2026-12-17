@@ -48,10 +48,10 @@ export default async function ProfileLayout({ children }: { children: React.Reac
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Configurações</h1>
         <p className="text-sm text-muted-foreground">
-          {profile?.full_name} · {email} ·{" "}
-          {/* O tipo de uso não quebra no meio ("Uso" / "Pessoal"): se não couber, desce inteiro. */}
-          <span className="whitespace-nowrap">{ROLE_LABEL[role]}</span>
+          {profile?.full_name} · {email}
         </p>
+        {/* O tipo de uso fica numa linha própria: sem separador sobrando no fim da linha de cima. */}
+        <p className="text-sm text-muted-foreground">{ROLE_LABEL[role]}</p>
       </div>
 
       <SectionTabs basePath="/conta" items={tabs} />
