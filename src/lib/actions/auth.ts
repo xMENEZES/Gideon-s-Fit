@@ -28,6 +28,15 @@ export async function signOutEverywhere() {
   redirect(error ? "/login" : "/login?sessao=todas");
 }
 
+// "Entrar de novo" do cartão Chaves de acesso: criar uma chave exige login recente. Sai só deste
+// aparelho e volta ao login com o aviso.
+export async function signOutForPasskey() {
+  const supabase = await createClient();
+  await supabase.auth.signOut({ scope: "local" });
+  await clearAppCookies();
+  redirect("/login?sessao=chave");
+}
+
 async function clearAppCookies() {
   const store = await cookies();
   store.delete(HOME_HINT_COOKIE);

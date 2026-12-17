@@ -25,6 +25,7 @@ import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Mail } from "lucide-react";
 import { EntradaShell } from "@/components/shared/entrada-shell";
 import { LastLoginTag } from "@/components/shared/last-login-tag";
+import { PasskeySignInButton } from "@/components/shared/passkey-sign-in-button";
 import { readLastLogin, saveLastLogin, type LoginMethod } from "@/lib/last-login";
 import { SESSION_END_MESSAGES, parseSessionEndReason, type SessionEndReason } from "@/lib/session-policy";
 
@@ -180,6 +181,8 @@ export default function LoginPage() {
               </form>
             </Card>
           )}
+
+          <PasskeySignInButton lastUsed={lastLogin === "passkey"} className="h-11" />
 
           <p className="pt-1 text-center text-sm text-muted-foreground">
             Ainda não tem conta?{" "}

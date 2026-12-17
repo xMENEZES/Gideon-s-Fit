@@ -1,0 +1,36 @@
+# Chave de acesso (passkey)
+
+## O que é
+
+Entrar com a digital, o rosto ou o PIN do aparelho, sem digitar senha. O aparelho guarda a chave privada; o Supabase guarda só a parte pública. Não há senha para vazar nem para digitar em página falsa. É opcional: e-mail e Google continuam valendo.
+
+## Regras
+
+- **Criar** (Perfil > Informações da Conta > **Chaves de acesso**, todos os perfis): `supabase.auth.registerPasskey()`. Só para quem já tem conta (o Supabase não cria conta por chave de acesso). Quando o Supabase devolve o nome genérico "Passkey" (gerenciador de senhas não reconhecido), o app troca pelo do aparelho (`deviceLabel`, ex.: "Android · Chrome").
+- **Login recente para criar: 15 minutos** (`PASSKEY_RECENT_LOGIN_MINUTES`, conferido pelo claim `amr` do token, o login mais recente da sessão). Sem isso, quem pegasse uma sessão esquecida aberta cadastraria a própria chave e continuaria entrando depois da troca de senha. Fora do prazo, o cartão mostra o aviso e "Entrar de novo" sai deste aparelho e volta ao login com o motivo (`/login?sessao=chave`).
+- **Entrar** (tela de login, abaixo de "Entrar com e-mail"): `supabase.auth.signInWithPasskey()`. **O Supabase exige o CAPTCHA aqui também** (conferido no banco de testes): o botão tem o próprio widget do Turnstile e só libera quando o token chega. O selo "Último acesso" ganha o valor `passkey`.
+- **Remover:** `supabase.auth.passkey.delete()`, com confirmação. A chave continua no gerenciador de senhas do aparelho, mas deixa de entrar (o aviso sugere apagá-la lá também).
+- **Só aparece onde funciona:** o botão de login some e o cartão avisa quando o navegador não tem `PublicKeyCredential`.
+- **Erros** em português (`passkeyErrorMessage`); cancelar a digital não mostra erro.
+- Sessão aberta por chave de acesso é uma sessão comum: valem os 90 dias, a inatividade e o "Sair de todos os aparelhos" ([sessao](sessao.md)). Excluir a conta apaga as chaves.
+
+## Configuração no painel do Supabase (Authentication > Passkeys)
+
+| Campo | Banco de testes | Produção |
+|---|---|---|
+| Enable Passkey authentication | ligado | ligado |
+| Relying Party Display Name | Gideon's Fit | Gideon's Fit |
+| Relying Party ID | `localhost` | `gideons-fit.vercel.app` |
+| Relying Party Origins | `http://localhost:3010` | `https://gideons-fit.vercel.app` |
+
+## Limites e riscos
+
+- **A chave fica presa ao endereço** (`gideons-fit.vercel.app`). Trocar de domínio, ou o Relying Party ID, invalida todas as chaves criadas: cada pessoa precisa criar outra. `vercel.app` é sufixo público, então o ID tem de ser o endereço completo.
+- **O recurso é experimental no Supabase** (a API pode mudar): conferir este fluxo a cada atualização de `@supabase/supabase-js`.
+- **A regra dos 15 minutos é do app:** quem tiver uma sessão roubada e chamar a API do Supabase direto ainda cria uma chave. Por isso a lista mostra todas as chaves, com o aparelho e o último uso, para remover a que a pessoa não reconhece.
+- O app Android (TWA) roda no Chrome e usa a chave normalmente. Numa futura versão com Capacitor ("Att para App"), o navegador embutido precisaria de plugin nativo.
+- Testado no banco de testes com um autenticador de software (script no navegador), do cadastro ao login, incluindo a assinatura conferida pelo Supabase; no aparelho real a digital/rosto é do sistema.
+
+## Onde está
+
+`src/lib/passkey.ts` (+ testes), `src/components/shared/passkey-sign-in-button.tsx`, `src/components/shared/passkeys-card.tsx`, `signOutForPasskey` em `src/lib/actions/auth.ts`, `src/lib/last-login.ts` e `lastAuthenticatedAt` em `src/lib/session-policy.ts`.

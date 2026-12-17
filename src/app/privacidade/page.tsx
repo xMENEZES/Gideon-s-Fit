@@ -57,8 +57,14 @@ const sections: { title: string; body: React.ReactNode }[] = [
           <strong>Dados técnicos essenciais:</strong> cookies de sessão para manter você conectado (e
           encerrar a sessão por segurança após 90 dias ou 30 dias sem uso),
           a preferência de tema (claro/escuro) e, só no seu aparelho, a última forma de acesso usada
-          (Google ou e-mail), para indicar o botão &quot;Último acesso&quot; na tela de login. Essa
-          informação não é enviada para nós.
+          (Google, e-mail ou chave de acesso), para indicar o botão &quot;Último acesso&quot; na tela de
+          login. Essa informação não é enviada para nós.
+        </li>
+        <li>
+          <strong>Chave de acesso (opcional):</strong> se você criar uma, guardamos só a parte pública
+          da chave, o nome do aparelho (ex.: &quot;Android · Chrome&quot;) e as datas de criação e de
+          último uso. A digital, o rosto ou o PIN são conferidos pelo próprio aparelho e nunca chegam até
+          nós. Você pode remover a chave a qualquer momento em Perfil &gt; Informações da Conta.
         </li>
       </ul>
     ),

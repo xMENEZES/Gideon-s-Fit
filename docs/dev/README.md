@@ -18,6 +18,7 @@ As notas descrevem o comportamento da **versão 1.1.0** em diante. A lista do qu
 | [catalogo-de-exercicios](catalogo-de-exercicios.md) | Sugestões de nome ao montar o treino |
 | [senha-e-login](senha-e-login.md) | Regras da senha nova, erros do servidor e proteção do login |
 | [limite-de-tentativas-de-login](limite-de-tentativas-de-login.md) | Espera progressiva após tentativas erradas de login |
+| [chave-de-acesso](chave-de-acesso.md) | Entrar com a digital, o rosto ou o PIN do aparelho (passkey): criar, entrar e remover |
 | [sessao](sessao.md) | Sair, sair de todos os aparelhos, sessão encerrada no banco, tempo máximo e inatividade |
 | [captcha](captcha.md) | Verificação anti-robô (Cloudflare Turnstile) no login, cadastro e "esqueci a senha" |
 | [gerador-de-treino](gerador-de-treino.md) | Gerador de treino do plano próprio (Usuário Padrão e profissional): classificação, regras, motor e tela |

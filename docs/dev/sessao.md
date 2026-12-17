@@ -27,7 +27,7 @@ Como a sessão de login começa, se renova e termina, e o que o app e o banco fa
 - Sem a 0041, o token de acesso de quem saiu valia no banco até expirar (até 1 h). Encurtar a validade do token só diminuiria a janela; a conferência por pedido fecha. Custo: uma busca por chave primária em `auth.sessions` por pedido.
 - "Sair" só deste aparelho: antes saía de todos (padrão da biblioteca), e sair do computador derrubava o celular. Quem quer sair de todos tem o botão próprio.
 - Sessão amarrada ao IP ou ao aparelho ficou de fora: IP muda o tempo todo no celular (Wi-Fi e 4G), e quem rouba o token fala direto com o Supabase, sem passar pelo app.
-- Login por chave de acesso (biometria, passkey): avaliado; a biblioteca já suporta. Fica para uma mudança própria.
+- Login por chave de acesso (biometria, passkey): ver [chave-de-acesso](chave-de-acesso.md). "Sair de todos os aparelhos" não apaga as chaves; a remoção é no cartão Chaves de acesso.
 
 ## Limites e riscos
 

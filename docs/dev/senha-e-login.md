@@ -22,7 +22,7 @@ Regras para criar uma senha nova (cadastro, convite e redefinição) e como o ap
 ## Por que assim
 
 - A regra do app não fecha a porta sozinha (o navegador pode ser contornado), mas dá resposta imediata e é a mesma que o servidor deve aplicar.
-- **Fora desta mudança:** CAPTCHA (Cloudflare Turnstile) em login, cadastro e "esqueci a senha" e autenticação em dois fatores, tratados em mudanças próprias. Saída, tempo máximo e inatividade da sessão: [sessao](sessao.md).
+- **Fora desta mudança:** CAPTCHA (Cloudflare Turnstile) em login, cadastro e "esqueci a senha" e autenticação em dois fatores, tratados em mudanças próprias. Saída, tempo máximo e inatividade da sessão: [sessao](sessao.md). Chave de acesso: [chave-de-acesso](chave-de-acesso.md).
 
 ## Onde está
 
