@@ -71,7 +71,7 @@ export default function ExcluirContaPage() {
             </li>
             <li>
               Para <strong>profissionais</strong>: os modelos e o que foi montado para o time. As
-              contas dos alunos do time continuam existindo e voltam a ser contas de Usuário Padrão.
+              contas dos alunos do time continuam existindo e voltam a ser contas de Uso Pessoal.
             </li>
           </ul>
           <p className="text-sm leading-relaxed text-muted-foreground">

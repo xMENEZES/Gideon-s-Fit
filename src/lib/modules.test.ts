@@ -7,7 +7,7 @@ const ONLY_WORKOUT = { workout: true, diet: false };
 const ONLY_DIET = { workout: false, diet: true };
 
 describe("quem tem plano próprio", () => {
-  it("Usuário Padrão e profissional têm; aluno de time e administrador não", () => {
+  it("Uso Pessoal e profissional têm; aluno de time e administrador não", () => {
     expect(canHaveOwnPlan("standard")).toBe(true);
     expect(canHaveOwnPlan("trainer")).toBe(true);
     expect(canHaveOwnPlan("student")).toBe(false);
@@ -17,7 +17,7 @@ describe("quem tem plano próprio", () => {
 });
 
 describe("validação da escolha de telas", () => {
-  it("Usuário Padrão precisa de pelo menos uma tela", () => {
+  it("Uso Pessoal precisa de pelo menos uma tela", () => {
     expect(ownModulesError("standard", NONE)).toBe("Escolha pelo menos Treino ou Dieta.");
     expect(ownModulesError("standard", ONLY_WORKOUT)).toBeNull();
     expect(ownModulesError("standard", ONLY_DIET)).toBeNull();

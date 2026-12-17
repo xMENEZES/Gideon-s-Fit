@@ -52,7 +52,7 @@ export async function requestToJoinTeam(rawCode: string) {
   if (!userId || !profile) return { error: "Não autenticado." };
   if (profile.role === "student") return { error: "Você já faz parte de um time." };
   if (profile.role !== "standard") {
-    return { error: "Apenas Usuários Padrão podem entrar no time de um profissional." };
+    return { error: "Apenas contas de Uso Pessoal podem entrar no time de um profissional." };
   }
 
   const code = rawCode.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");

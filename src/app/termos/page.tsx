@@ -52,10 +52,10 @@ const sections: { title: string; body: React.ReactNode }[] = [
     body: (
       <ul className="list-disc space-y-1 pl-5">
         <li>
-          <strong>Usuário Padrão:</strong> monta e acompanha o próprio plano de treino e de alimentação.
+          <strong>Uso Pessoal:</strong> monta e acompanha o próprio plano de treino e de alimentação.
         </li>
         <li>
-          <strong>Profissional:</strong> monta protocolos para os alunos do seu time e, se quiser, para si mesmo.
+          <strong>Uso Profissional:</strong> monta protocolos para os alunos do seu time e, se quiser, para si mesmo.
         </li>
         <li>
           <strong>Aluno de um time:</strong> segue os protocolos montados pelo profissional. Ao entrar num time (pelo

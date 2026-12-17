@@ -21,7 +21,7 @@ As notas descrevem o comportamento da **versão 1.1.0** em diante. A lista do qu
 | [chave-de-acesso](chave-de-acesso.md) | Entrar com a digital, o rosto ou o PIN do aparelho (passkey): criar, entrar e remover |
 | [sessao](sessao.md) | Sair, sair de todos os aparelhos, sessão encerrada no banco, tempo máximo e inatividade |
 | [captcha](captcha.md) | Verificação anti-robô (Cloudflare Turnstile) no login, cadastro e "esqueci a senha" |
-| [gerador-de-treino](gerador-de-treino.md) | Gerador de treino do plano próprio (Usuário Padrão e profissional): classificação, regras, motor e tela |
+| [gerador-de-treino](gerador-de-treino.md) | Gerador de treino do plano próprio (Uso Pessoal e profissional): classificação, regras, motor e tela |
 | [dados-corporais](dados-corporais.md) | Configurações > Informações de Perfil: data de nascimento, altura e peso (consentimento, 18+ e acesso do profissional) |
 | [app-android](app-android.md) | App Android (TWA): `assetlinks.json`, impressões digitais da assinatura e como refazer o APK |
 | [times-e-perfis](times-e-perfis.md) | Perfis, times, código e solicitações |

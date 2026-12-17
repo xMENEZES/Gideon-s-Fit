@@ -5,7 +5,7 @@
 | Perfil | O que faz |
 |---|---|
 | **Profissional** | Monta treino e protocolo alimentar dos alunos, usa modelos, edita as mensagens de incentivo, liga o ranking e aprova entradas no time (escolhendo as telas do aluno). Pode também ter o próprio treino/dieta em "Meu plano" ([escolha-de-telas](escolha-de-telas.md)). Cadastro livre, sem aprovação. |
-| **Usuário Padrão** (`standard`) | Plano próprio em `/meu-plano`: monta e treina o próprio protocolo, com as telas que escolheu (Treino e/ou Dieta). Pode pedir para entrar num time. |
+| **Uso Pessoal** (`standard`) | Plano próprio em `/meu-plano`: monta e treina o próprio protocolo, com as telas que escolheu (Treino e/ou Dieta). Pode pedir para entrar num time. |
 | **Aluno do time** | Segue o protocolo montado pelo profissional, em `/aluno`. Registra carga e refeições. |
 | **Administrador** | Área `/admin`: convida profissionais. |
 
@@ -13,14 +13,14 @@ O cadastro é aberto (Google ou e-mail e senha). O **convite por e-mail de aluno
 
 ## Plano próprio
 
-Quem usa o plano próprio tem uma linha "solo" em `students` com `trainer_id = profile_id`. Assim, o plano próprio e o de aluno compartilham as mesmas tabelas e telas. O Usuário Padrão sempre tem essa linha; o profissional só quando liga Treino ou Dieta para si mesmo. Essa linha nunca conta como aluno (listas, alertas, ranking, cota e admin a ignoram).
+Quem usa o plano próprio tem uma linha "solo" em `students` com `trainer_id = profile_id`. Assim, o plano próprio e o de aluno compartilham as mesmas tabelas e telas. O Uso Pessoal sempre tem essa linha; o profissional só quando liga Treino ou Dieta para si mesmo. Essa linha nunca conta como aluno (listas, alertas, ranking, cota e admin a ignoram).
 
 ## Entrar e sair do time
 
-- O profissional gera um **código de time de 8 caracteres** (`team_codes`). O Usuário Padrão envia uma solicitação em "Entrar no Time" (`team_join_requests`) e **só entra quando o profissional aprova**. Ao entrar, o plano próprio fica oculto.
+- O profissional gera um **código de time de 8 caracteres** (`team_codes`). O Uso Pessoal envia uma solicitação em "Entrar no Time" (`team_join_requests`) e **só entra quando o profissional aprova**. Ao entrar, o plano próprio fica oculto.
 - Um limite atômico de tentativas de código (função `register_join_attempt`) evita adivinhar códigos.
-- O aluno pode **sair do time sozinho**: o que o profissional montou para ele é apagado e a pessoa volta a Usuário Padrão.
-- Excluir a conta é decisão da própria pessoa (Configurações > Permissões, `/conta/informacoes`, com o e-mail digitado para confirmar). Profissional excluído: os alunos viram Usuário Padrão. O administrador não se exclui.
+- O aluno pode **sair do time sozinho**: o que o profissional montou para ele é apagado e a pessoa volta a Uso Pessoal.
+- Excluir a conta é decisão da própria pessoa (Configurações > Permissões, `/conta/informacoes`, com o e-mail digitado para confirmar). Profissional excluído: os alunos viram Uso Pessoal. O administrador não se exclui.
 
 ## Regras de segurança
 

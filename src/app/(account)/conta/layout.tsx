@@ -7,9 +7,9 @@ import { SectionTabs } from "@/components/shared/section-tabs";
 
 const ROLE_LABEL: Record<string, string> = {
   admin: "Administrador",
-  trainer: "Profissional",
+  trainer: "Uso Profissional",
   student: "Aluno de um time",
-  standard: "Usuário Padrão",
+  standard: "Uso Pessoal",
 };
 
 // Configurações (ícone de engrenagem; antes "Perfil" e "Minha conta"): "Informações de Perfil" (data

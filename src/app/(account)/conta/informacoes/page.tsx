@@ -41,7 +41,7 @@ export default async function ContaInformacoesPage() {
         <CardContent className="flex flex-col gap-4">
           {role === "trainer" && (
             <p className="rounded-lg border border-border bg-muted/40 p-3 text-sm text-muted-foreground">
-              Os alunos do seu time continuam com a conta deles e voltam a ser Usuários Padrão. O que
+              Os alunos do seu time continuam com a conta deles e voltam a ser contas de Uso Pessoal. O que
               você montou para eles (protocolos do time) e os seus modelos serão apagados.
             </p>
           )}
