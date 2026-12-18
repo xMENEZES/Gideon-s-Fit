@@ -1,0 +1,11 @@
+#!/bin/sh
+# Recusa push direto na main (o plano gratuito do GitHub não protege a main de repositório privado;
+# veja docs/VERSIONAMENTO.md). Toda mudança entra por Pull Request.
+# Ativar uma vez por clone:  git config core.hooksPath .githooks
+while read local_ref local_sha remote_ref remote_sha; do
+  if [ "$remote_ref" = "refs/heads/main" ]; then
+    echo "push direto na main recusado: abra um Pull Request a partir de uma branch." >&2
+    exit 1
+  fi
+done
+exit 0
