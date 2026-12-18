@@ -15,6 +15,22 @@ export const getSessionUserId = cache(async () => {
   return data?.claims?.sub ?? null;
 });
 
+// Como getSessionUserId, mas confirma no banco que a sessão ainda existe (public.check_session,
+// migração 0041): o token sozinho continua passando na conferência local por até 1 h depois de
+// "Sair" ou "Sair de todos os aparelhos". Use nas ações que gravam com a chave de serviço, que não
+// passam pelo check_session (BAIXO-02 da revisão de 18/12/2026). Qualquer erro conta como sem sessão.
+export const getLiveSessionUserId = cache(async () => {
+  const userId = await getSessionUserId();
+  if (!userId) return null;
+  const supabase = await createClient();
+  const { error } = await supabase.from("profiles").select("id").eq("id", userId).maybeSingle();
+  if (error) {
+    if (error.code !== SESSION_EXPIRED_CODE) console.error("getLiveSessionUserId:", error.code);
+    return null;
+  }
+  return userId;
+});
+
 export const getProfile = cache(async () => {
   const userId = await getSessionUserId();
   if (!userId) return null;

@@ -27,6 +27,19 @@ Gatilhos `quota_*` levantam `quota_exceeded:<chave>` quando a conta passa do lim
 - **Lembrete:** colunas obrigatórias (como `created_by` em `exercise_load_logs`) precisam ser preenchidas nos inserts de teste, senão o teste falha antes de checar o que importa.
 - O comando de isolamento entre contas (`rls_isolation_probe.sql`) tem a referência em `rls_baseline_2026-10-07.md`.
 
+## Administrador (como promover)
+
+Promover uma conta a administrador **não** entra em migração (BAIXO-09 da revisão de 18/12/2026): a `0007_admin_setup.sql` fixou um e-mail no código, o que deixa dado pessoal no repositório e promove quem tiver aquele e-mail em qualquer banco onde a migração rodar. Ela já foi aplicada e fica como está (o histórico do Git não muda); daqui em diante, a promoção é manual, no SQL Editor do projeto certo, pelo `id` da conta:
+
+```sql
+-- 1) Confira a conta (Authentication > Users, ou):
+select id, email, role from public.profiles where email = '<e-mail da conta>';
+-- 2) Promova pelo id conferido:
+update public.profiles set role = 'admin' where id = '<id>';
+```
+
+Rebaixar: o mesmo `update` com `role = 'trainer'` (ou o papel anterior). Ao criar um banco novo a partir das migrações, a `0007` não promove ninguém se o e-mail não existir; promova à mão como acima.
+
 ## Ambientes
 
 Há um **banco de testes (staging)** separado do de produção, com contas e dados fictícios. O ambiente local e os previews da Vercel usam o de testes; só o deploy de produção usa o de produção. Detalhes e a ordem de deploy em [VERSIONAMENTO](../VERSIONAMENTO.md).
