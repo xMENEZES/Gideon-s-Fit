@@ -3,7 +3,9 @@ import {
   ACTIVITY_REFRESH_MS,
   INACTIVITY_LIMIT_DAYS,
   SESSION_MAX_AGE_DAYS,
+  EMAIL_LINK_MAX_MINUTES,
   activityValue,
+  cameFromRecentEmailLink,
   parseActivity,
   parseSessionEndReason,
   sessionStartedAt,
@@ -85,5 +87,28 @@ describe("parseSessionEndReason", () => {
     expect(parseSessionEndReason("todas")).toBe("todas");
     expect(parseSessionEndReason("<script>")).toBeNull();
     expect(parseSessionEndReason(null)).toBeNull();
+  });
+});
+
+describe("cameFromRecentEmailLink", () => {
+  const NOW = Date.UTC(2026, 11, 18, 15, 0, 0);
+  const sec = (ms: number) => Math.floor(ms / 1000);
+  const limit = EMAIL_LINK_MAX_MINUTES * 60 * 1000;
+
+  it("aceita link do e-mail (otp) dentro do prazo", () => {
+    expect(cameFromRecentEmailLink({ amr: [{ method: "otp", timestamp: sec(NOW - 60_000) }] }, NOW)).toBe(true);
+    expect(cameFromRecentEmailLink({ amr: [{ method: "recovery", timestamp: sec(NOW - limit) }] }, NOW)).toBe(true);
+  });
+
+  it("recusa link antigo, data futura e outras formas de entrar", () => {
+    expect(cameFromRecentEmailLink({ amr: [{ method: "otp", timestamp: sec(NOW - limit) - 1 }] }, NOW)).toBe(false);
+    expect(cameFromRecentEmailLink({ amr: [{ method: "otp", timestamp: sec(NOW + 10 * 60_000) }] }, NOW)).toBe(false);
+    expect(cameFromRecentEmailLink({ amr: [{ method: "password", timestamp: sec(NOW) }] }, NOW)).toBe(false);
+    expect(cameFromRecentEmailLink({ amr: [{ method: "oauth", timestamp: sec(NOW) }] }, NOW)).toBe(false);
+  });
+
+  it("sem claim, recusa", () => {
+    expect(cameFromRecentEmailLink(null, NOW)).toBe(false);
+    expect(cameFromRecentEmailLink({ amr: "otp" }, NOW)).toBe(false);
   });
 });

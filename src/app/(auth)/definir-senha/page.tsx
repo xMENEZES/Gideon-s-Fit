@@ -4,6 +4,7 @@ import { useState } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { createClient } from "@/lib/supabase/client";
+import { afterPasswordChanged } from "@/lib/actions/auth";
 import {
   definirSenhaSchema,
   type DefinirSenhaInput,
@@ -56,6 +57,7 @@ export default function DefinirSenhaPage() {
     }
 
     await supabase.from("profiles").update({ full_name: fullName }).eq("id", userData.user.id);
+    await afterPasswordChanged();
 
     // Navegação completa (não pelo roteador): renova a sessão e os dados do servidor.
     window.location.assign("/");

@@ -2,9 +2,12 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { SUPABASE_JWKS } from "@/lib/supabase/jwks";
+import { isRecentLogin } from "@/lib/session-policy";
 
-// Exclusão definitiva da PRÓPRIA conta. Só vale para a sessão logada e exige que a pessoa
-// digite o e-mail da conta. Apagar o usuário de autenticação remove em cascata o perfil, os
+// Exclusão definitiva da PRÓPRIA conta. Só vale para a sessão logada, exige ter entrado há pouco
+// (conferido aqui, no servidor, pelo token verificado: uma sessão esquecida aberta ou roubada não
+// basta) e que a pessoa digite o e-mail da conta. Apagar o usuário de autenticação remove em cascata o perfil, os
 // vínculos, os protocolos, as refeições, as cargas e os registros.
 //
 // Profissional com time: antes de apagar, os alunos do time são desvinculados e voltam a ser
@@ -16,6 +19,11 @@ export async function deleteMyAccount(confirmEmail: string) {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user?.email) return { error: "Não autenticado." };
+
+  const { data: claimsData } = await supabase.auth.getClaims(undefined, { jwks: SUPABASE_JWKS });
+  if (!isRecentLogin(claimsData?.claims, Date.now()) || claimsData?.claims?.sub !== user.id) {
+    return { needsReauth: true as const, error: "Por segurança, entre de novo para excluir a conta." };
+  }
 
   if (confirmEmail.trim().toLowerCase() !== user.email.toLowerCase()) {
     return { error: "O e-mail digitado não confere com o da sua conta." };

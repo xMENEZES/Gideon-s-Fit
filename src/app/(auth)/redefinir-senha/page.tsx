@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useForm, useWatch } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { createClient } from "@/lib/supabase/client";
+import { afterPasswordChanged } from "@/lib/actions/auth";
 import {
   redefinirSenhaSchema,
   type RedefinirSenhaInput,
@@ -53,6 +54,8 @@ export default function RedefinirSenhaPage() {
       );
       return;
     }
+    // Remove as chaves de acesso e encerra os outros aparelhos: tira o acesso de quem pegou a sessão.
+    await afterPasswordChanged();
     // Navegação completa (não pelo roteador): renova a sessão e os dados do servidor.
     window.location.assign("/");
   }
