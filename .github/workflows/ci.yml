@@ -58,6 +58,11 @@ jobs:
       - name: Instalar dependências
         run: npm ci
 
+      # Barra dependência com falha conhecida alta ou crítica (produção e desenvolvimento).
+      # Se quebrar: aplicar o PR de segurança do Dependabot ou `npm audit fix` numa branch.
+      - name: Auditoria de dependências
+        run: npm audit --audit-level=high
+
       - name: Tipos (tsc)
         run: npx tsc --noEmit
 
