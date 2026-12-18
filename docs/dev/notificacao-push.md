@@ -15,6 +15,7 @@ Com a tela do celular bloqueada, a página é suspensa: o alarme do app (bipes e
 ## Regras e limites
 
 - **Descanso de 5 a 240 segundos.** A função fica viva durante todo o descanso, e a rota tem tempo máximo de 300 s (Fluid Compute da Vercel). Descansos mais longos seguem só com o alerta do app aberto.
+- **Espera que se encerra no cancelamento e teto por hora** (desde 18/12/2026, MÉDIO-02 da revisão de segurança): a função espera em pedaços de 10 s (`ALARM_CHECK_MS`) e, a cada um, confere se o aviso ainda está pendente; cancelado, ela termina na hora. A rota também recusa (429) quem já criou 60 avisos na última hora (`MAX_ALARMS_PER_HOUR`, cancelados contam), além do limite de 5 pendentes do banco. Antes, agendar e cancelar em laço prendia uma função da Vercel por até 240 s a cada pedido.
 - **Teto de 5 avisos pendentes por conta** (gatilho `quota_rest_alarms`), porque cada um prende uma função do servidor. Avisos com mais de 1 dia são apagados.
 - **TTL de 60 s e urgência alta.** Um aviso de descanso que chega com minutos de atraso não serve. O Android pode atrasar notificações com a economia de bateria.
 - **O som é o da notificação do sistema**, não os 6 bipes do app. No iPhone só funciona com o app adicionado à tela inicial.

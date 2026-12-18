@@ -45,6 +45,20 @@ export function pushPayload(label: string | null): PushPayload {
   };
 }
 
+// Limite de avisos CRIADOS por hora, por pessoa (além dos 5 pendentes do banco). Cancelar um aviso
+// libera a cota de pendentes, mas a função que espera por ele custa até 240 s na Vercel: sem este
+// teto, agendar e cancelar em laço prendia centenas de funções (MÉDIO-02 da revisão de 18/12/2026).
+// Uso normal: um aviso por série, bem abaixo disso.
+export const MAX_ALARMS_PER_HOUR = 60;
+
+// De quanto em quanto tempo a espera confere se o aviso foi cancelado (e termina na hora).
+export const ALARM_CHECK_MS = 10_000;
+
+// Próximo cochilo da espera: o que falta, em pedaços de no máximo ALARM_CHECK_MS.
+export function nextSleepMs(dueAtIso: string, nowMs: number): number {
+  return Math.min(msUntil(dueAtIso, nowMs), ALARM_CHECK_MS);
+}
+
 // Milissegundos que faltam para o horário do aviso (nunca negativo).
 export function msUntil(dueAtIso: string, nowMs: number): number {
   const due = Date.parse(dueAtIso);

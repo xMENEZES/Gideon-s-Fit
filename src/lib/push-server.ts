@@ -3,7 +3,7 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import webpush from "web-push";
 import type { Database } from "@/lib/types/database.types";
-import { msUntil, pushPayload } from "@/lib/rest-push";
+import { msUntil, nextSleepMs, pushPayload } from "@/lib/rest-push";
 
 type Client = SupabaseClient<Database>;
 
@@ -34,7 +34,18 @@ function configure() {
 // aviso já está cancelado e nada é enviado; se dois processos chegarem juntos, só um leva a linha.
 export async function sendRestAlarm(supabase: Client, alarmId: string, dueAt: string, label: string | null) {
   try {
-    await new Promise((resolve) => setTimeout(resolve, msUntil(dueAt, Date.now())));
+    // Espera em pedaços e confere se o aviso ainda está pendente: se a pessoa pausou ou reiniciou o
+    // cronômetro, a função termina na hora em vez de ficar presa até o fim do descanso.
+    while (msUntil(dueAt, Date.now()) > 0) {
+      await new Promise((resolve) => setTimeout(resolve, nextSleepMs(dueAt, Date.now())));
+      if (msUntil(dueAt, Date.now()) <= 0) break;
+      const { data: current } = await supabase
+        .from("rest_alarms")
+        .select("status")
+        .eq("id", alarmId)
+        .maybeSingle();
+      if (!current || current.status !== "pending") return;
+    }
 
     const { data: claimed } = await supabase
       .from("rest_alarms")

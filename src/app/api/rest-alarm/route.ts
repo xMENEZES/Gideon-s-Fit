@@ -2,7 +2,7 @@ import { after } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { getSessionUserId } from "@/lib/auth/session";
 import { quotaMessage } from "@/lib/quota";
-import { parseAlarmRequest } from "@/lib/rest-push";
+import { MAX_ALARMS_PER_HOUR, parseAlarmRequest } from "@/lib/rest-push";
 import { pushConfigured, sendRestAlarm } from "@/lib/push-server";
 
 // Cada aviso mantém esta função viva até o fim do descanso (até 240 s). O limite de 300 s é o
@@ -34,6 +34,21 @@ export async function POST(request: Request) {
     .from("push_subscriptions")
     .select("id", { count: "exact", head: true });
   if (!count) return Response.json({ scheduled: false, reason: "no_subscription" });
+
+  // Teto de avisos criados na última hora (cancelados contam): cada aviso prende uma função.
+  const hourAgo = new Date(Date.now() - 60 * 60 * 1000).toISOString();
+  const { count: recent, error: recentError } = await supabase
+    .from("rest_alarms")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", userId)
+    .gte("created_at", hourAgo);
+  if (recentError) return Response.json({ error: "Não foi possível agendar o aviso." }, { status: 500 });
+  if ((recent ?? 0) >= MAX_ALARMS_PER_HOUR) {
+    return Response.json(
+      { error: "Muitos avisos de descanso na última hora. Tente de novo mais tarde." },
+      { status: 429 }
+    );
+  }
 
   const dueAt = new Date(Date.now() + parsed.seconds * 1000).toISOString();
   const { data, error } = await supabase
