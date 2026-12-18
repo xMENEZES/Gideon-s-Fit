@@ -72,18 +72,25 @@ export async function POST(request: Request) {
   if (error.code === "captcha_failed") return reply({ ok: false, error: "captcha" }, 400);
   if (error.status === 429) return reply({ ok: false, error: "rate_limited" }, 429);
 
-  // Só erro de e-mail ou senha conta contra o IP; falha do servidor ou e-mail por confirmar, não.
+  // Só erro de e-mail ou senha (com o CAPTCHA já aceito pelo Supabase) conta contra o IP e contra o
+  // e-mail de qualquer IP; falha do servidor, CAPTCHA recusado ou e-mail por confirmar, não.
   let retryAfter = waitAfter;
   if (error.code === "invalid_credentials" && throttleOk) {
-    const [ip] = LOGIN_THROTTLE_POLICY;
-    const failed = await admin.rpc("login_throttle_fail", {
-      p_key: ipKey,
-      p_step: ip.step,
-      p_decay: ip.decay,
-      p_schedule: ip.schedule,
-    });
-    if (failed.error) console.error("login_throttle_fail falhou:", failed.error.code);
-    else retryAfter = Math.max(retryAfter, failed.data ?? 0);
+    const [ip, , em] = LOGIN_THROTTLE_POLICY;
+    const counters: [string, typeof ip][] = [
+      [ipKey, ip],
+      [emKey, em],
+    ];
+    for (const [key, policy] of counters) {
+      const failed = await admin.rpc("login_throttle_fail", {
+        p_key: key,
+        p_step: policy.step,
+        p_decay: policy.decay,
+        p_schedule: policy.schedule,
+      });
+      if (failed.error) console.error("login_throttle_fail falhou:", failed.error.code);
+      else retryAfter = Math.max(retryAfter, failed.data ?? 0);
+    }
   }
   return reply({ ok: false, error: "invalid", retryAfter: retryAfter || undefined }, 401);
 }

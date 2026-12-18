@@ -18,11 +18,11 @@ Atraso progressivo nas tentativas de login por e-mail e senha: depois de 3 tenta
 |---|---|---|---|---|
 | e-mail + IP | tentativas | 3 | 1 min, 5 min, 15 min, 1 h (repete 1 h) | 24 h |
 | IP | erros, em qualquer e-mail | 20 | 1 min, 5 min, 15 min, 1 h | 1 h |
-| e-mail (qualquer IP) | tentativas | 10 | 1 min, 5 min, 15 min (máximo) | 1 h |
+| e-mail (qualquer IP) | erros de senha (com o CAPTCHA aceito) | 10 | 1 min, 5 min, 15 min (máximo) | 1 h |
 
 - **E-mail + IP** é o principal (o exemplo do pedido: 3 erros, 1 min; mais 3, 5 min).
 - **IP** pega quem testa muitos e-mails; o limite é alto porque várias pessoas dividem um IP (rede da academia).
-- **E-mail de qualquer IP** pega o ataque vindo de vários IPs. É curto e com limite alto de propósito: qualquer pessoa pode errar a senha de outra de propósito, e isso não pode travar a conta dela por muito tempo.
+- **E-mail de qualquer IP** pega o ataque vindo de vários IPs. É curto e com limite alto de propósito: qualquer pessoa pode errar a senha de outra de propósito, e isso não pode travar a conta dela por muito tempo. **Só conta depois de o Supabase aceitar o CAPTCHA e recusar a senha** (desde 18/12/2026, MÉDIO-01): antes contava na chegada, e um robô com token de CAPTCHA falso travava o login da vítima sem parar, sem resolver CAPTCHA nenhum.
 - Tentativa barrada não conta nem prolonga a espera. E-mail que não existe é contado igual (não revela quem tem conta).
 - Os números ficam num lugar só, em `LOGIN_THROTTLE_POLICY`; o banco só tem o mecanismo. Mudar os degraus não exige migração.
 
@@ -35,7 +35,7 @@ A tabela `login_throttle` guarda só **hashes** (HMAC-SHA256, com a chave de ser
 - **Vale para quem usa a tela do app.** Quem chama o Supabase direto com a chave pública (que está no navegador) escapa desta espera. Fechar isso é papel do CAPTCHA do Supabase, que também vale para chamadas diretas, e do limite por IP do próprio Supabase.
 - **Se o contador falhar** (banco fora do ar, migração não rodada), a rota deixa o login seguir sem ele e registra o erro: as pessoas não ficam sem entrar. Por isso a ordem do deploy é migração, depois app.
 - **Atrás de NAT** (academia, empresa) o contador de IP vê todos como um só; por isso o limite é de 20 erros.
-- **Atacante pode atrasar a pessoa certa:** errar a senha dela 3 vezes a partir do mesmo IP só trava aquele IP; de IPs diferentes, só com 10 tentativas, por no máximo 15 minutos.
+- **Atacante pode atrasar a pessoa certa:** errar a senha dela 3 vezes a partir do mesmo IP só trava aquele IP; de IPs diferentes, só com 10 erros de senha que passaram pelo CAPTCHA (cada um exige resolver um desafio), por no máximo 15 minutos. Na homologação o CAPTCHA usa a chave de teste da Cloudflare, que aprova qualquer token: lá o contador por e-mail ainda sobe com token falso.
 - O IP vem de `x-real-ip` / `x-forwarded-for`, preenchidos pela Vercel (o cliente não escolhe). Fora da Vercel (local), todos aparecem como "desconhecido".
 
 ## Onde está

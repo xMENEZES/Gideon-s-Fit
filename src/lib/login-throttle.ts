@@ -23,8 +23,10 @@ export const LOGIN_THROTTLE_POLICY: [Counter, Counter, Counter] = [
   // 12 em diante -> 1 h.
   { step: 3, decay: 24 * 60 * 60, schedule: [60, 5 * 60, 15 * 60, 60 * 60], count_now: true },
   // Mesmo e-mail, de qualquer IP (ataque vindo de vários IPs). Limite alto e espera curta, para
-  // ninguém conseguir travar a conta de outra pessoa por muito tempo.
-  { step: 10, decay: 60 * 60, schedule: [60, 5 * 60, 15 * 60], count_now: true },
+  // ninguém conseguir travar a conta de outra pessoa por muito tempo. Só conta DEPOIS de o Supabase
+  // aceitar o CAPTCHA e recusar a senha (como o de IP): antes, um robô com token falso subia este
+  // contador e travava o login da vítima sem parar (MÉDIO-01 da revisão de 18/12/2026).
+  { step: 10, decay: 60 * 60, schedule: [60, 5 * 60, 15 * 60], count_now: false },
 ];
 
 export function normalizeEmail(email: string): string {
