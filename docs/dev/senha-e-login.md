@@ -31,6 +31,12 @@ Regras para criar uma senha nova (cadastro, convite e redefinição) e como o ap
 - Excluir a conta exige ter entrado nos últimos 15 minutos, conferido no servidor pelo token verificado (`deleteMyAccount`). Fora do prazo, a tela oferece "Entrar de novo" (`/login?sessao=excluir`).
 - **Limite:** a troca de senha vai do navegador direto ao Supabase. Quem tiver o token pode chamar a API sem passar pelas telas; aí só vale o "Secure password change" do painel, que exige reautenticação apenas para sessões com mais de 24 horas. O que o app garante é cortar a persistência: a redefinição de senha e "Sair de todos os aparelhos" removem as chaves e encerram as sessões.
 
+## Links de e-mail e retorno do login (desde 18/12/2026, ALTO-02)
+
+- Todo link de e-mail (confirmação de cadastro, recuperação de senha e **convite de profissional**) passa por `/auth/confirm?token_hash=...&type=...`: o token só é validado quando a pessoa clica no botão.
+- Template **Invite user** no painel do Supabase (Authentication > Emails), nos dois projetos (testes e produção): o link deve ser `{{ .RedirectTo }}?token_hash={{ .TokenHash }}&type=invite`. O `inviteTrainer` manda `redirectTo = <site>/auth/confirm`. Sem essa troca, o convite cai no `/auth/callback` e não funciona.
+- `/auth/callback` aceita só `?code=` (login com Google, PKCE). Tokens no fragmento (`#access_token=`) são ignorados: com eles, qualquer pessoa montaria um link que faz a vítima usar a conta do atacante. `?error_description=` não é mostrado (mensagem fixa) e `?next=` passa por `safeNextPath` (`src/lib/safe-next.ts`), que interpreta o endereço como o navegador e só aceita o próprio site.
+
 ## Onde está
 
 `src/lib/password-rules.ts`, `src/lib/auth-errors.ts`, `src/components/shared/password-requirements.tsx`, `src/lib/validations/auth.schema.ts` e as telas em `src/app/(auth)/` (cadastro, definir-senha, redefinir-senha).
