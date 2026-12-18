@@ -7,7 +7,7 @@ import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 
-// Destino dos links de e-mail (confirmação de cadastro e redefinição de senha).
+// Destino dos links de e-mail (confirmação de cadastro, redefinição de senha e convite).
 // O link do e-mail traz um token de uso único (?token_hash=) que só é validado
 // quando a pessoa clica no botão. Scanners de e-mail só fazem GET e não clicam,
 // então não consomem o token — o que acontecia com o link padrão do Supabase.
@@ -18,6 +18,11 @@ const COPY: Record<string, { title: string; description: string; button: string 
     title: "Redefinir senha",
     description: "Clique no botão para escolher uma nova senha.",
     button: "Continuar",
+  },
+  invite: {
+    title: "Aceitar convite",
+    description: "Clique no botão para aceitar o convite e criar a sua senha.",
+    button: "Aceitar convite",
   },
   default: {
     title: "Confirmar e-mail",

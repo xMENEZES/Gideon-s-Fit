@@ -9,6 +9,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - **Sessão roubada não vira mais acesso permanente:** "Sair de todos os aparelhos" e a troca ou redefinição de senha pelas telas do app passam a **remover todas as chaves de acesso** da conta (e a troca de senha encerra as sessões dos outros aparelhos). Quem tiver criado uma chave com a sessão de outra pessoa perde o acesso assim que ela reage. A própria pessoa precisa criar as chaves de novo.
 - **Excluir a conta** passa a exigir ter entrado nos últimos 15 minutos, conferido no servidor; fora do prazo, a tela oferece "Entrar de novo".
 - As telas **Nova senha** (`/redefinir-senha`) e **Complete seu cadastro** (`/definir-senha`) só abrem para quem acabou de chegar pelo link do e-mail; qualquer outra sessão vai para Configurações. Sem migração.
+- **Retorno do login (`/auth/callback`):** deixa de aceitar sessão pelo fragmento da URL (um link montado por outra pessoa podia fazer a vítima usar a conta dela), passa a validar o destino `?next=` como o navegador o interpreta (fechava o desvio com `%09` para outro site) e não mostra mais texto vindo da URL. O **convite de profissional** passa a usar `/auth/confirm`, como os outros links de e-mail: exige trocar o template "Invite user" no Supabase **antes** do deploy. Sem migração.
 
 ## [1.8.1] - 2026-11-12
 

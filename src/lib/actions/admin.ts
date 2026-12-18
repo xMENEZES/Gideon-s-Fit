@@ -33,7 +33,11 @@ export async function inviteTrainer(input: InviteTrainerInput) {
 
   const { error: inviteError } = await admin.auth.admin.inviteUserByEmail(parsed.data.email, {
     data: { role: "trainer" },
-    redirectTo: `${siteUrl}/auth/callback`,
+    // O template "Invite user" do Supabase monta o link como
+    // {{ .RedirectTo }}?token_hash={{ .TokenHash }}&type=invite (veja docs/dev/senha-e-login.md):
+    // a pessoa confirma em /auth/confirm e segue para /definir-senha. O /auth/callback não aceita
+    // mais tokens no fragmento.
+    redirectTo: `${siteUrl}/auth/confirm`,
   });
 
   if (inviteError) {
