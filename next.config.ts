@@ -6,7 +6,8 @@ const isDev = process.env.NODE_ENV !== "production";
 // violações além do teste de `eval` do zod, que é capturado e inofensivo). Para voltar a só
 // registrar sem bloquear, troque o nome do cabeçalho para "Content-Security-Policy-Report-Only".
 //  - 'unsafe-inline' em script/style é exigido pelos scripts embutidos do Next.js e pelo
-//    estilo do Tailwind; o próximo passo de endurecimento é usar nonces.
+//    estilo do Tailwind. Nonce e SRI foram medidos e descartados em 18/12/2026 (risco aceito):
+//    veja docs/dev/seguranca-csp.md. A barreira contra XSS é a regra de lint em eslint.config.mjs.
 //  - connect-src libera o Supabase (API e tempo real); frame-src libera só o YouTube.
 // O CAPTCHA (Cloudflare Turnstile) carrega um script e um iframe de challenges.cloudflare.com.
 const turnstile = "https://challenges.cloudflare.com";

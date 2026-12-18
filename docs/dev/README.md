@@ -19,6 +19,7 @@ As notas descrevem o comportamento da **versão 1.1.0** em diante. A lista do qu
 | [senha-e-login](senha-e-login.md) | Regras da senha nova, erros do servidor e proteção do login |
 | [limite-de-tentativas-de-login](limite-de-tentativas-de-login.md) | Espera progressiva após tentativas erradas de login |
 | [chave-de-acesso](chave-de-acesso.md) | Entrar com a digital, o rosto ou o PIN do aparelho (passkey): criar, entrar e remover |
+| [seguranca-csp](seguranca-csp.md) | CSP com `'unsafe-inline'` como risco aceito, medições de nonce/SRI e a barreira de lint contra HTML cru |
 | [sessao](sessao.md) | Sair, sair de todos os aparelhos, sessão encerrada no banco, tempo máximo e inatividade |
 | [captcha](captcha.md) | Verificação anti-robô (Cloudflare Turnstile) no login, cadastro e "esqueci a senha" |
 | [gerador-de-treino](gerador-de-treino.md) | Gerador de treino do plano próprio (Uso Pessoal e profissional): classificação, regras, motor e tela |

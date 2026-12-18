@@ -5,6 +5,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## Não lançado
 
 ### Segurança
+- **CSP:** `'unsafe-inline'` registrado como risco aceito (nonce deixaria a abertura do app 0,4–0,7 s mais lenta; SRI quebra o app), com medições em `docs/dev/seguranca-csp.md`. O lint passa a proibir `dangerouslySetInnerHTML`, `innerHTML`, `outerHTML`, `insertAdjacentHTML` e `document.write`, e falha o CI se aparecerem.
 - **Processo:** varredura de segredos (Gitleaks) no CI e hook local `.githooks/pre-push` que recusa push direto na `main`. `AGENTS.md` e `docs/VERSIONAMENTO.md` corrigidos: a `main` não é protegida pelo GitHub no plano gratuito.
 - **Aviso do fim do descanso:** a espera no servidor termina em até 10 s quando o aviso é cancelado (antes ficava presa até 240 s) e a rota passa a aceitar no máximo 60 avisos criados por hora por pessoa. Fecha o abuso de agendar e cancelar em laço, que gerava custo e podia esgotar a Vercel. Sem migração.
 - **Login por e-mail:** o contador "mesmo e-mail, de qualquer IP" passa a contar só depois de o Supabase aceitar o CAPTCHA e recusar a senha. Antes, um robô com token de CAPTCHA falso travava o login de qualquer pessoa indefinidamente. Sem migração.
