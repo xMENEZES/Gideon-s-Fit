@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
+  ALARM_CHECK_MS,
+  MAX_ALARMS_PER_HOUR,
+  nextSleepMs,
   LABEL_MAX,
   MAX_PUSH_REST_SECONDS,
   MIN_PUSH_REST_SECONDS,
@@ -75,5 +78,22 @@ describe("msUntil", () => {
 
   it("data inválida vale zero", () => {
     expect(msUntil("não é data", now)).toBe(0);
+  });
+});
+
+describe("nextSleepMs", () => {
+  const now = Date.parse("2026-11-04T12:00:00.000Z");
+
+  it("dorme em pedaços de no máximo ALARM_CHECK_MS", () => {
+    expect(nextSleepMs("2026-11-04T12:04:00.000Z", now)).toBe(ALARM_CHECK_MS);
+  });
+
+  it("no fim, dorme só o que falta", () => {
+    expect(nextSleepMs("2026-11-04T12:00:03.000Z", now)).toBe(3_000);
+    expect(nextSleepMs("2026-11-04T11:59:00.000Z", now)).toBe(0);
+  });
+
+  it("teto por hora fica bem acima do uso normal", () => {
+    expect(MAX_ALARMS_PER_HOUR).toBeGreaterThanOrEqual(30);
   });
 });
