@@ -3,7 +3,7 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import webpush from "web-push";
 import type { Database } from "@/lib/types/database.types";
-import { msUntil, nextSleepMs, pushPayload } from "@/lib/rest-push";
+import { isKnownPushEndpoint, msUntil, nextSleepMs, pushPayload } from "@/lib/rest-push";
 
 type Client = SupabaseClient<Database>;
 
@@ -62,8 +62,9 @@ export async function sendRestAlarm(supabase: Client, alarmId: string, dueAt: st
 
     configure();
     const payload = JSON.stringify(pushPayload(label));
+    // Inscrições antigas (de antes da 0042) com endereço fora da lista não recebem nada.
     await Promise.all(
-      subscriptions.map(async (subscription) => {
+      subscriptions.filter((s) => isKnownPushEndpoint(s.endpoint)).map(async (subscription) => {
         try {
           // TTL curto: um aviso de descanso que chega com minutos de atraso não serve mais.
           await webpush.sendNotification(

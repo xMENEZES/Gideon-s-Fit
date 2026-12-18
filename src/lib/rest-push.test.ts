@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   ALARM_CHECK_MS,
+  isKnownPushEndpoint,
   MAX_ALARMS_PER_HOUR,
   nextSleepMs,
   LABEL_MAX,
@@ -95,5 +96,30 @@ describe("nextSleepMs", () => {
 
   it("teto por hora fica bem acima do uso normal", () => {
     expect(MAX_ALARMS_PER_HOUR).toBeGreaterThanOrEqual(30);
+  });
+});
+
+describe("isKnownPushEndpoint", () => {
+  it("aceita os servidores de push dos navegadores", () => {
+    for (const ok of [
+      "https://fcm.googleapis.com/fcm/send/abc",
+      "https://updates.push.services.mozilla.com/wpush/v2/abc",
+      "https://web.push.apple.com/QAbc",
+      "https://wns2-bl2p.notify.windows.com/w/?token=abc",
+    ]) {
+      expect(isKnownPushEndpoint(ok), ok).toBe(true);
+    }
+  });
+
+  it("recusa qualquer outro endereço", () => {
+    for (const bad of [
+      "https://127.0.0.1:47123/x",
+      "http://fcm.googleapis.com/fcm/send/abc",
+      "https://fcm.googleapis.com.evil.com/x",
+      "https://evilpush.apple.com.attacker.net/x",
+      "https://localhost/x",
+    ]) {
+      expect(isKnownPushEndpoint(bad), bad).toBe(false);
+    }
   });
 });

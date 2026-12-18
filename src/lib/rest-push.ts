@@ -59,6 +59,16 @@ export function nextSleepMs(dueAtIso: string, nowMs: number): number {
   return Math.min(msUntil(dueAtIso, nowMs), ALARM_CHECK_MS);
 }
 
+// Servidores de push dos navegadores (Chrome/Edge/Opera via Google, Firefox, Safari, Windows). O
+// banco confere a mesma lista (is_known_push_endpoint, migração 0042): sem ela, o servidor faria
+// POST em qualquer endereço https:// que alguém cadastrasse (BAIXO-03 da revisão de 18/12/2026).
+const KNOWN_PUSH_ENDPOINT =
+  /^https:\/\/(fcm\.googleapis\.com|updates\.push\.services\.mozilla\.com|([a-z0-9-]+\.)*push\.apple\.com|([a-z0-9-]+\.)*notify\.windows\.com)\//;
+
+export function isKnownPushEndpoint(endpoint: string): boolean {
+  return KNOWN_PUSH_ENDPOINT.test(endpoint);
+}
+
 // Milissegundos que faltam para o horário do aviso (nunca negativo).
 export function msUntil(dueAtIso: string, nowMs: number): number {
   const due = Date.parse(dueAtIso);

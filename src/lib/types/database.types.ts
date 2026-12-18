@@ -22,6 +22,9 @@ export interface Database {
           onboarded: boolean;
           modules_chosen: boolean;
           created_at: string;
+          // Gravados pelo servidor no cadastro (migração 0042); null em contas antigas e com Google.
+          terms_accepted_at: string | null;
+          terms_version: string | null;
         };
         Insert: {
           id: string;
