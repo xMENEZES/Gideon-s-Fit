@@ -18,16 +18,45 @@ export const ACTIVITY_REFRESH_MS = 12 * 60 * 60 * 1000;
 export const ACTIVITY_COOKIE_MAX_AGE = 400 * 24 * 60 * 60;
 
 // Motivo mostrado na tela de login (/login?sessao=...).
-export type SessionEndReason = "encerrada" | "expirada" | "inativa" | "todas" | "chave";
-const REASONS: readonly SessionEndReason[] = ["encerrada", "expirada", "inativa", "todas", "chave"];
+export type SessionEndReason = "encerrada" | "expirada" | "inativa" | "todas" | "chave" | "excluir";
+const REASONS: readonly SessionEndReason[] = ["encerrada", "expirada", "inativa", "todas", "chave", "excluir"];
 
 export const SESSION_END_MESSAGES: Record<SessionEndReason, string> = {
   encerrada: "Sua sessão foi encerrada. Entre novamente.",
   expirada: "Por segurança, sua sessão expirou. Entre novamente.",
   inativa: "Você ficou um tempo sem usar o app. Por segurança, entre novamente.",
-  todas: "Você saiu de todos os aparelhos.",
+  todas: "Você saiu de todos os aparelhos e as chaves de acesso da conta foram removidas.",
   chave: "Entre de novo para criar a sua chave de acesso (Configurações > Permissões).",
+  excluir: "Entre de novo para excluir a sua conta (Configurações).",
 };
+
+// Ações sensíveis (criar chave de acesso, excluir a conta) exigem ter entrado há pouco.
+export const RECENT_LOGIN_MINUTES = 15;
+
+export function isRecentLogin(claims: { amr?: unknown } | null | undefined, now: number): boolean {
+  const at = lastAuthenticatedAt(claims);
+  return at !== null && now - at <= RECENT_LOGIN_MINUTES * 60 * 1000;
+}
+
+// As telas /redefinir-senha e /definir-senha só servem para quem acabou de abrir um link do e-mail
+// (recuperação ou convite). O Supabase grava esses acessos no claim "amr" como "otp" (conferido na
+// homologação em 18/12/2026); os demais nomes ficam por garantia, caso a versão do Auth mude.
+const EMAIL_LINK_METHODS = new Set(["otp", "recovery", "invite", "magiclink"]);
+export const EMAIL_LINK_MAX_MINUTES = 15;
+
+export function cameFromRecentEmailLink(claims: { amr?: unknown } | null | undefined, now: number): boolean {
+  const amr = claims?.amr;
+  if (!Array.isArray(amr)) return false;
+  return (amr as AmrEntry[]).some(
+    (entry) =>
+      typeof entry?.method === "string" &&
+      EMAIL_LINK_METHODS.has(entry.method) &&
+      typeof entry.timestamp === "number" &&
+      Number.isFinite(entry.timestamp) &&
+      now - entry.timestamp * 1000 <= EMAIL_LINK_MAX_MINUTES * 60 * 1000 &&
+      entry.timestamp * 1000 <= now + 60 * 1000
+  );
+}
 
 export function parseSessionEndReason(value: string | null | undefined): SessionEndReason | null {
   return REASONS.includes(value as SessionEndReason) ? (value as SessionEndReason) : null;

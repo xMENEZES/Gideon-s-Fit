@@ -24,6 +24,13 @@ Regras para criar uma senha nova (cadastro, convite e redefinição) e como o ap
 - A regra do app não fecha a porta sozinha (o navegador pode ser contornado), mas dá resposta imediata e é a mesma que o servidor deve aplicar.
 - **Fora desta mudança:** CAPTCHA (Cloudflare Turnstile) em login, cadastro e "esqueci a senha" e autenticação em dois fatores, tratados em mudanças próprias. Saída, tempo máximo e inatividade da sessão: [sessao](sessao.md). Chave de acesso: [chave-de-acesso](chave-de-acesso.md).
 
+## Telas de senha e ações sensíveis (desde 18/12/2026)
+
+- `/redefinir-senha` e `/definir-senha` só abrem para quem chegou há no máximo 15 minutos por um link do e-mail (recuperação ou convite). O Supabase grava esse acesso no claim `amr` como `otp` (conferido na homologação). Qualquer outra sessão vai para Configurações. A regra fica em `cameFromRecentEmailLink` (`src/lib/session-policy.ts`) e é conferida no servidor (`src/lib/auth/require-email-link.ts`, no layout de cada tela).
+- Depois de gravar a senha nova, a tela chama `afterPasswordChanged`: remove todas as chaves de acesso e encerra as sessões dos outros aparelhos (esta continua).
+- Excluir a conta exige ter entrado nos últimos 15 minutos, conferido no servidor pelo token verificado (`deleteMyAccount`). Fora do prazo, a tela oferece "Entrar de novo" (`/login?sessao=excluir`).
+- **Limite:** a troca de senha vai do navegador direto ao Supabase. Quem tiver o token pode chamar a API sem passar pelas telas; aí só vale o "Secure password change" do painel, que exige reautenticação apenas para sessões com mais de 24 horas. O que o app garante é cortar a persistência: a redefinição de senha e "Sair de todos os aparelhos" removem as chaves e encerram as sessões.
+
 ## Onde está
 
 `src/lib/password-rules.ts`, `src/lib/auth-errors.ts`, `src/components/shared/password-requirements.tsx`, `src/lib/validations/auth.schema.ts` e as telas em `src/app/(auth)/` (cadastro, definir-senha, redefinir-senha).

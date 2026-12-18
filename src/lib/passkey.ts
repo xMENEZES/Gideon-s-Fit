@@ -1,16 +1,14 @@
 // Chave de acesso (passkey): regras puras usadas na tela de login e no cartão "Chaves de acesso"
 // (Configurações > Permissões). Veja docs/dev/chave-de-acesso.md.
-import { lastAuthenticatedAt } from "@/lib/session-policy";
+import { RECENT_LOGIN_MINUTES, isRecentLogin } from "@/lib/session-policy";
 import { CAPTCHA_FAILED_MESSAGE } from "@/lib/login-throttle";
 
-// Criar uma chave exige ter entrado há pouco: quem pegar uma sessão esquecida aberta não consegue
-// cadastrar a própria chave e continuar entrando depois da troca de senha.
-export const PASSKEY_RECENT_LOGIN_MINUTES = 15;
-
-export function isRecentLogin(claims: { amr?: unknown } | null | undefined, now: number): boolean {
-  const at = lastAuthenticatedAt(claims);
-  return at !== null && now - at <= PASSKEY_RECENT_LOGIN_MINUTES * 60 * 1000;
-}
+// Criar uma chave exige ter entrado há pouco. ATENÇÃO: a regra é conferida só no navegador, porque o
+// cadastro da chave vai direto do navegador ao Supabase. A defesa que vale no servidor é remover
+// todas as chaves quando a pessoa sai de todos os aparelhos ou troca a senha
+// (src/lib/auth/passkeys-server.ts).
+export const PASSKEY_RECENT_LOGIN_MINUTES = RECENT_LOGIN_MINUTES;
+export { isRecentLogin };
 
 // O navegador sabe usar chave de acesso? (só no navegador; no servidor, false)
 export function passkeySupported(): boolean {
