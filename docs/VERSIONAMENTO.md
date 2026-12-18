@@ -4,7 +4,7 @@ Como uma mudança sai da ideia até a produção sem arriscar o que já funciona
 
 ## Princípios
 
-1. **A `main` é a produção.** Tudo que está nela está no ar ou pronto para ir. Ela é protegida no GitHub: ninguém empurra direto, tudo entra por Pull Request e só por "squash".
+1. **A `main` é a produção.** Tudo que está nela está no ar ou pronto para ir. Tudo entra por Pull Request e só por "squash". **O GitHub não protege a `main`** (proteção de branch e varredura de segredos exigem GitHub Pro em repositório privado). Os controles que existem: o hook local `.githooks/pre-push`, que recusa push direto na `main` (ativar uma vez por clone com `git config core.hooksPath .githooks`), e o job `segredos` do CI (Gitleaks), que falha se um commit trouxer chave, token ou senha. Para a proteção de verdade (merge só com CI verde, push direto bloqueado no servidor), assinar o GitHub Pro e ligar um ruleset na `main`.
 2. **Cada mudança nasce numa branch isolada**, com nome que diz o que está sendo feito, e só vai para a `main` depois de validada.
 3. **Validar antes de mesclar, mesclar antes de publicar.** Merge e deploy são passos separados, e o deploy só acontece com autorização explícita do dono do projeto.
 4. **Nada sobe para produção sem como voltar atrás.** Todo deploy tem uma versão marcada, e toda migração de banco tem rollback.
