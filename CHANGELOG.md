@@ -4,6 +4,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ## Não lançado
 
+### Segurança
+- As páginas de **Administração** (`/admin` e `/admin/profissionais/<id>`) passam a conferir, elas mesmas, que quem pede é administrador antes de ler qualquer dado com a chave de serviço. Antes só o layout conferia; como layout e página rodam em paralelo, qualquer conta logada podia receber no payload da página os nomes e e-mails de profissionais e alunos. Sem migração; nada muda para o administrador.
+
 ## [1.8.1] - 2026-11-12
 
 Deploy em produção, sem migração (tag no commit `cfcc459`). Só um arquivo estático do site muda; nada muda para quem usa o app.

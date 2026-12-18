@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft, Users } from "lucide-react";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { requireAdminPage } from "@/lib/auth/require-admin";
 import { Card, CardContent } from "@/components/ui/card";
 import { AdminStudentCard } from "@/components/shared/admin-student-card";
 
@@ -10,6 +11,7 @@ export default async function AdminTrainerStudentsPage({
 }: {
   params: Promise<{ trainerId: string }>;
 }) {
+  await requireAdminPage();
   const { trainerId } = await params;
   const admin = createAdminClient();
 
