@@ -1,0 +1,2 @@
+# Scripts de shell precisam de fim de linha LF, mesmo em clone no Windows (core.autocrlf=true).
+.githooks/* text eol=lf
