@@ -29,15 +29,14 @@ export async function deleteStudent(studentId: string) {
     return { error: "Aluno não encontrado." };
   }
 
+  // Vínculo apagado e papel de volta a Usuário Padrão numa transação só (migração 0043).
   const admin = createAdminClient();
-  const { error } = await admin.from("students").delete().eq("id", studentId);
+  const { data: removed, error } = await admin.rpc("remove_student", {
+    p_student_id: studentId,
+    p_trainer_id: user.id,
+  });
   if (error) return { error: "Não foi possível remover o aluno." };
-
-  await admin
-    .from("profiles")
-    .update({ role: "standard" })
-    .eq("id", student.profile_id)
-    .eq("role", "student");
+  if (!removed) return { error: "Aluno não encontrado." };
 
   revalidatePath("/dashboard");
   return { success: true };

@@ -41,26 +41,10 @@ export async function deleteMyAccount(confirmEmail: string) {
   }
 
   if (profile.role === "trainer") {
-    const { data: team, error: teamError } = await admin
-      .from("students")
-      .select("id, profile_id")
-      .eq("trainer_id", user.id)
-      .neq("profile_id", user.id);
-    if (teamError) return { error: "Não foi possível preparar a exclusão. Tente novamente." };
-
-    if (team?.length) {
-      const { error: detachError } = await admin
-        .from("students")
-        .delete()
-        .in("id", team.map((member) => member.id));
-      if (detachError) return { error: "Não foi possível desvincular o seu time. Tente novamente." };
-
-      await admin
-        .from("profiles")
-        .update({ role: "standard" })
-        .in("id", team.map((member) => member.profile_id))
-        .eq("role", "student");
-    }
+    // Desvincula todos os alunos e os devolve a Usuário Padrão numa transação só (migração 0043).
+    // Se a exclusão da conta falhar depois, o time já está desfeito por inteiro: dá para tentar de novo.
+    const { error: detachError } = await admin.rpc("detach_team", { p_trainer_id: user.id });
+    if (detachError) return { error: "Não foi possível desvincular o seu time. Tente novamente." };
   }
 
   const { error } = await admin.auth.admin.deleteUser(user.id);
