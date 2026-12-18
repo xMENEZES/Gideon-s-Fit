@@ -27,6 +27,15 @@ Gatilhos `quota_*` levantam `quota_exceeded:<chave>` quando a conta passa do lim
 - **Lembrete:** colunas obrigatórias (como `created_by` em `exercise_load_logs`) precisam ser preenchidas nos inserts de teste, senão o teste falha antes de checar o que importa.
 - O comando de isolamento entre contas (`rls_isolation_probe.sql`) tem a referência em `rls_baseline_2026-10-07.md`.
 
+## Regras de negócio no banco (0042)
+
+O banco é a fonte da verdade; o app repete as regras só para dar a mensagem certa (BAIXO-06 e BAIXO-08 da revisão de 18/12/2026):
+
+- **Registro de refeição** (`meal_logs`): hoje e até 3 dias antes, no horário de Brasília (`today_br()`), só em protocolo ativo e a partir do início dele (`meal_log_allowed`). Desmarcar vale na mesma janela, mesmo com o protocolo já desativado.
+- **Início do protocolo** gravado com a sessão de alguém (inclusive pelos RPCs `start_new_protocol`, `apply_protocol` e `create_generated_workout`): só hoje ± 1 dia (gatilho `guard_protocol_start_date`, erro `invalid_start_date`). A chave de serviço e o SQL Editor não passam pela trava.
+- **Aceite dos Termos**: `profiles.terms_accepted_at` e `terms_version` são gravados pelo `handle_new_user` com a hora do servidor quando o cadastro marca a caixa. A versão é a data da página `/termos`: **mudou os Termos, mude a data na função** (nova migração). Contas antigas e com Google ficam com `null`.
+- Teste: `supabase/tests/server_side_rules_probe.sql`.
+
 ## Ambientes
 
 Há um **banco de testes (staging)** separado do de produção, com contas e dados fictícios. O ambiente local e os previews da Vercel usam o de testes; só o deploy de produção usa o de produção. Detalhes e a ordem de deploy em [VERSIONAMENTO](../VERSIONAMENTO.md).

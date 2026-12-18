@@ -5,6 +5,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## Não lançado
 
 ### Segurança
+- **Achados baixos (parte 2, migração `0042_server_side_rules.sql`):** o banco passa a impor as regras que só o app conferia: endereço de notificação só de servidores de push conhecidos (antes o servidor fazia POST em qualquer `https://`); marcar refeição só hoje e até 3 dias antes (horário de Brasília), em protocolo ativo e depois do início; data de início de protocolo gravada por usuário só hoje ± 1 dia; aceite dos Termos com data e versão gravadas pelo servidor no cadastro. **Exige rodar a 0042 em produção antes do deploy.**
 - **CSP:** `'unsafe-inline'` registrado como risco aceito (nonce deixaria a abertura do app 0,4–0,7 s mais lenta; SRI quebra o app), com medições em `docs/dev/seguranca-csp.md`. O lint passa a proibir `dangerouslySetInnerHTML`, `innerHTML`, `outerHTML`, `insertAdjacentHTML` e `document.write`, e falha o CI se aparecerem.
 - **Processo:** varredura de segredos (Gitleaks) no CI e hook local `.githooks/pre-push` que recusa push direto na `main`. `AGENTS.md` e `docs/VERSIONAMENTO.md` corrigidos: a `main` não é protegida pelo GitHub no plano gratuito.
 - **Aviso do fim do descanso:** a espera no servidor termina em até 10 s quando o aviso é cancelado (antes ficava presa até 240 s) e a rota passa a aceitar no máximo 60 avisos criados por hora por pessoa. Fecha o abuso de agendar e cancelar em laço, que gerava custo e podia esgotar a Vercel. Sem migração.

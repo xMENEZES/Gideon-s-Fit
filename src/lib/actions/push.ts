@@ -5,10 +5,14 @@ import { z } from "zod";
 import { quotaMessage } from "@/lib/quota";
 import { createClient } from "@/lib/supabase/server";
 import { getSessionUserId } from "@/lib/auth/session";
+import { isKnownPushEndpoint } from "@/lib/rest-push";
 
 // O que o navegador entrega ao inscrever um aparelho (a chave privada de envio nunca passa por aqui).
 const subscriptionSchema = z.object({
-  endpoint: z.string().max(2048).regex(/^https:\/\//, "Endereço de notificação inválido."),
+  endpoint: z
+    .string()
+    .max(2048)
+    .refine(isKnownPushEndpoint, "Este navegador usa um serviço de notificação não suportado."),
   p256dh: z.string().min(20).max(200),
   auth: z.string().min(10).max(100),
 });
