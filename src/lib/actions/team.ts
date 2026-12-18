@@ -4,7 +4,7 @@ import { randomInt } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { quotaMessage } from "@/lib/quota";
-import { getProfile, getSessionUserId } from "@/lib/auth/session";
+import { getProfile, getLiveSessionUserId } from "@/lib/auth/session";
 import type { OwnModules } from "@/lib/modules";
 import { requesterModules } from "@/lib/team/requester-modules";
 
@@ -19,7 +19,7 @@ function randomCode() {
 }
 
 async function requireTrainer() {
-  const userId = await getSessionUserId();
+  const userId = await getLiveSessionUserId();
   if (!userId) return null;
   const profile = await getProfile();
   return profile?.role === "trainer" && profile.onboarded ? userId : null;
@@ -47,7 +47,7 @@ export async function generateTeamCode() {
 }
 
 export async function requestToJoinTeam(rawCode: string) {
-  const userId = await getSessionUserId();
+  const userId = await getLiveSessionUserId();
   const profile = await getProfile();
   if (!userId || !profile) return { error: "Não autenticado." };
   if (profile.role === "student") return { error: "Você já faz parte de um time." };
@@ -108,7 +108,7 @@ export async function requestToJoinTeam(rawCode: string) {
 }
 
 export async function cancelJoinRequest(requestId: string) {
-  const userId = await getSessionUserId();
+  const userId = await getLiveSessionUserId();
   if (!userId) return { error: "Não autenticado." };
 
   const admin = createAdminClient();
@@ -223,7 +223,7 @@ export async function decideJoinRequest(
 // pelo profissional: apaga o vínculo (e, em cascata, o que o profissional montou)
 // e devolve o papel de Usuário Padrão — o plano próprio dele reaparece.
 export async function leaveTeam() {
-  const userId = await getSessionUserId();
+  const userId = await getLiveSessionUserId();
   const profile = await getProfile();
   if (!userId || !profile) return { error: "Não autenticado." };
   if (profile.role !== "student") return { error: "Você não faz parte de nenhum time." };

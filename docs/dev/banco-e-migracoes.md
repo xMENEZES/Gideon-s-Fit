@@ -36,6 +36,19 @@ O banco é a fonte da verdade; o app repete as regras só para dar a mensagem ce
 - **Aceite dos Termos**: `profiles.terms_accepted_at` e `terms_version` são gravados pelo `handle_new_user` com a hora do servidor quando o cadastro marca a caixa. A versão é a data da página `/termos`: **mudou os Termos, mude a data na função** (nova migração). Contas antigas e com Google ficam com `null`.
 - Teste: `supabase/tests/server_side_rules_probe.sql`.
 
+## Administrador (como promover)
+
+Promover uma conta a administrador **não** entra em migração (BAIXO-09 da revisão de 18/12/2026): a `0007_admin_setup.sql` fixou um e-mail no código, o que deixa dado pessoal no repositório e promove quem tiver aquele e-mail em qualquer banco onde a migração rodar. Ela já foi aplicada e fica como está (o histórico do Git não muda); daqui em diante, a promoção é manual, no SQL Editor do projeto certo, pelo `id` da conta:
+
+```sql
+-- 1) Confira a conta (Authentication > Users, ou):
+select id, email, role from public.profiles where email = '<e-mail da conta>';
+-- 2) Promova pelo id conferido:
+update public.profiles set role = 'admin' where id = '<id>';
+```
+
+Rebaixar: o mesmo `update` com `role = 'trainer'` (ou o papel anterior). Ao criar um banco novo a partir das migrações, a `0007` não promove ninguém se o e-mail não existir; promova à mão como acima.
+
 ## Ambientes
 
 Há um **banco de testes (staging)** separado do de produção, com contas e dados fictícios. O ambiente local e os previews da Vercel usam o de testes; só o deploy de produção usa o de produção. Detalhes e a ordem de deploy em [VERSIONAMENTO](../VERSIONAMENTO.md).
