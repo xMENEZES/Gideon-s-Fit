@@ -12,6 +12,7 @@ declare
   v_req2 uuid;
   v_student uuid;
   v_result text;
+  v_count integer;
   v_ok boolean;
   v_sid uuid := gen_random_uuid();
   v_out text := '';
@@ -65,8 +66,10 @@ begin
   -- 4. Desvincular o time inteiro
   insert into public.team_join_requests (trainer_id, user_id) values (v_trainer, v_user) returning id into v_req2;
   perform public.approve_join_request(v_req2, v_trainer, true, true);
+  -- A chamada fica numa instrução própria: na mesma instrução, a conferência não enxergaria a mudança.
+  v_count := public.detach_team(v_trainer);
   v_out := v_out || format(E'\n4. detach_team desvincula e devolve o papel: %s',
-    case when public.detach_team(v_trainer) >= 1
+    case when v_count >= 1
           and (select role from public.profiles where id = v_user) = 'standard'
           and not exists (select 1 from public.students where trainer_id = v_trainer and profile_id <> v_trainer)
          then 'ok' else 'FALHOU' end);
@@ -75,8 +78,9 @@ begin
   insert into auth.sessions (id, user_id, created_at, updated_at) values (v_sid, v_user, now(), now());
   v_out := v_out || format(E'\n5a. sessão de outra pessoa = unknown: %s',
     case when public.touch_session_activity(v_sid, v_trainer) = 'unknown' then 'ok' else 'FALHOU' end);
+  v_result := public.touch_session_activity(v_sid, v_user);
   v_out := v_out || format(E'\n5b. primeiro uso = ok e registrado: %s',
-    case when public.touch_session_activity(v_sid, v_user) = 'ok'
+    case when v_result = 'ok'
           and exists (select 1 from public.session_activity where session_id = v_sid) then 'ok' else 'FALHOU' end);
   update public.session_activity set last_seen = now() - interval '31 days' where session_id = v_sid;
   v_out := v_out || format(E'\n5c. 31 dias sem uso = inactive (e não renova): %s',
