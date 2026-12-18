@@ -24,7 +24,10 @@ begin
     raise exception 'Nenhuma conta com plano próprio para o teste.';
   end if;
 
-  -- Dados de teste (como postgres, sem sessão: a trava do início não se aplica).
+  -- Dados de teste (como postgres, sem sessão: a trava do início não se aplica). Só um protocolo
+  -- ativo por tipo é permitido: o de dieta atual é desativado aqui (o fim do teste desfaz tudo).
+  update public.protocols set is_active = false
+    where student_id = v_student and type = 'diet' and is_active;
   insert into public.protocols (student_id, type, start_date, end_date, is_active, created_by)
     values (v_student, 'diet', v_today, v_today + 30, true, v_user) returning id into v_p_on;
   insert into public.protocols (student_id, type, start_date, end_date, is_active, created_by)
