@@ -5,6 +5,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## Não lançado
 
 ### Segurança
+- **Dependências:** `npm audit fix` corrige 2 falhas críticas em ferramentas de desenvolvimento (`vite` 8.4.4, execução remota no servidor de desenvolvimento; `cross-spawn` 7.1.2, injeção de comando no Windows), além de `minimatch` e `semver` (este também usado pelo `sharp` em produção). Substitui os PRs do Dependabot #64, #59 e #58. O CI passa a rodar `npm audit --audit-level=high` e barra falha alta ou crítica.
 - As páginas de **Administração** (`/admin` e `/admin/profissionais/<id>`) passam a conferir, elas mesmas, que quem pede é administrador antes de ler qualquer dado com a chave de serviço. Antes só o layout conferia; como layout e página rodam em paralelo, qualquer conta logada podia receber no payload da página os nomes e e-mails de profissionais e alunos. Sem migração; nada muda para o administrador.
 - **Sessão roubada não vira mais acesso permanente:** "Sair de todos os aparelhos" e a troca ou redefinição de senha pelas telas do app passam a **remover todas as chaves de acesso** da conta (e a troca de senha encerra as sessões dos outros aparelhos). Quem tiver criado uma chave com a sessão de outra pessoa perde o acesso assim que ela reage. A própria pessoa precisa criar as chaves de novo.
 - **Excluir a conta** passa a exigir ter entrado nos últimos 15 minutos, conferido no servidor; fora do prazo, a tela oferece "Entrar de novo".
