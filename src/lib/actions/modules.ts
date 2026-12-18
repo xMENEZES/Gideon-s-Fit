@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { createAdminClient } from "@/lib/supabase/admin";
-import { getSessionUserId } from "@/lib/auth/session";
+import { getLiveSessionUserId } from "@/lib/auth/session";
 import { ownModulesError, type OwnModules } from "@/lib/modules";
 import { createOwnPlan } from "@/lib/team/solo";
 
@@ -19,7 +19,7 @@ export async function updateOwnModules(input: OwnModules) {
 // Usa o service role: a pessoa não pode alterar `profiles.modules_chosen` nem criar a própria linha em
 // `students` pelo navegador. Desligar uma tela só a esconde; protocolos e históricos não são apagados.
 async function saveOwnModules(input: OwnModules, firstAccess: boolean) {
-  const userId = await getSessionUserId();
+  const userId = await getLiveSessionUserId();
   if (!userId) return { error: "Não autenticado." };
 
   const admin = createAdminClient();

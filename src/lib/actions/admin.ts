@@ -108,6 +108,16 @@ export async function adminDeleteStudent(studentId: string) {
   if (student.profile_id === caller.id) {
     return { error: "Você não pode remover a sua própria conta por aqui." };
   }
+  // A linha do plano próprio (trainer_id = profile_id) não é aluno: é o profissional ou o Usuário
+  // Padrão. E só conta de aluno sai por aqui; profissional sai por "Remover profissional", com as
+  // travas dele (BAIXO-04 da revisão de 18/12/2026).
+  if (student.trainer_id === student.profile_id) return { error: "Aluno não encontrado." };
+  const { data: target } = await admin
+    .from("profiles")
+    .select("role")
+    .eq("id", student.profile_id)
+    .maybeSingle();
+  if (target?.role !== "student") return { error: "Só contas de aluno podem ser removidas por aqui." };
 
   const { error } = await admin.auth.admin.deleteUser(student.profile_id);
   if (error) return { error: "Não foi possível remover o aluno." };

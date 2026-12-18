@@ -1,7 +1,7 @@
 "use server";
 
 import { createAdminClient } from "@/lib/supabase/admin";
-import { getSessionUserId } from "@/lib/auth/session";
+import { getLiveSessionUserId } from "@/lib/auth/session";
 
 // Único caminho para definir o perfil no primeiro acesso (ex.: login com Google).
 // Usa o service role porque o usuário não tem permissão de alterar `role`, e só
@@ -12,7 +12,7 @@ export async function chooseProfile(role: "trainer" | "standard") {
     return { error: "Perfil inválido." };
   }
 
-  const userId = await getSessionUserId();
+  const userId = await getLiveSessionUserId();
   if (!userId) return { error: "Não autenticado." };
 
   const admin = createAdminClient();

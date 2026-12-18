@@ -5,6 +5,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## Não lançado
 
 ### Segurança
+- **Achados baixos (parte 1):** o servidor deixa de enviar `X-Powered-By: Next.js`; "Remover aluno" do administrador só remove conta de aluno (não o plano próprio de um profissional nem outra conta); as ações que gravam com a chave de serviço (escolha de perfil, Opções de Uso e as ações de time) passam a confirmar no banco que a sessão ainda vale, e não funcionam mais depois de "Sair". Promoção a administrador documentada fora das migrações. Sem migração.
 - **CSP:** `'unsafe-inline'` registrado como risco aceito (nonce deixaria a abertura do app 0,4–0,7 s mais lenta; SRI quebra o app), com medições em `docs/dev/seguranca-csp.md`. O lint passa a proibir `dangerouslySetInnerHTML`, `innerHTML`, `outerHTML`, `insertAdjacentHTML` e `document.write`, e falha o CI se aparecerem.
 - **Processo:** varredura de segredos (Gitleaks) no CI e hook local `.githooks/pre-push` que recusa push direto na `main`. `AGENTS.md` e `docs/VERSIONAMENTO.md` corrigidos: a `main` não é protegida pelo GitHub no plano gratuito.
 - **Aviso do fim do descanso:** a espera no servidor termina em até 10 s quando o aviso é cancelado (antes ficava presa até 240 s) e a rota passa a aceitar no máximo 60 avisos criados por hora por pessoa. Fecha o abuso de agendar e cancelar em laço, que gerava custo e podia esgotar a Vercel. Sem migração.
