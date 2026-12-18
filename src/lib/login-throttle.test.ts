@@ -22,10 +22,12 @@ describe("política", () => {
     expect(lockAfter(20, ip.step, ip.schedule)).toBe(60);
   });
 
-  it("e-mail de qualquer IP: limite alto e espera de no máximo 15 min", () => {
+  it("e-mail de qualquer IP: limite alto, espera de no máximo 15 min e só conta depois do erro", () => {
     expect(em.step).toBeGreaterThan(ei.step);
     expect(Math.max(...em.schedule)).toBeLessThanOrEqual(15 * 60);
-    expect(em.count_now).toBe(true);
+    // Contar só depois de o Supabase aceitar o CAPTCHA e recusar a senha: com token falso ninguém
+    // trava o e-mail de outra pessoa (MÉDIO-01 da revisão de 18/12/2026).
+    expect(em.count_now).toBe(false);
   });
 
   it("as esperas só crescem", () => {
