@@ -1,10 +1,12 @@
 import { Users } from "lucide-react";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { requireAdminPage } from "@/lib/auth/require-admin";
 import { Card, CardContent } from "@/components/ui/card";
 import { InviteTrainerDialog } from "@/components/shared/invite-trainer-dialog";
 import { TrainerCard } from "@/components/shared/trainer-card";
 
 export default async function AdminPage() {
+  await requireAdminPage();
   const admin = createAdminClient();
 
   const { data: trainers } = await admin
