@@ -48,3 +48,7 @@ senha supabase.txt
 
 # relatorios de seguranca (descrevem fragilidades: nunca publicar)
 RELATORIO_SEGURANCA_*.md
+
+# testes de seguranca (gb-revisor)
+tests/security/.contas-teste.local.json
+REVISAO_GB_*.md
