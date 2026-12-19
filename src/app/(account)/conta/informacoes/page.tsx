@@ -4,9 +4,10 @@ import { DeleteAccountForm } from "@/components/shared/delete-account-form";
 import { PushSettingsCard } from "@/components/shared/push-settings-card";
 import { SignOutEverywhereCard } from "@/components/shared/sign-out-everywhere-card";
 import { PasskeysCard } from "@/components/shared/passkeys-card";
+import { TapFeedbackCard } from "@/components/shared/tap-feedback-card";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
-// "Permissões": aviso de descanso, chaves de acesso, sair de todos os aparelhos e exclusão da conta. O
+// "Permissões": aviso de descanso, vibrar ao tocar, chaves de acesso, sair de todos os aparelhos e exclusão da conta. O
 // cabeçalho (nome, e-mail, perfil e as abas) vem do layout de Configurações.
 export default async function ContaInformacoesPage() {
   const profile = await getProfile();
@@ -24,6 +25,8 @@ export default async function ContaInformacoesPage() {
   return (
     <div className="flex flex-col gap-6">
       {(role === "student" || role === "standard") && <PushSettingsCard />}
+
+      <TapFeedbackCard />
 
       <PasskeysCard />
 

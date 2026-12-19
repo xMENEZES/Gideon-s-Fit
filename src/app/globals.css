@@ -142,3 +142,54 @@
     @apply font-sans;
   }
 }
+/* Retorno de toque (veja docs/dev/retorno-de-toque.md): ao tocar, o controle encolhe um pouco e
+   clareia por ~0,1 s, para a pessoa saber que o toque foi registrado. Vale para o Button e para os
+   botões próprios, abas, itens de menu, caixas de marcar e links com cara de botão. Sem o cinza
+   padrão do navegador no toque. Com "reduzir movimento", só clareia. */
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  :where(
+      button,
+      [role="button"],
+      [role="tab"],
+      [role="menuitem"],
+      [role="checkbox"],
+      [role="switch"],
+      [role="radio"],
+      [data-slot="button"]
+    ):not(:disabled, [aria-disabled="true"], [data-disabled]) {
+    transition-property: transform, filter, background-color, color, border-color, box-shadow, opacity;
+    transition-duration: 120ms;
+    transition-timing-function: ease-out;
+  }
+  :where(
+      button,
+      [role="button"],
+      [role="tab"],
+      [role="menuitem"],
+      [role="checkbox"],
+      [role="switch"],
+      [role="radio"],
+      [data-slot="button"]
+    ):not(:disabled, [aria-disabled="true"], [data-disabled]):active {
+    transform: scale(0.95);
+    filter: brightness(1.25);
+    transition-duration: 40ms;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :where(
+        button,
+        [role="button"],
+        [role="tab"],
+        [role="menuitem"],
+        [role="checkbox"],
+        [role="switch"],
+        [role="radio"],
+        [data-slot="button"]
+      ):not(:disabled, [aria-disabled="true"], [data-disabled]):active {
+      transform: none;
+    }
+  }
+}

@@ -4,6 +4,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ## Não lançado
 
+### Adicionado
+- **Retorno de toque:** ao tocar num botão, ele encolhe e clareia rapidamente (todos os aparelhos) e, no Android, o aparelho dá uma vibração curta. A vibração pode ser desligada em Configurações > Permissões > **Vibrar ao tocar** (vale para o aparelho). No iPhone só há o efeito visual (o Safari não permite vibração). Veja `docs/dev/retorno-de-toque.md`.
+
 ### Alterado
 - **Dependências (minor/patch):** Next 16.5.3, supabase-js 2.120.1 (chave de acesso passa a ser estável na biblioteca), react-hook-form 7.94, @hookform/resolvers 7.0.22, recharts 3.11.3, lucide-react 1.94, tailwind-merge 3.7.3, tw-animate-css 1.5, Tailwind 4.3.5, vitest 5.1.2, shadcn 4.24.1 e tipos. Substitui o PR do Dependabot #76. Sem mudança de comportamento.
 
