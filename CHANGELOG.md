@@ -4,6 +4,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ## Não lançado
 
+### Corrigido
+- **Retorno de toque no Android:** a vibração dos botões passa de 10 ms para 30 ms (10 ms não fazia o motor girar em vários celulares) e passa a valer também quando o app instalado não informa o tipo do toque; o efeito visual fica visível por pelo menos 0,15 s mesmo num toque rápido.
+
 ### Adicionado
 - **Retorno de toque:** ao tocar num botão, ele encolhe e clareia rapidamente (todos os aparelhos) e, no Android, o aparelho dá uma vibração curta. A vibração pode ser desligada em Configurações > Permissões > **Vibrar ao tocar** (vale para o aparelho). No iPhone só há o efeito visual (o Safari não permite vibração). Veja `docs/dev/retorno-de-toque.md`.
 

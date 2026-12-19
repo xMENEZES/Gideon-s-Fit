@@ -2,7 +2,12 @@
 // tap-feedback.test.ts. Funciona no Android (Chrome e o app instalado); o Safari do iPhone não deixa
 // sites vibrarem, então lá só fica o efeito visual do globals.css.
 
-export const TAP_VIBRATION_MS = 10;
+// 30 ms: com menos que isso (testado com 10 ms) muitos motores de celular nem chegam a girar.
+export const TAP_VIBRATION_MS = 30;
+// Tempo mínimo do efeito visual de "pressionado" (um toque rápido some antes de o olho ver).
+export const TAP_PRESS_MIN_MS = 150;
+// Espera antes de marcar o toque: se a pessoa começar a rolar, o navegador cancela e nada acende.
+export const TAP_PRESS_DELAY_MS = 40;
 export const TAP_VIBRATION_KEY = "gf_vibrar_ao_tocar"; // "0" = desligado neste aparelho
 export const TAP_VIBRATION_EVENT = "gf:vibrar-ao-tocar"; // avisa os cartões abertos quando muda
 
@@ -47,3 +52,11 @@ export function tapTarget(target: Element | null): Element | null {
 export function canVibrate(nav: Pick<Navigator, "vibrate"> | undefined): boolean {
   return typeof nav?.vibrate === "function";
 }
+
+// Vibra em todo clique que não seja claramente de mouse. O app instalado (TWA) às vezes informa o
+// tipo do clique vazio; antes só "touch"/"pen" vibravam e esses toques eram descartados.
+export function shouldVibrateFor(pointerType: string | undefined): boolean {
+  return pointerType !== "mouse";
+}
+
+export const TAP_PRESSED_ATTR = "data-tap-pressed";

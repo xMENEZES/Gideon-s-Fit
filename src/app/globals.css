@@ -173,7 +173,7 @@
       [role="switch"],
       [role="radio"],
       [data-slot="button"]
-    ):not(:disabled, [aria-disabled="true"], [data-disabled]):active {
+    ):not(:disabled, [aria-disabled="true"], [data-disabled]):is(:active, [data-tap-pressed]) {
     transform: scale(0.95);
     filter: brightness(1.25);
     transition-duration: 40ms;
@@ -188,7 +188,7 @@
         [role="switch"],
         [role="radio"],
         [data-slot="button"]
-      ):not(:disabled, [aria-disabled="true"], [data-disabled]):active {
+      ):not(:disabled, [aria-disabled="true"], [data-disabled]):is(:active, [data-tap-pressed]) {
       transform: none;
     }
   }
