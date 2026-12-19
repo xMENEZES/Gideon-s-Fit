@@ -35,7 +35,7 @@ export function TapFeedbackCard() {
     const next = !enabled;
     setTapVibration(window.localStorage, next);
     window.dispatchEvent(new Event(TAP_VIBRATION_EVENT));
-    if (next && canVibrate(navigator)) navigator.vibrate(TAP_VIBRATION_MS * 3);
+    if (next && canVibrate(navigator)) navigator.vibrate(TAP_VIBRATION_MS * 2);
   }
 
   return (

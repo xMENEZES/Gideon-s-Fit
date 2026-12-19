@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import {
   TAP_TARGET_SELECTOR,
   TAP_VIBRATION_KEY,
+  TAP_VIBRATION_MS,
   canVibrate,
+  shouldVibrateFor,
   setTapVibration,
   tapTarget,
   tapVibrationEnabled,
@@ -77,5 +79,19 @@ describe("canVibrate", () => {
     expect(canVibrate({ vibrate: () => true })).toBe(true);
     expect(canVibrate({} as Navigator)).toBe(false);
     expect(canVibrate(undefined)).toBe(false);
+  });
+});
+
+describe("shouldVibrateFor", () => {
+  it("vibra em toque, caneta e tipo vazio (app instalado); não em mouse", () => {
+    expect(shouldVibrateFor("touch")).toBe(true);
+    expect(shouldVibrateFor("pen")).toBe(true);
+    expect(shouldVibrateFor("")).toBe(true);
+    expect(shouldVibrateFor(undefined)).toBe(true);
+    expect(shouldVibrateFor("mouse")).toBe(false);
+  });
+
+  it("vibração longa o bastante para o motor do celular girar", () => {
+    expect(TAP_VIBRATION_MS).toBeGreaterThanOrEqual(25);
   });
 });
