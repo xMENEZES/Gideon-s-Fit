@@ -5,6 +5,7 @@ import { HOME_BY_KEY, HOME_HINT_COOKIE, ONBOARDING_PATH, homeKeyOf, roleHome } f
 import { SUPABASE_JWKS } from "@/lib/supabase/jwks";
 import { MODULES_PATH, needsModuleChoice } from "@/lib/modules";
 import { SESSION_COOKIE_OPTIONS } from "@/lib/supabase/cookie-options";
+import { touchSessionActivity } from "@/lib/supabase/session-activity";
 import {
   ACTIVITY_COOKIE,
   ACTIVITY_COOKIE_MAX_AGE,
@@ -96,6 +97,13 @@ export async function updateSession(request: NextRequest) {
   const verdict = sessionVerdict({ startedAt: sessionStartedAt(claimsData?.claims), lastActivity, now });
   if (verdict !== "ok") return endSession(verdict);
   const touch = shouldTouchActivity(lastActivity, now);
+  // Junto com o cookie, registra o uso no servidor (0043). Se o banco diz que a sessão ficou mais de
+  // 30 dias parada, encerra mesmo que o cookie tenha sido apagado ou trocado.
+  const sessionId = claimsData?.claims?.session_id;
+  if (touch && typeof sessionId === "string" && sessionId) {
+    const activity = await touchSessionActivity(sessionId, userId);
+    if (activity === "inactive") return endSession("inativa");
+  }
   const finish = (response: NextResponse) => {
     if (touch) {
       response.cookies.set(ACTIVITY_COOKIE, activityValue(userId, now), {

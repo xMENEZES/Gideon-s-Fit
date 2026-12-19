@@ -36,6 +36,10 @@ O banco é a fonte da verdade; o app repete as regras só para dar a mensagem ce
 - **Aceite dos Termos**: `profiles.terms_accepted_at` e `terms_version` são gravados pelo `handle_new_user` com a hora do servidor quando o cadastro marca a caixa. A versão é a data da página `/termos`: **mudou os Termos, mude a data na função** (nova migração). Contas antigas e com Google ficam com `null`.
 - Teste: `supabase/tests/server_side_rules_probe.sql`.
 
+## Operações em transação (0043)
+
+Fluxos de várias etapas são funções do banco chamadas só pelo servidor (chave de serviço), para que tudo aconteça ou nada aconteça (BAIXO-05): `approve_join_request` (vínculo, papel de aluno, pedido aprovado e outros pedidos recusados), `leave_team` e `remove_student` (vínculo apagado e papel de volta a Usuário Padrão) e `detach_team` (antes de excluir a conta do profissional; a exclusão em si é pela API de Auth, depois). Teste: `supabase/tests/transactions_activity_probe.sql`.
+
 ## Administrador (como promover)
 
 Promover uma conta a administrador **não** entra em migração (BAIXO-09 da revisão de 18/12/2026): a `0007_admin_setup.sql` fixou um e-mail no código, o que deixa dado pessoal no repositório e promove quem tiver aquele e-mail em qualquer banco onde a migração rodar. Ela já foi aplicada e fica como está (o histórico do Git não muda); daqui em diante, a promoção é manual, no SQL Editor do projeto certo, pelo `id` da conta:

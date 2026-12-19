@@ -169,51 +169,24 @@ export async function decideJoinRequest(
     return { success: true };
   }
 
-  const { data: requester } = await admin
-    .from("profiles")
-    .select("email, role")
-    .eq("id", request.user_id)
-    .single();
-
-  if (!requester || requester.role !== "standard") {
-    await admin
-      .from("team_join_requests")
-      .update({ status: "rejected", decided_at: decidedAt })
-      .eq("id", request.id);
+  const teamModules =
+    modules ?? (await requesterModules([request.user_id])).get(request.user_id) ?? { workout: true, diet: true };
+  // Tudo numa transação no banco (migração 0043, BAIXO-05): vínculo, papel de aluno, pedido aprovado
+  // e os outros pedidos da pessoa recusados. Se algo falhar, nada muda.
+  const { data: result, error: approveError } = await admin.rpc("approve_join_request", {
+    p_request_id: request.id,
+    p_trainer_id: trainerId,
+    p_has_workout: teamModules.workout,
+    p_has_diet: teamModules.diet,
+  });
+  if (approveError) {
+    return { error: quotaMessage(approveError) ?? "Não foi possível adicionar a pessoa ao time." };
+  }
+  if (result === "not_standard") {
     revalidatePath("/dashboard");
     return { error: "Essa pessoa já não pode entrar no time (ela já está em outro time)." };
   }
-
-  const teamModules =
-    modules ?? (await requesterModules([request.user_id])).get(request.user_id) ?? { workout: true, diet: true };
-  const { error: insertError } = await admin.from("students").insert({
-    trainer_id: trainerId,
-    profile_id: request.user_id,
-    email: requester.email,
-    has_workout: teamModules.workout,
-    has_diet: teamModules.diet,
-  });
-  if (insertError) {
-    return { error: quotaMessage(insertError) ?? "Não foi possível adicionar a pessoa ao time." };
-  }
-
-  await admin
-    .from("profiles")
-    .update({ role: "student" })
-    .eq("id", request.user_id)
-    .eq("role", "standard");
-
-  await admin
-    .from("team_join_requests")
-    .update({ status: "approved", decided_at: decidedAt })
-    .eq("id", request.id);
-
-  // Quem entrou num time não pode ter outras solicitações abertas.
-  await admin
-    .from("team_join_requests")
-    .update({ status: "rejected", decided_at: decidedAt })
-    .eq("user_id", request.user_id)
-    .eq("status", "pending");
+  if (result !== "approved") return { error: "Solicitação não encontrada." };
 
   revalidatePath("/dashboard");
   return { success: true };
@@ -228,15 +201,11 @@ export async function leaveTeam() {
   if (!userId || !profile) return { error: "Não autenticado." };
   if (profile.role !== "student") return { error: "Você não faz parte de nenhum time." };
 
+  // Vínculo apagado e papel de volta a Usuário Padrão numa transação só (migração 0043).
   const admin = createAdminClient();
-  const { error } = await admin
-    .from("students")
-    .delete()
-    .eq("profile_id", userId)
-    .neq("trainer_id", userId);
+  const { data: left, error } = await admin.rpc("leave_team", { p_user_id: userId });
   if (error) return { error: "Não foi possível sair do time. Tente novamente." };
-
-  await admin.from("profiles").update({ role: "standard" }).eq("id", userId).eq("role", "student");
+  if (!left) return { error: "Você não faz parte de nenhum time." };
 
   revalidatePath("/dashboard");
   return { success: true };

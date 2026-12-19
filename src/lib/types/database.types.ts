@@ -761,6 +761,15 @@ export interface Database {
     };
     Views: Record<string, never>;
     Functions: {
+      // Migração 0043: transações do time e atividade da sessão (só o servidor chama).
+      approve_join_request: {
+        Args: { p_request_id: string; p_trainer_id: string; p_has_workout: boolean; p_has_diet: boolean };
+        Returns: string;
+      };
+      leave_team: { Args: { p_user_id: string }; Returns: boolean };
+      remove_student: { Args: { p_student_id: string; p_trainer_id: string }; Returns: boolean };
+      detach_team: { Args: { p_trainer_id: string }; Returns: number };
+      touch_session_activity: { Args: { p_session_id: string; p_user_id: string }; Returns: string };
       // Só o servidor (chave de serviço) chama estas funções; veja src/lib/login-throttle.ts.
       login_throttle_begin: {
         Args: { p_keys: string[]; p_policy: unknown };
