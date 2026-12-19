@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 import { ThemeProvider } from "@/components/shared/theme-provider";
 import { ServiceWorkerRegistration } from "@/components/shared/service-worker-registration";
+import { TapFeedback } from "@/components/shared/tap-feedback";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -49,6 +50,7 @@ export default function RootLayout({
           <Toaster richColors position="top-right" />
         </ThemeProvider>
         <ServiceWorkerRegistration />
+        <TapFeedback />
       </body>
     </html>
   );
