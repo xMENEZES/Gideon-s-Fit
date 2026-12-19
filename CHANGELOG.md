@@ -4,6 +4,9 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 
 ## Não lançado
 
+### Alterado
+- **Dependências (minor/patch):** Next 16.5.3, supabase-js 2.120.1 (chave de acesso passa a ser estável na biblioteca), react-hook-form 7.94, @hookform/resolvers 7.0.22, recharts 3.11.3, lucide-react 1.94, tailwind-merge 3.7.3, tw-animate-css 1.5, Tailwind 4.3.5, vitest 5.1.2, shadcn 4.24.1 e tipos. Substitui o PR do Dependabot #76. Sem mudança de comportamento.
+
 ### Segurança
 - **Achados baixos (parte 3, migração `0043_transactions_and_activity.sql`):** aprovar entrada no time, sair do time, remover aluno e desvincular o time antes de excluir a conta do profissional passam a ser transações no banco (tudo ou nada; antes eram vários passos separados). A inatividade de 30 dias passa a valer pelo servidor (`session_activity`, gravada pelo middleware a cada 12 h, e `check_session`), e não só pelo cookie. **Exige rodar a 0043 em produção antes do deploy.**
 - **Achados baixos (parte 2, migração `0042_server_side_rules.sql`):** o banco passa a impor as regras que só o app conferia: endereço de notificação só de servidores de push conhecidos (antes o servidor fazia POST em qualquer `https://`); marcar refeição só hoje e até 3 dias antes (horário de Brasília), em protocolo ativo e depois do início; data de início de protocolo gravada por usuário só hoje ± 1 dia; aceite dos Termos com data e versão gravadas pelo servidor no cadastro. **Exige rodar a 0042 em produção antes do deploy.**
