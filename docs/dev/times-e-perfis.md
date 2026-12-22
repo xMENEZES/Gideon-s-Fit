@@ -20,7 +20,7 @@ Quem usa o plano próprio tem uma linha "solo" em `students` com `trainer_id = p
 - O profissional gera um **código de time de 8 caracteres** (`team_codes`). O Uso Pessoal envia uma solicitação em "Entrar no Time" (`team_join_requests`) e **só entra quando o profissional aprova**. Ao entrar, o plano próprio fica oculto.
 - Um limite atômico de tentativas de código (função `register_join_attempt`) evita adivinhar códigos.
 - O aluno pode **sair do time sozinho**: o que o profissional montou para ele é apagado e a pessoa volta a Uso Pessoal.
-- Excluir a conta é decisão da própria pessoa (Configurações > Permissões, `/conta/informacoes`, com o e-mail digitado para confirmar). Profissional excluído: os alunos viram Uso Pessoal. O administrador não se exclui.
+- Excluir a conta é decisão da própria pessoa (Configurações > Permissões, `/conta/informacoes`, com o e-mail digitado para confirmar). Profissional excluído: os alunos viram Uso Pessoal. O administrador não se exclui. A exclusão apaga em cascata tudo o que é da pessoa; as ligações `created_by` (protocolos, cargas e refeições) são conferidas só no fim da transação (`0045`), senão o banco recusava a exclusão no meio da cascata. Se sobrar algo criado por ela no plano de outra pessoa, a exclusão é recusada.
 
 ## Regras de segurança
 
