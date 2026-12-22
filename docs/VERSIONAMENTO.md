@@ -15,7 +15,7 @@ Como uma mudança sai da ideia até a produção sem arriscar o que já funciona
 |---|---|---|---|
 | Local | `npm run dev` (porta 3010), lendo o `.env.local` | banco de testes (staging) | quem desenvolve |
 | Preview | `npx vercel` (sem `--prod`) a partir da branch | banco de testes (staging), pelas variáveis do ambiente Preview da Vercel | quem tiver o link |
-| Produção | https://gideons-fit.vercel.app, deploy a partir da `main` | banco de produção, pelas variáveis do ambiente Production da Vercel | todos |
+| Produção | https://gideonsfit.com.br, deploy a partir da `main` | banco de produção, pelas variáveis do ambiente Production da Vercel | todos |
 
 **Banco de testes (staging)** é um segundo projeto Supabase, com as mesmas migrações da produção e **nenhum dado pessoal real**. Só tem contas de teste (`@example.com`) e protocolos fictícios.
 

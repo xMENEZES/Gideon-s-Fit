@@ -20,12 +20,12 @@ Entrar com a digital, o rosto ou o PIN do aparelho, sem digitar senha. O aparelh
 |---|---|---|
 | Enable Passkey authentication | ligado | ligado |
 | Relying Party Display Name | Gideon's Fit | Gideon's Fit |
-| Relying Party ID | `localhost` | `gideons-fit.vercel.app` |
-| Relying Party Origins | `http://localhost:3010` | `https://gideons-fit.vercel.app` |
+| Relying Party ID | `localhost` | `gideonsfit.com.br` |
+| Relying Party Origins | `http://localhost:3010` | `https://gideonsfit.com.br` |
 
 ## Limites e riscos
 
-- **A chave fica presa ao endereço** (`gideons-fit.vercel.app`). Trocar de domínio, ou o Relying Party ID, invalida todas as chaves criadas: cada pessoa precisa criar outra. `vercel.app` é sufixo público, então o ID tem de ser o endereço completo.
+- **A chave fica presa ao endereço** (`gideonsfit.com.br`). Trocar de domínio, ou o Relying Party ID, invalida todas as chaves criadas: cada pessoa precisa criar outra. Foi o que aconteceu na mudança de `gideons-fit.vercel.app` para o domínio próprio ([dominio](dominio.md)). Com o domínio próprio, o ID cobre também subdomínios (como `www`), o que não era possível com `vercel.app`, que é sufixo público.
 - **O recurso é experimental no Supabase** (a API pode mudar): conferir este fluxo a cada atualização de `@supabase/supabase-js`.
 - **A regra dos 15 minutos é do app:** quem tiver uma sessão roubada e chamar a API do Supabase direto ainda cria uma chave. Por isso a lista mostra todas as chaves, com o aparelho e o último uso, para remover a que a pessoa não reconhece.
 - **Defesa no servidor (desde 18/12/2026, ALTO-01 da revisão de segurança):** "Sair de todos os aparelhos" e a troca ou redefinição de senha pelas telas do app **removem todas as chaves de acesso da conta** (`revokeAllPasskeys`, em `src/lib/auth/passkeys-server.ts`, pela API de administração do Supabase). Assim, quem criou uma chave com uma sessão alheia perde o acesso assim que a pessoa reage. Efeito colateral: a própria pessoa precisa criar as chaves de novo; a tela de login avisa.
