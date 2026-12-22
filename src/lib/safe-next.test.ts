@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { safeNextPath } from "./safe-next";
 
-const ORIGIN = "https://gideons-fit.vercel.app";
+const ORIGIN = "https://gideonsfit.com.br";
 
 describe("safeNextPath", () => {
   it("aceita caminhos internos e mantém a busca", () => {

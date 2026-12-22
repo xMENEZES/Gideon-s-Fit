@@ -2,7 +2,7 @@
 
 Aplicativo web (PWA) para montar, acompanhar e avaliar **protocolos de treino e de alimentação**. Foi pensado para dois públicos: **profissionais** (personal trainers e nutricionistas) que acompanham um time de alunos, e **pessoas que treinam por conta própria** e querem o próprio plano organizado.
 
-Produção: <https://gideons-fit.vercel.app>
+Produção: <https://gideonsfit.com.br> (o endereço antigo `gideons-fit.vercel.app` redireciona para ele; detalhes em [docs/dev/dominio.md](docs/dev/dominio.md))
 
 ## O que o app faz
 
