@@ -44,11 +44,16 @@ export async function deleteMyAccount(confirmEmail: string) {
     // Desvincula todos os alunos e os devolve a Usuário Padrão numa transação só (migração 0043).
     // Se a exclusão da conta falhar depois, o time já está desfeito por inteiro: dá para tentar de novo.
     const { error: detachError } = await admin.rpc("detach_team", { p_trainer_id: user.id });
-    if (detachError) return { error: "Não foi possível desvincular o seu time. Tente novamente." };
+    if (detachError) {
+      console.error("excluir conta: falha ao desvincular o time", { code: detachError.code, message: detachError.message });
+      return { error: "Não foi possível desvincular o seu time. Tente novamente." };
+    }
   }
 
   const { error } = await admin.auth.admin.deleteUser(user.id);
   if (error) {
+    // Vai para o log do servidor (Vercel), sem dados da pessoa: só o motivo, para achar a causa.
+    console.error("excluir conta: falha ao apagar o usuário", { status: error.status, code: error.code, message: error.message });
     return { error: "Não foi possível excluir a conta. Tente novamente em instantes." };
   }
 
