@@ -13,18 +13,3 @@ export function GenerateWorkoutButton({ variant = "outline" }: { variant?: "outl
     </Button>
   );
 }
-
-// Convite mostrado quando ainda não há treino montado.
-export function GenerateWorkoutCallout() {
-  return (
-    <div className="flex flex-col items-start gap-3 rounded-lg border border-border bg-muted/40 p-4">
-      <div>
-        <p className="font-medium">Quer ajuda para começar?</p>
-        <p className="text-sm text-muted-foreground">
-          Responda a algumas perguntas e receba uma sugestão de treino, que você pode editar depois.
-        </p>
-      </div>
-      <GenerateWorkoutButton variant="default" />
-    </div>
-  );
-}
