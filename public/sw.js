@@ -56,19 +56,20 @@ self.addEventListener("fetch", (event) => {
     url.pathname === "/apple-icon.png";
 
   if (isStaticAsset) {
-    event.respondWith(
-      caches.match(request).then((cached) => {
-        const network = fetch(request)
-          .then((response) => {
-            if (response.ok) {
-              caches.open(STATIC_CACHE).then((cache) => cache.put(request, response.clone()));
-            }
-            return response;
-          })
-          .catch(() => cached);
-        return cached || network;
+    const network = fetch(request);
+    // A cópia para o cache é feita assim que a resposta chega, ANTES de a página lê-la: uma resposta
+    // já lida não pode mais ser copiada ("Response body is already used"). Este then é registrado
+    // antes do respondWith, então roda primeiro. Falha de rede ou de cache cheio só fica sem cópia.
+    const update = network
+      .then((response) => {
+        if (!response.ok) return undefined;
+        const copy = response.clone();
+        return caches.open(STATIC_CACHE).then((cache) => cache.put(request, copy));
       })
-    );
+      .catch(() => undefined);
+    // Mantém o service worker vivo até terminar de guardar a cópia.
+    event.waitUntil(update);
+    event.respondWith(caches.match(request).then((cached) => cached || network));
   }
 
   // Todo o resto (dados dinâmicos, Supabase, payloads de RSC) passa direto pra rede.

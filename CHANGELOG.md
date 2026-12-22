@@ -5,6 +5,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## Não lançado
 
 ### Corrigido
+- **Cache do app (service worker):** os arquivos estáticos (scripts, estilos, ícones) às vezes não eram guardados para uso sem internet, com o erro "Response body is already used" no console: a cópia era feita depois de a página já ter lido a resposta. Agora a cópia é feita assim que a resposta chega.
 - **Excluir a conta:** voltava "Não foi possível excluir a conta" para quem já tinha treino, dieta ou registros (o banco conferia quem criou cada protocolo e registro no meio da exclusão em cascata). Migração `0045_account_delete_fix.sql`: essa conferência passa para o fim da transação. O motivo de uma falha na exclusão agora vai para o log do servidor.
 - **Retorno de toque no Android:** a vibração dos botões passa de 10 ms para 30 ms (10 ms não fazia o motor girar em vários celulares) e passa a valer também quando o app instalado não informa o tipo do toque; o efeito visual fica visível por pelo menos 0,15 s mesmo num toque rápido.
 
