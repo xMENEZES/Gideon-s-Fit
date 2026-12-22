@@ -38,7 +38,7 @@ returns uuid
 language plpgsql
 security invoker
 set search_path = public
-as $
+as $$
 declare
   v_old_protocol_id uuid;
   v_old_notes text;
@@ -110,14 +110,14 @@ begin
 
   return v_new_protocol_id;
 end;
-$;
+$$;
 
 create or replace function public.copy_protocol_content(p_source uuid, p_target uuid)
 returns void
 language plpgsql
 security invoker
 set search_path = public
-as $
+as $$
 declare
   v_source_type public.protocol_type;
   v_target_type public.protocol_type;
@@ -179,7 +179,7 @@ begin
     end loop;
   end if;
 end;
-$;
+$$;
 
 -- Privilégios iguais aos da 0020 (create or replace já os preserva; reaplicado por segurança).
 revoke execute on function
