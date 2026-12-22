@@ -1,6 +1,6 @@
 -- Teste da migração 0044 (importação de treino por planilha: import_workout_protocol).
 -- Rode DEPOIS da 0044, no SQL Editor (papel postgres). Precisa de um profissional com pelo menos um
--- aluno de time, de outro profissional e de um Usuário Padrão com plano próprio.
+-- aluno de time e de um Usuário Padrão com plano próprio (um segundo profissional é opcional).
 -- Tudo é desfeito: o bloco termina com um erro de propósito, que reverte qualquer linha criada.
 -- O resultado aparece na mensagem "TESTE CONCLUIDO (tudo revertido)". Cada item deve dizer "ok".
 -- Cada pessoa é "vestida" pelo mesmo método do rls_isolation_probe.sql.
@@ -41,7 +41,7 @@ begin
   if v_stu is null then raise exception 'sem aluno de time para testar'; end if;
 
   select id into v_other from public.profiles where role = 'trainer' and id <> v_trainer limit 1;
-  if v_other is null then raise exception 'sem um segundo profissional para testar'; end if;
+  -- Sem um segundo profissional no banco, a "outra pessoa" do item 4 é o Usuário Padrão.
 
   select s.profile_id, s.id into v_std, v_solo
     from public.students s join public.profiles p on p.id = s.profile_id
@@ -170,13 +170,14 @@ begin
   v_out := v_out || format('profissional recusado no plano proprio de outra pessoa: %s | ', case when v_ok then 'ok' else 'FALHOU' end);
   reset role;
 
-  -- 4) Outro profissional não importa para aluno que não é do time dele.
-  perform set_config('request.jwt.claims', json_build_object('sub', v_other, 'role', 'authenticated')::text, true);
+  -- 4) Outra pessoa (outro profissional ou, se não houver, o Usuário Padrão) não importa para
+  --    aluno que não é do time dela.
+  perform set_config('request.jwt.claims', json_build_object('sub', coalesce(v_other, v_std), 'role', 'authenticated')::text, true);
   set local role authenticated;
   begin
     perform public.import_workout_protocol(v_stu_row, current_date, current_date + 30, v_valid::jsonb); v_ok := false;
   exception when others then v_ok := (sqlerrm = 'import_forbidden'); end;
-  v_out := v_out || format('outro profissional recusado: %s | ', case when v_ok then 'ok' else 'FALHOU' end);
+  v_out := v_out || format('%s recusado no aluno de outro time: %s | ', case when v_other is null then 'Usuario Padrao' else 'outro profissional' end, case when v_ok then 'ok' else 'FALHOU' end);
   reset role;
 
   -- 5) O aluno de time não importa nem no próprio plano (quem monta é o profissional).
