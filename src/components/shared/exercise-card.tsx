@@ -36,6 +36,8 @@ export type ExerciseWithLogs = {
   target_distance_km: number | null;
   video_url: string | null;
   notes: string | null;
+  // Tipo do treino (etiqueta livre: Força, Resistência, Funcional...).
+  category: string | null;
   exercise_load_logs: {
     // Só a tela do dia busca o id e os detalhes: servem para editar e apagar o registro.
     id?: string;
@@ -112,9 +114,10 @@ export function ExerciseCard({
                 Exercício da vez
               </Badge>
             )}
+            {exercise.category && <Badge variant="outline">{exercise.category}</Badge>}
             {isCardio ? (
               <>
-                <Badge variant="outline">Cardio</Badge>
+                {!exercise.category && <Badge variant="outline">Cardio</Badge>}
                 <Badge variant="secondary">
                   {formatCardioAmount(exercise.target_minutes, exercise.target_distance_km)}
                 </Badge>

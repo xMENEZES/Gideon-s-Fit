@@ -5,6 +5,7 @@ import { AlertTriangle, Calendar } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { StartProtocolDialog, type SourceOption } from "@/components/shared/start-protocol-dialog";
 import { EditProtocolNotesDialog } from "@/components/shared/edit-protocol-notes-dialog";
+import { ImportWorkoutDialog } from "@/components/shared/import-workout-dialog";
 import type { ProtocolType } from "@/lib/types/database.types";
 
 function formatDate(iso: string) {
@@ -91,6 +92,7 @@ export function ProtocolHeader({
             // largura toda; em telas maiores ficam lado a lado.
             <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:gap-3">
               {extraActions}
+              {type === "workout" && <ImportWorkoutDialog studentId={studentId} hasActiveProtocol={!!protocol} />}
               <StartProtocolDialog
                 studentId={studentId}
                 type={type}

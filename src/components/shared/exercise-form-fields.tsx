@@ -11,6 +11,8 @@ import { ExerciseNameField, type CatalogChoice } from "@/components/shared/exerc
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { CategoryDatalist } from "@/components/shared/category-datalist";
+import { CATEGORY_DATALIST_ID, CATEGORY_MAX } from "@/lib/exercise-category";
 
 // Campos do exercício, compartilhados entre "Novo exercício" e "Editar exercício". Musculação
 // pede séries, repetições, descanso e carga; cardio pede a atividade e as metas de duração
@@ -134,6 +136,19 @@ export function ExerciseFormFields({
           </div>
         </>
       )}
+      <div className="flex flex-col gap-2">
+        <Label htmlFor="category">Tipo do treino (opcional)</Label>
+        <Input
+          id="category"
+          list={CATEGORY_DATALIST_ID}
+          placeholder="Ex.: Resistência, Funcional, Mobilidade"
+          maxLength={CATEGORY_MAX}
+          autoComplete="off"
+          {...register("category")}
+        />
+        <CategoryDatalist />
+        {errors.category && <p className="text-sm text-destructive">{errors.category.message}</p>}
+      </div>
       <div className="flex flex-col gap-2">
         <Label htmlFor="videoUrl">Link do vídeo (opcional)</Label>
         <Input id="videoUrl" placeholder="https://youtube.com/..." {...register("videoUrl")} />

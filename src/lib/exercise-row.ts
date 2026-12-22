@@ -8,6 +8,7 @@ export function exerciseFields(data: ExerciseInput) {
     name: data.name,
     video_url: data.videoUrl || null,
     notes: data.notes || null,
+    category: data.category || null,
   };
 
   if (data.kind === "cardio") {

@@ -8,6 +8,8 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - **Retorno de toque no Android:** a vibração dos botões passa de 10 ms para 30 ms (10 ms não fazia o motor girar em vários celulares) e passa a valer também quando o app instalado não informa o tipo do toque; o efeito visual fica visível por pelo menos 0,15 s mesmo num toque rápido.
 
 ### Adicionado
+- **Importar treino de planilha** (sem IA): botão "Importar planilha" no treino (aluno, Meu plano e Editar plano do Uso Pessoal). Modelo .xlsx com a explicação de cada coluna logo abaixo do título e a aba "Como preencher"; aceita também planilha própria com títulos parecidos e .csv. Antes de salvar, uma revisão mostra o que veio, aponta o que corrigir e sugere nomes do catálogo; o treino salvo vira o protocolo ativo e o anterior vai para o histórico. Migração `0044_import_workout.sql` (função de gravação numa transação).
+- **Tipo do treino como etiqueta livre:** além de Força e Cardio, o exercício pode ter qualquer tipo (Resistência, Funcional, HIIT, Mobilidade...), no formulário de exercício (com sugestões) e na planilha; aparece como selo no cartão e vai junto ao duplicar o protocolo e nos modelos. O jeito de registrar continua sendo séries e repetições, ou tempo e distância.
 - **Retorno de toque:** ao tocar num botão, ele encolhe e clareia rapidamente (todos os aparelhos) e, no Android, o aparelho dá uma vibração curta. A vibração pode ser desligada em Configurações > Permissões > **Vibrar ao tocar** (vale para o aparelho). No iPhone só há o efeito visual (o Safari não permite vibração). Veja `docs/dev/retorno-de-toque.md`.
 
 ### Alterado

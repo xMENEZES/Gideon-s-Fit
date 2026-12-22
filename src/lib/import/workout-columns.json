@@ -1,0 +1,154 @@
+[
+  {
+    "key": "day",
+    "header": "Dia *",
+    "aliases": [
+      "dia",
+      "dia de treino",
+      "treino",
+      "divisao"
+    ],
+    "required": "sempre",
+    "description": "Nome do dia de treino. Escreva só na primeira linha de cada dia: as linhas de baixo, em branco, continuam no mesmo dia.",
+    "examples": "A - Peito e tríceps; Treino B; Segunda"
+  },
+  {
+    "key": "name",
+    "header": "Exercício *",
+    "aliases": [
+      "exercicio",
+      "nome do exercicio",
+      "atividade"
+    ],
+    "required": "sempre",
+    "description": "Nome do exercício (ou da atividade, no cardio). Uma linha por exercício.",
+    "examples": "Supino reto com barra; Agachamento livre; Esteira"
+  },
+  {
+    "key": "kind",
+    "header": "Tipo",
+    "aliases": [
+      "tipo",
+      "tipo de treino",
+      "tipo do treino",
+      "tipo de exercicio",
+      "categoria",
+      "modalidade"
+    ],
+    "required": "nao",
+    "description": "Tipo do treino, escrito como quiser (aparece como etiqueta no exercício). Pode ficar em branco. Força e Cardio também dizem como registrar; nos outros tipos, vale o que você preencher: Séries e Repetições, ou Minutos e/ou Km.",
+    "examples": "Força; Cardio; Resistência; Funcional; HIIT; Mobilidade"
+  },
+  {
+    "key": "sets",
+    "header": "Séries",
+    "aliases": [
+      "series",
+      "serie",
+      "sets",
+      "numero de series"
+    ],
+    "required": "forca",
+    "description": "Quantas séries (número inteiro, de 1 a 50). Obrigatório quando o exercício é feito em séries e repetições.",
+    "examples": "3; 4"
+  },
+  {
+    "key": "reps",
+    "header": "Repetições",
+    "aliases": [
+      "repeticoes",
+      "repeticao",
+      "reps",
+      "rep"
+    ],
+    "required": "forca",
+    "description": "Repetições de cada série, do jeito que você escreveria (até 40 caracteres). Obrigatório quando o exercício é feito em séries e repetições.",
+    "examples": "12; 8-12; 10 a 12; 30 s; até a falha"
+  },
+  {
+    "key": "load",
+    "header": "Carga (kg)",
+    "aliases": [
+      "carga",
+      "carga kg",
+      "peso",
+      "peso kg",
+      "kg",
+      "carga recomendada"
+    ],
+    "required": "nao",
+    "description": "Carga recomendada em quilos, só o número. Pode ficar em branco.",
+    "examples": "20; 12,5"
+  },
+  {
+    "key": "rest",
+    "header": "Descanso (s)",
+    "aliases": [
+      "descanso",
+      "descanso s",
+      "intervalo",
+      "pausa",
+      "descanso segundos"
+    ],
+    "required": "nao",
+    "description": "Descanso entre as séries, em segundos (de 5 a 3600). Também aceita 1:30 ou 1'30. Em branco, o exercício fica sem cronômetro.",
+    "examples": "60; 90; 1:30"
+  },
+  {
+    "key": "minutes",
+    "header": "Minutos",
+    "aliases": [
+      "minutos",
+      "minuto",
+      "duracao",
+      "duracao min",
+      "tempo",
+      "tempo min"
+    ],
+    "required": "cardio",
+    "description": "Duração em minutos (de 1 a 1440), para exercício feito por tempo (o cardio, por exemplo). Nesse caso, informe Minutos, Km ou os dois.",
+    "examples": "20; 45"
+  },
+  {
+    "key": "km",
+    "header": "Km",
+    "aliases": [
+      "km",
+      "distancia",
+      "distancia km",
+      "quilometros"
+    ],
+    "required": "cardio",
+    "description": "Distância em quilômetros (maior que 0, até 1000), para exercício feito por distância. Nesse caso, informe Minutos, Km ou os dois.",
+    "examples": "5; 2,5"
+  },
+  {
+    "key": "video",
+    "header": "Vídeo",
+    "aliases": [
+      "video",
+      "link",
+      "link do video",
+      "url",
+      "execucao"
+    ],
+    "required": "nao",
+    "description": "Link de um vídeo mostrando a execução (começando com http:// ou https://). Pode ficar em branco.",
+    "examples": "https://www.youtube.com/watch?v=..."
+  },
+  {
+    "key": "notes",
+    "header": "Observação",
+    "aliases": [
+      "observacao",
+      "observacoes",
+      "obs",
+      "nota",
+      "notas",
+      "dica"
+    ],
+    "required": "nao",
+    "description": "Qualquer orientação sobre o exercício (até 1000 caracteres). Pode ficar em branco.",
+    "examples": "Descer devagar; Pegada aberta"
+  }
+]

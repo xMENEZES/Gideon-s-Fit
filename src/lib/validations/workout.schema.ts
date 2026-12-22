@@ -64,6 +64,8 @@ export const exerciseSchema = z
       .optional()
       .or(z.literal("")),
     notes: z.string().max(1000, "No máximo 1000 caracteres").optional(),
+    // Tipo do treino (etiqueta livre: Força, Resistência, Funcional...). Em branco = sem tipo.
+    category: z.string().trim().max(40, "No máximo 40 caracteres").optional(),
   })
   .superRefine((value, ctx) => {
     // O descanso é opcional: em branco = sem tempo definido (o treino gerado não sugere descanso).
