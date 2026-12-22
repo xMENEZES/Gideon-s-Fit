@@ -17,6 +17,7 @@ describe("exerciseFields", () => {
       name: "Supino",
       video_url: null,
       notes: "devagar",
+      category: null,
       sets: 4,
       reps: "8-12",
       rest_seconds: 90,
@@ -34,6 +35,7 @@ describe("exerciseFields", () => {
       name: "Corrida",
       video_url: null,
       notes: null,
+      category: null,
       sets: null,
       reps: null,
       recommended_load_kg: null,
@@ -58,5 +60,14 @@ describe("exerciseFields", () => {
   it("link de vídeo e observações em branco viram nulos", () => {
     const fields = exerciseFields(parse({ name: "Remada", sets: "3", reps: "10", restSeconds: "60", videoUrl: "", notes: "" }));
     expect(fields).toMatchObject({ video_url: null, notes: null });
+  });
+
+  it("tipo do treino: texto livre, sem espaços nas pontas; em branco vira nulo", () => {
+    expect(exerciseFields(parse({ name: "Agachamento com salto", sets: "3", reps: "40 s", category: " Resistência " }))).toMatchObject({
+      category: "Resistência",
+    });
+    expect(exerciseFields(parse({ kind: "cardio", name: "Bike", targetMinutes: "20", category: "HIIT" }))).toMatchObject({ category: "HIIT" });
+    expect(exerciseFields(parse({ name: "Remada", sets: "3", reps: "10", category: "  " }))).toMatchObject({ category: null });
+    expect(exerciseSchema.safeParse({ name: "Remada", sets: "3", reps: "10", category: "x".repeat(41) }).success).toBe(false);
   });
 });

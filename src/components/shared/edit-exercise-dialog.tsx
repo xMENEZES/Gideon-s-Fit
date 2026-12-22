@@ -37,6 +37,7 @@ export type EditableExercise = {
   target_distance_km: number | null;
   video_url: string | null;
   notes: string | null;
+  category: string | null;
 };
 
 function toFormValues(exercise: EditableExercise): ExerciseFormInput {
@@ -45,6 +46,7 @@ function toFormValues(exercise: EditableExercise): ExerciseFormInput {
     name: exercise.name,
     videoUrl: exercise.video_url ?? "",
     notes: exercise.notes ?? "",
+    category: exercise.category ?? "",
   };
   if (exercise.kind === "cardio") {
     return {

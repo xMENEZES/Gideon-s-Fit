@@ -184,6 +184,8 @@ export interface Database {
           target_distance_km: number | null;
           video_url: string | null;
           notes: string | null;
+          // Tipo do treino em texto livre (Força, Resistência, Funcional...): só etiqueta (0044).
+          category: string | null;
           sort_order: number;
           created_at: string;
         };
@@ -200,6 +202,7 @@ export interface Database {
           target_distance_km?: number | null;
           video_url?: string | null;
           notes?: string | null;
+          category?: string | null;
           sort_order?: number;
           created_at?: string;
         };
@@ -213,6 +216,7 @@ export interface Database {
           target_distance_km: number | null;
           video_url: string | null;
           notes: string | null;
+          category: string | null;
           sort_order: number;
         }>;
         Relationships: [
@@ -790,6 +794,11 @@ export interface Database {
       // Grava o treino gerado (protocolo, dias e exercícios) numa transação; só o Usuário Padrão, no plano próprio.
       create_generated_workout: {
         Args: { p_student_id: string; p_start_date: string; p_end_date: string; p_notes: string | null; p_days: unknown };
+        Returns: string;
+      };
+      // Grava o treino importado de planilha numa transação; quem monta o plano (0044).
+      import_workout_protocol: {
+        Args: { p_student_id: string; p_start_date: string; p_end_date: string; p_days: unknown };
         Returns: string;
       };
       my_ranking_state: {

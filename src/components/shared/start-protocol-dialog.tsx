@@ -20,7 +20,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 
-const DURATION_PRESETS = [
+export const DURATION_PRESETS = [
   { label: "15 dias", days: 15 },
   { label: "1 mês", days: 30 },
   { label: "2 meses", days: 60 },
