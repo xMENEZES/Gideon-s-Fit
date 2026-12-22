@@ -5,6 +5,7 @@ import { ProtocolHeader } from "@/components/shared/protocol-header";
 import { SaveAsTemplateDialog } from "@/components/shared/template-dialogs";
 import { loadActiveWorkout } from "@/lib/data/protocols";
 import { loadProtocolSources } from "@/lib/protocol-sources";
+import { WorkoutStartOptions } from "@/components/shared/workout-start-options";
 
 export default async function TreinoPage({
   params,
@@ -35,9 +36,13 @@ export default async function TreinoPage({
       />
 
       {!protocol ? (
-        <p className="py-12 text-center text-muted-foreground">
-          Nenhum protocolo de treino ativo. Inicie um para começar a montar o treino.
-        </p>
+        <WorkoutStartOptions
+          studentId={studentId}
+          ownPlan={false}
+          protocolId={null}
+          templates={sources.templates}
+          sourceStudents={sources.sourceStudents}
+        />
       ) : (
         <>
           <div className="flex justify-end">
@@ -49,9 +54,7 @@ export default async function TreinoPage({
               Não foi possível carregar o treino. Atualize a página para tentar de novo.
             </p>
           ) : !days?.length ? (
-            <p className="py-12 text-center text-muted-foreground">
-              Nenhum dia de treino cadastrado ainda.
-            </p>
+            <WorkoutStartOptions studentId={studentId} ownPlan={false} protocolId={protocol.id} />
           ) : (
             <WorkoutDaysTabs days={days} studentId={studentId} editable />
           )}
