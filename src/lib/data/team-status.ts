@@ -10,8 +10,15 @@ import {
   type ProtocolPeriod,
   type WorkoutStatus,
 } from "@/lib/status";
+import { isOffNow, loadOffRangesByStudent, NO_OFF_RANGES } from "@/lib/module-off";
 
-export type StudentStatusSummary = { workout: WorkoutStatus | null; diet: MealStatus | null };
+// `workoutOff`/`dietOff`: a tela está desligada agora (o card mostra "Tela desligada").
+export type StudentStatusSummary = {
+  workout: WorkoutStatus | null;
+  diet: MealStatus | null;
+  workoutOff: boolean;
+  dietOff: boolean;
+};
 
 type ProtocolRow = ProtocolPeriod & { student_id: string };
 
@@ -32,22 +39,35 @@ export const getTeamStatusSummaries = cache(async (): Promise<Map<string, Studen
   const workoutProtocols = protocols.filter((protocol) => protocol.type === "workout");
   const dietProtocols = protocols.filter((protocol) => protocol.type === "diet");
 
-  const [workoutEntries, mealRows] = await Promise.all([
+  const [workoutEntries, mealRows, offByStudent] = await Promise.all([
     loadWorkoutEntries(supabase, workoutProtocols.map((protocol) => protocol.id)),
     loadMealRows(supabase, dietProtocols.map((protocol) => protocol.id)),
+    loadOffRangesByStudent(supabase),
   ]);
 
   const summaries = new Map<string, StudentStatusSummary>();
   const ensure = (studentId: string) => {
-    const current = summaries.get(studentId) ?? { workout: null, diet: null };
+    const off = offByStudent.get(studentId) ?? NO_OFF_RANGES;
+    const current = summaries.get(studentId) ?? {
+      workout: null,
+      diet: null,
+      workoutOff: isOffNow(off.workout, today),
+      dietOff: isOffNow(off.diet, today),
+    };
     summaries.set(studentId, current);
     return current;
   };
   for (const protocol of workoutProtocols) {
-    ensure(protocol.student_id).workout = buildWorkoutStatus(protocol, today, workoutEntries.get(protocol.id) ?? []);
+    const off = offByStudent.get(protocol.student_id) ?? NO_OFF_RANGES;
+    ensure(protocol.student_id).workout = buildWorkoutStatus(protocol, today, workoutEntries.get(protocol.id) ?? [], off.workout);
   }
   for (const protocol of dietProtocols) {
-    ensure(protocol.student_id).diet = buildMealStatus(protocol, today, mealRows.get(protocol.id) ?? []);
+    const off = offByStudent.get(protocol.student_id) ?? NO_OFF_RANGES;
+    ensure(protocol.student_id).diet = buildMealStatus(protocol, today, mealRows.get(protocol.id) ?? [], off.diet);
+  }
+  // Aluno com tela desligada e sem protocolo ativo dela também mostra "Tela desligada".
+  for (const [studentId, off] of offByStudent) {
+    if (isOffNow(off.workout, today) || isOffNow(off.diet, today)) ensure(studentId);
   }
   return summaries;
 });

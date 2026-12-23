@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { splitRecentDays, type MealDayStatus, type WorkoutEntry } from "@/lib/status";
+import { isOffDay, type OffRange } from "@/lib/module-off";
 import { formatDate, weekday } from "@/lib/status-format";
 import {
   dayMarks,
@@ -34,6 +35,8 @@ export type WorkoutPanel = {
   // Troca de protocolo (quando há mais de um) e nota do período, já montados no servidor.
   chips: React.ReactNode;
   note: React.ReactNode;
+  // Períodos com o Treino desligado: nesses dias o detalhe do dia não mostra o treino.
+  off: OffRange[];
 };
 
 export type DietPanel = {
@@ -41,6 +44,8 @@ export type DietPanel = {
   data: { days: MealDayStatus[]; mealsPerDay: number } | null;
   chips: React.ReactNode;
   note: React.ReactNode;
+  // Períodos com a Dieta desligada: nesses dias o detalhe do dia não mostra as refeições.
+  off: OffRange[];
 };
 
 // Quantas ocorrências ("não fez") aparecem de cara num período; o resto fica recolhido.
@@ -72,6 +77,9 @@ function DayCard({
   const entries = workoutData?.entries[date] ?? [];
   const inWorkoutRange = !!workoutData?.range.includes(date);
   const isRest = !!workoutData?.rest.includes(date);
+  // Tela desligada naquele dia: a parte dela não aparece (o dia não é avaliado).
+  const showWorkoutDay = !!workout && !isOffDay(workout.off, date);
+  const showDietDay = !!diet && !isOffDay(diet.off, date);
 
   return (
     <Card>
@@ -87,7 +95,7 @@ function DayCard({
         <CardDescription>Histórico de treino e refeições do dia.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-5">
-        {workout && (
+        {showWorkoutDay && (
           <section className="flex flex-col gap-2">
             <SectionTitle>Treino</SectionTitle>
             {!workoutData || !inWorkoutRange ? (
@@ -104,7 +112,7 @@ function DayCard({
             )}
           </section>
         )}
-        {diet && (
+        {showDietDay && (
           <section className="flex flex-col gap-2">
             <SectionTitle>Refeições</SectionTitle>
             {!dietDay ? (
@@ -116,7 +124,10 @@ function DayCard({
             )}
           </section>
         )}
-        {dietDay?.inProgress && (
+        {!showWorkoutDay && !showDietDay && (
+          <p className="text-sm text-muted-foreground">Nenhuma tela em uso neste dia.</p>
+        )}
+        {showDietDay && dietDay?.inProgress && (
           <p className="text-xs text-muted-foreground">
             Hoje está em andamento e só entra nos totais e no aproveitamento quando o dia terminar.
           </p>

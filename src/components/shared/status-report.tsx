@@ -17,6 +17,7 @@ import { AchievementsPanel } from "@/components/shared/achievements-panel";
 import { type PeriodPreset } from "@/components/shared/status-calendar";
 import { StatusExplorer, type DietPanel, type WorkoutPanel } from "@/components/shared/status-explorer";
 import { cn } from "@/lib/utils";
+import { loadOffRanges } from "@/lib/module-off";
 
 export type StatusSearchParams = { treino?: string; alimentar?: string; de?: string; ate?: string };
 
@@ -103,7 +104,8 @@ export async function StatusReport({
   studentId: string;
   basePath: string;
   searchParams: StatusSearchParams;
-  // Telas ligadas. Uma tela desligada continua aparecendo se já tiver histórico (protocolos), só para consulta.
+  // Telas ligadas. Uma tela desligada continua aparecendo se já tiver histórico (protocolos), só para consulta:
+  // os dias com ela desligada (module_off_periods, 0046) não são avaliados.
   showWorkout?: boolean;
   showDiet?: boolean;
   // Só a própria pessoa (aluno do time ou Usuário Padrão) marca dia de descanso; o profissional só vê.
@@ -112,11 +114,14 @@ export async function StatusReport({
   const supabase = await createClient();
   const today = todayBR();
 
-  const { data } = await supabase
-    .from("protocols")
-    .select("id, type, start_date, end_date, is_active")
-    .eq("student_id", studentId)
-    .order("start_date", { ascending: false });
+  const [{ data }, off] = await Promise.all([
+    supabase
+      .from("protocols")
+      .select("id, type, start_date, end_date, is_active")
+      .eq("student_id", studentId)
+      .order("start_date", { ascending: false }),
+    loadOffRanges(supabase, studentId),
+  ]);
 
   const periods = (data ?? []) as ProtocolPeriod[];
   const workoutPeriods = periods.filter((period) => period.type === "workout");
@@ -171,14 +176,14 @@ export async function StatusReport({
   const restDates = (restResult?.data ?? []).map((row) => row.rest_date);
 
   const workoutStatus = customRange
-    ? buildWorkoutRangeStatus(workoutPeriods, workoutEntries, customRange.from, customRange.to)
+    ? buildWorkoutRangeStatus(workoutPeriods, workoutEntries, customRange.from, customRange.to, off.workout)
     : workout
-      ? buildWorkoutStatus(workout, today, workoutEntries.get(workout.id) ?? [])
+      ? buildWorkoutStatus(workout, today, workoutEntries.get(workout.id) ?? [], off.workout)
       : null;
   const mealStatus = customRange
-    ? buildMealRangeStatus(dietPeriods, mealRows, customRange.from, customRange.to, today)
+    ? buildMealRangeStatus(dietPeriods, mealRows, customRange.from, customRange.to, today, off.diet)
     : diet
-      ? buildMealStatus(diet, today, mealRows.get(diet.id) ?? [])
+      ? buildMealStatus(diet, today, mealRows.get(diet.id) ?? [], off.diet)
       : null;
 
   const presets: PeriodPreset[] = [
@@ -231,6 +236,7 @@ export async function StatusReport({
         note: workoutStatus ? (
           <PeriodNote period={workout} partial={workoutStatus.partial} today={today} />
         ) : null,
+        off: off.workout,
       }
     : null;
 
@@ -250,6 +256,7 @@ export async function StatusReport({
             <PeriodChips periods={dietPeriods} selectedId={diet.id} hrefFor={hrefFor("alimentar")} />
           ) : null,
         note: mealStatus ? <PeriodNote period={diet} partial={mealStatus.partial} today={today} /> : null,
+        off: off.diet,
       }
     : null;
 

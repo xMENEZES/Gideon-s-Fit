@@ -200,7 +200,7 @@ export function StatusCalendar({
               <LegendDot state="rest" label="descanso" />
               <LegendDot state="none" label="sem avaliação" />
             </div>
-            <p>A cor aparece quando o dia termina. Hoje e dias sem protocolo ficam só com o contorno.</p>
+            <p>A cor aparece quando o dia termina. Hoje, dias sem protocolo e dias com a tela desligada ficam só com o contorno.</p>
           </div>
         </div>
 
