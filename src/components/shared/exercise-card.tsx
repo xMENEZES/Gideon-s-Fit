@@ -15,6 +15,7 @@ import { deleteExercise } from "@/lib/actions/workouts";
 import { formatCardioAmount } from "@/lib/cardio";
 import { isLoadEquipment, lastEquipment } from "@/lib/equipment";
 import { latestLog } from "@/lib/load-log-edit";
+import { formatKg } from "@/lib/load-format";
 import type { ExerciseKind } from "@/lib/types/database.types";
 import { cn } from "@/lib/utils";
 
@@ -130,7 +131,7 @@ export function ExerciseCard({
                   <Badge variant="secondary">{exercise.rest_seconds} s de descanso</Badge>
                 )}
                 {exercise.recommended_load_kg != null && (
-                  <Badge variant="secondary">Carga sugerida: {exercise.recommended_load_kg} kg</Badge>
+                  <Badge variant="secondary">Carga sugerida: {formatKg(exercise.recommended_load_kg)} kg</Badge>
                 )}
               </>
             )}

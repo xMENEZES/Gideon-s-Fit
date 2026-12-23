@@ -26,7 +26,7 @@ describe("toChartData", () => {
       { logged_at: "2026-11-02", weight_kg: 12.5, weight_text: null },
       { logged_at: "2026-11-03", weight_kg: 20 },
     ]);
-    expect(data.map((point) => point.texto)).toEqual(["10 + 15", "12.5", "20"]);
+    expect(data.map((point) => point.texto)).toEqual(["10 + 15", "12,5", "20"]);
   });
 
   it("devolve lista vazia sem registros", () => {
