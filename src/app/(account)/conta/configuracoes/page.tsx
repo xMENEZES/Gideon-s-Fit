@@ -58,7 +58,7 @@ export default async function ConfiguracoesPage() {
         <CardDescription>
           {isTrainer
             ? "Use o app também para você: ligue o seu próprio treino e/ou dieta. Isso não muda nada para os seus alunos."
-            : "Escolha as telas que aparecem para você. Desligar uma tela só a esconde: nada do que você já montou é apagado."}
+            : "Escolha as telas que aparecem para você. Desligar uma tela só a esconde: nada do que você já montou é apagado, e o Status deixa de avaliar os dias em que ela ficar desligada."}
         </CardDescription>
       </CardHeader>
       <CardContent>
