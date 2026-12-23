@@ -8,7 +8,7 @@ import { safeNextPath } from "@/lib/safe-next";
 import { Card, CardContent } from "@/components/ui/card";
 
 const LOGIN_FAILED_MESSAGE =
-  "Não foi possível concluir o login. Abra o link no mesmo navegador em que fez o pedido, ou tente de novo.";
+  "Não foi possível concluir o login. Tente novamente no mesmo navegador em que iniciou o acesso.";
 
 // Retorno do login com Google (PKCE): ?code=... é trocado pela sessão aqui, no navegador, e só
 // funciona no navegador que iniciou o login (o verificador PKCE fica nele).

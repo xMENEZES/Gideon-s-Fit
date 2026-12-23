@@ -67,7 +67,7 @@ export function ApplyProtocolDialog({
     const { applied = 0, failed = 0 } = result;
     toast.success(
       `Protocolo atribuído a ${applied} ${applied === 1 ? "aluno" : "alunos"}.` +
-        (failed ? ` Não foi possível atribuir a ${failed}.` : "")
+        (failed ? ` Não foi possível atribuir a ${failed} ${failed === 1 ? "aluno" : "alunos"}.` : "")
     );
     setSelected(new Set());
     setOpen(false);
@@ -85,9 +85,9 @@ export function ApplyProtocolDialog({
         <DialogHeader>
           <DialogTitle>Atribuir a alunos</DialogTitle>
           <DialogDescription>
-            Cada aluno recebe uma cópia que você pode ajustar depois. O protocolo{" "}
-            {type === "workout" ? "de treino" : "alimentar"} atual de quem for escolhido será encerrado
-            e vai para o histórico.
+            Cada aluno recebe uma cópia individual, que pode ser ajustada depois. O protocolo{" "}
+            {type === "workout" ? "de treino" : "alimentar"} atual dos alunos selecionados será encerrado
+            e movido para o histórico.
           </DialogDescription>
         </DialogHeader>
 

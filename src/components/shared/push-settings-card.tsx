@@ -12,15 +12,15 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
 const TEXT: Record<PushState, string> = {
-  on: "O aviso está ligado neste aparelho: você é notificado quando o descanso termina, mesmo com a tela bloqueada.",
-  ask: "O aviso está desligado neste aparelho.",
+  on: "O aviso está ativado neste aparelho. Você recebe uma notificação ao fim do descanso, mesmo com a tela bloqueada.",
+  ask: "O aviso está desativado neste aparelho.",
   blocked:
-    "As notificações deste app estão bloqueadas neste aparelho. Para ligar, libere-as nas configurações do aparelho (ou do navegador) e volte aqui.",
+    "As notificações do Gideon's estão bloqueadas neste aparelho. Para ativar, libere-as nas configurações do aparelho (ou do navegador) e volte aqui.",
   unsupported:
-    "Este navegador não oferece notificações push (no iPhone, só com o app adicionado à tela inicial).",
+    "Este navegador não oferece notificações. No iPhone, adicione o Gideon's à tela inicial para ativá-las.",
 };
 
-// Liga e desliga o aviso do fim do descanso neste aparelho (em "Configurações" > "Permissões").
+// Liga e desliga o aviso do fim do descanso neste aparelho (em "Configurações" > "Conta e segurança").
 export function PushSettingsCard() {
   const [state, setState] = useState<PushState | null>(null);
   const [busy, setBusy] = useState(false);
@@ -41,11 +41,11 @@ export function PushSettingsCard() {
     setBusy(false);
     if (result.ok) {
       setState("on");
-      toast.success("Aviso ligado neste aparelho.");
+      toast.success("Aviso ativado neste aparelho.");
     } else if (result.reason === "denied") {
       setState("blocked");
     } else {
-      toast.error(result.message ?? "Não foi possível ligar o aviso neste aparelho.");
+      toast.error(result.message ?? "Não foi possível ativar o aviso neste aparelho.");
     }
   }
 
@@ -54,7 +54,7 @@ export function PushSettingsCard() {
     await disablePushOnThisDevice();
     setBusy(false);
     setState("ask");
-    toast.success("Aviso desligado neste aparelho.");
+    toast.success("Aviso desativado neste aparelho.");
   }
 
   return (
@@ -62,8 +62,8 @@ export function PushSettingsCard() {
       <CardHeader>
         <CardTitle>Aviso do fim do descanso</CardTitle>
         <CardDescription>
-          Uma notificação quando o cronômetro de descanso zera, útil quando o celular está bloqueado entre
-          as séries. A escolha vale para este aparelho.
+          Receba uma notificação quando o cronômetro de descanso zerar, mesmo com o celular bloqueado entre
+          as séries. A configuração vale só para este aparelho.
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">

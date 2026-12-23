@@ -146,12 +146,12 @@ function readWorkbookRows(sheet: XLSX.WorkSheet): SheetRow[] {
 export function readSheetRows(bytes: Uint8Array, fileName: string, preferredSheet: string): ReadResult {
   if (bytes.length === 0) return { ok: false, error: "O arquivo está vazio." };
   if (bytes.length > IMPORT_MAX_FILE_BYTES) {
-    return { ok: false, error: "O arquivo passa de 900 KB. Envie só a planilha do treino." };
+    return { ok: false, error: "O arquivo ultrapassa 900 KB. Envie apenas a planilha do treino." };
   }
 
   const format = detectFormat(bytes, fileName);
   if (!format) {
-    return { ok: false, error: "Envie uma planilha .xlsx, .xls ou .csv (o arquivo não parece ser desse tipo)." };
+    return { ok: false, error: "Formato não reconhecido. Envie uma planilha .xlsx, .xls ou .csv." };
   }
 
   if (format === "csv") {
@@ -161,7 +161,7 @@ export function readSheetRows(bytes: Uint8Array, fileName: string, preferredShee
   if (format === "xlsx") {
     const size = zipUncompressedSize(bytes);
     if (size === null || size > XLSX_MAX_UNCOMPRESSED) {
-      return { ok: false, error: "Não foi possível ler a planilha. Salve de novo no Excel e envie outra vez." };
+      return { ok: false, error: "Não foi possível ler a planilha. Salve o arquivo novamente no Excel e envie outra vez." };
     }
   }
 
@@ -177,7 +177,7 @@ export function readSheetRows(bytes: Uint8Array, fileName: string, preferredShee
       sheetRows: MAX_ROWS_READ,
     });
   } catch {
-    return { ok: false, error: "Não foi possível ler a planilha. Salve de novo no Excel e envie outra vez." };
+    return { ok: false, error: "Não foi possível ler a planilha. Salve o arquivo novamente no Excel e envie outra vez." };
   }
 
   const sheet = pickSheet(workbook, preferredSheet);

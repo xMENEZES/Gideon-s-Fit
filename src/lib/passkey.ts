@@ -1,5 +1,5 @@
 // Chave de acesso (passkey): regras puras usadas na tela de login e no cartão "Chaves de acesso"
-// (Configurações > Permissões). Veja docs/dev/chave-de-acesso.md.
+// (Configurações > Conta e segurança). Veja docs/dev/chave-de-acesso.md.
 import { RECENT_LOGIN_MINUTES, isRecentLogin } from "@/lib/session-policy";
 import { CAPTCHA_FAILED_MESSAGE } from "@/lib/login-throttle";
 
@@ -73,7 +73,7 @@ export function passkeyErrorMessage(error: ErrorLike): string | null {
     case "ERROR_AUTHENTICATOR_PREVIOUSLY_REGISTERED":
       return "Este aparelho já tem uma chave de acesso da sua conta.";
     case "too_many_passkeys":
-      return "Você chegou ao limite de chaves de acesso. Remova uma para criar outra.";
+      return "Você chegou ao limite de chaves de acesso. Exclua uma para criar outra.";
     case "passkey_disabled":
       return "Entrar com chave de acesso não está disponível agora.";
     case "over_request_rate_limit":

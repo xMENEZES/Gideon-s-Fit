@@ -1,4 +1,4 @@
-// Dados corporais ("Informações de Perfil" em Configurações): regras de idade, limites e cálculos. Funções puras,
+// Dados corporais ("Informações do perfil" em Configurações): regras de idade, limites e cálculos. Funções puras,
 // sem acesso a banco, para valer igual no formulário, no servidor e nos testes. As mesmas regras
 // existem no banco (migração 0037), que é quem de fato barra o que não vale.
 

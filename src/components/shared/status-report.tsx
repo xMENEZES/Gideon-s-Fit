@@ -78,11 +78,11 @@ function PeriodNote({
 }) {
   if (!period || !period.is_active) return null;
   if (partial) {
-    return <p className="text-xs text-muted-foreground">Período em andamento: resultado parcial.</p>;
+    return <p className="text-xs text-muted-foreground">Período em andamento (resultado parcial).</p>;
   }
   return (
     <p className="text-xs text-muted-foreground">
-      Protocolo vencido em {formatDate(period.end_date)} e ainda em uso: a contagem vai até hoje (
+      Protocolo vencido em {formatDate(period.end_date)}, mas ainda em uso. A contagem considera até hoje (
       {formatDate(today)}).
     </p>
   );

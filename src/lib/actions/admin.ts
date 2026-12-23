@@ -47,7 +47,7 @@ export async function inviteTrainer(input: InviteTrainerInput) {
       inviteError.status === 429 || inviteError.code === "over_email_send_rate_limit";
     return {
       error: alreadyExists
-        ? "Este email já está cadastrado no sistema."
+        ? "Este e-mail já está cadastrado no Gideon's."
         : rateLimited
           ? "Muitos convites enviados recentemente. Aguarde alguns minutos e tente novamente."
           : "Não foi possível enviar o convite. Tente novamente.",
@@ -60,9 +60,9 @@ export async function inviteTrainer(input: InviteTrainerInput) {
 
 export async function deleteTrainer(trainerId: string) {
   const caller = await requireAdmin();
-  if (!caller) return { error: "Apenas o administrador pode remover profissionais." };
+  if (!caller) return { error: "Apenas o administrador pode excluir profissionais." };
 
-  if (trainerId === caller.id) return { error: "Você não pode remover a sua própria conta por aqui." };
+  if (trainerId === caller.id) return { error: "Você não pode excluir a sua própria conta nesta tela." };
 
   const admin = createAdminClient();
 
@@ -87,7 +87,7 @@ export async function deleteTrainer(trainerId: string) {
   }
 
   const { error } = await admin.auth.admin.deleteUser(trainerId);
-  if (error) return { error: "Não foi possível remover o profissional." };
+  if (error) return { error: "Não foi possível excluir o profissional." };
 
   revalidatePath("/admin");
   return { success: true };
@@ -95,7 +95,7 @@ export async function deleteTrainer(trainerId: string) {
 
 export async function adminDeleteStudent(studentId: string) {
   const caller = await requireAdmin();
-  if (!caller) return { error: "Apenas o administrador pode remover alunos por aqui." };
+  if (!caller) return { error: "Apenas o administrador pode excluir contas de aluno nesta tela." };
 
   const admin = createAdminClient();
   const { data: student, error: findError } = await admin
@@ -106,7 +106,7 @@ export async function adminDeleteStudent(studentId: string) {
 
   if (findError || !student) return { error: "Aluno não encontrado." };
   if (student.profile_id === caller.id) {
-    return { error: "Você não pode remover a sua própria conta por aqui." };
+    return { error: "Você não pode excluir a sua própria conta nesta tela." };
   }
   // A linha do plano próprio (trainer_id = profile_id) não é aluno: é o profissional ou o Usuário
   // Padrão. E só conta de aluno sai por aqui; profissional sai por "Remover profissional", com as
@@ -117,10 +117,10 @@ export async function adminDeleteStudent(studentId: string) {
     .select("role")
     .eq("id", student.profile_id)
     .maybeSingle();
-  if (target?.role !== "student") return { error: "Só contas de aluno podem ser removidas por aqui." };
+  if (target?.role !== "student") return { error: "Só contas de aluno podem ser excluídas nesta tela." };
 
   const { error } = await admin.auth.admin.deleteUser(student.profile_id);
-  if (error) return { error: "Não foi possível remover o aluno." };
+  if (error) return { error: "Não foi possível excluir o aluno." };
 
   revalidatePath(`/admin/profissionais/${student.trainer_id}`);
   revalidatePath("/admin");

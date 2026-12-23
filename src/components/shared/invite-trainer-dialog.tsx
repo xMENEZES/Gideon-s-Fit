@@ -50,12 +50,12 @@ export function InviteTrainerDialog() {
         <DialogHeader>
           <DialogTitle>Novo profissional</DialogTitle>
           <DialogDescription>
-            Ele receberá um email para criar o próprio nome e senha e acessar sua conta.
+            O profissional receberá um e-mail para definir nome e senha e acessar a conta.
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
-            <Label htmlFor="email">Email</Label>
+            <Label htmlFor="email">E-mail</Label>
             <Input id="email" type="email" {...register("email")} />
             {errors.email && <p className="text-sm text-destructive">{errors.email.message}</p>}
           </div>

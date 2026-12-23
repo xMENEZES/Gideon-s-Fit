@@ -26,7 +26,7 @@ describe("exerciseSchema: musculação", () => {
     });
     expect(issues(result)).toEqual([
       "sets: Mínimo 1 série",
-      "reps: Informe as repetições (ex: 8-12)",
+      "reps: Informe as repetições (ex.: 8-12)",
     ]);
   });
 

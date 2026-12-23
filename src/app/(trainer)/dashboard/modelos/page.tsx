@@ -109,10 +109,12 @@ function TemplateSection({
             (sum, day) => sum + (day.exercises?.length ?? 0),
             0
           );
+          const dayCount = template.workout_days?.length ?? 0;
+          const mealCount = template.meals?.length ?? 0;
           const summary =
             template.type === "workout"
-              ? `${template.workout_days?.length ?? 0} dias, ${exerciseCount} exercícios`
-              : `${template.meals?.length ?? 0} refeições`;
+              ? `${dayCount} ${dayCount === 1 ? "dia" : "dias"}, ${exerciseCount} ${exerciseCount === 1 ? "exercício" : "exercícios"}`
+              : `${mealCount} ${mealCount === 1 ? "refeição" : "refeições"}`;
 
           return (
             <Card key={template.id}>

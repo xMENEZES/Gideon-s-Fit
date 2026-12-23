@@ -24,8 +24,8 @@ As notas descrevem o comportamento da **versão 1.1.0** em diante. A lista do qu
 | [sessao](sessao.md) | Sair, sair de todos os aparelhos, sessão encerrada no banco, tempo máximo e inatividade |
 | [captcha](captcha.md) | Verificação anti-robô (Cloudflare Turnstile) no login, cadastro e "esqueci a senha" |
 | [importacao](importacao.md) | Importar o treino de uma planilha (modelo .xlsx com a descrição de cada coluna, revisão antes de salvar, sem IA) |
-| [gerador-de-treino](gerador-de-treino.md) | Gerador de treino do plano próprio (Uso Pessoal e profissional): classificação, regras, motor e tela |
-| [dados-corporais](dados-corporais.md) | Configurações > Informações de Perfil: data de nascimento, altura e peso (consentimento, 18+ e acesso do profissional) |
+| [gerador-de-treino](gerador-de-treino.md) | Gerador de treino do plano próprio (Uso pessoal e profissional): classificação, regras, motor e tela |
+| [dados-corporais](dados-corporais.md) | Configurações > Informações do perfil: data de nascimento, altura e peso (consentimento, 18+ e acesso do profissional) |
 | [dominio](dominio.md) | Domínio próprio `gideonsfit.com.br`: DNS no Registro.br, redirecionamentos e painéis que dependem do endereço |
 | [app-android](app-android.md) | App Android (TWA): `assetlinks.json`, impressões digitais da assinatura e como refazer o APK |
 | [times-e-perfis](times-e-perfis.md) | Perfis, times, código e solicitações |

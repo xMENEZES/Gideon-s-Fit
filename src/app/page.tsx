@@ -9,13 +9,13 @@ import { Button } from "@/components/ui/button";
 const USES: { icon: LucideIcon; title: string; items: string[] }[] = [
   {
     icon: User,
-    title: "Uso Pessoal",
-    items: ["Gere ou monte seu treino", "Registre cargas e veja sua evolução", "Dieta, Status e conquistas"],
+    title: "Uso pessoal",
+    items: ["Gere ou monte seu treino", "Registre cargas e veja sua evolução", "Acompanhe dieta, status e conquistas"],
   },
   {
     icon: Users,
-    title: "Uso Profissional",
-    items: ["Treino e/ou dieta para cada aluno", "Acompanhe cargas e/ou refeições", "Ranking do time"],
+    title: "Uso profissional",
+    items: ["Monte treino e dieta para cada aluno", "Acompanhe cargas e refeições", "Crie um ranking para o time"],
   },
 ];
 
@@ -35,7 +35,7 @@ export default function Home() {
             <span className="block text-primary-ink">em um só app</span>
           </h1>
 
-          <ul className="grid gap-3 md:grid-cols-2 md:gap-4" aria-label="O que o app oferece">
+          <ul className="grid gap-3 md:grid-cols-2 md:gap-4" aria-label="O que o Gideon's oferece">
             {USES.map((use) => (
               <li key={use.title} className="rounded-xl border border-border bg-card p-4 short:p-3">
                 <div className="flex items-center gap-3">

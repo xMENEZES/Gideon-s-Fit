@@ -105,7 +105,7 @@ function ExerciseEditor({
               onClick={() => onChange({ ...exercise, name: exercise.suggestion!, suggestion: undefined })}
               className="self-start text-xs font-medium text-primary-ink hover:underline"
             >
-              Usar &quot;{exercise.suggestion}&quot;, do catálogo
+              Usar &quot;{exercise.suggestion}&quot; (do catálogo)
             </button>
           )}
         </div>
@@ -129,7 +129,7 @@ function ExerciseEditor({
 
       <div className="grid gap-2 sm:grid-cols-3">
         <label className="flex flex-col gap-1">
-          <span className="text-xs text-muted-foreground">Tipo do treino (opcional)</span>
+          <span className="text-xs text-muted-foreground">Tipo de exercício (opcional)</span>
           <Input
             value={exercise.category}
             placeholder="Ex.: Resistência"
@@ -206,7 +206,7 @@ export function ImportWorkoutDialog({
       return;
     }
     if (file.size > MAX_FILE_BYTES) {
-      toast.error("O arquivo passa de 900 KB. Envie só a planilha do treino.");
+      toast.error("O arquivo excede 900 KB. Envie apenas a planilha do treino.");
       return;
     }
     setPending(true);
@@ -255,7 +255,7 @@ export function ImportWorkoutDialog({
           <DialogTitle>{step === "upload" ? "Importar treino de planilha" : "Revisar treino importado"}</DialogTitle>
           <DialogDescription>
             {step === "upload"
-              ? "Preencha o modelo de planilha (ou use a sua, com os mesmos títulos de coluna) e envie o arquivo. Antes de salvar, você confere tudo."
+              ? "Preencha o modelo (ou use sua própria planilha, com os mesmos títulos de coluna) e envie o arquivo. Você poderá revisar tudo antes de salvar."
               : "Confira e corrija o que veio da planilha. Nada foi salvo ainda."}
           </DialogDescription>
         </DialogHeader>
@@ -265,10 +265,10 @@ export function ImportWorkoutDialog({
             <div className="flex flex-col gap-2 rounded-lg border border-border p-3">
               <p className="text-sm font-medium">1. Baixe o modelo</p>
               <p className="text-xs text-muted-foreground">
-                Cada coluna tem uma explicação logo abaixo do título e a aba &quot;Como preencher&quot; traz exemplos.
-                Obrigatórias: Dia e Exercício; nos exercícios em séries, Séries e Repetições; nos feitos por tempo
-                ou distância, Minutos ou Km. O Tipo aceita qualquer texto (Força, Resistência, Funcional...). As
-                demais podem ficar em branco.
+                Cada coluna traz uma explicação abaixo do título, e a aba &quot;Como preencher&quot; tem exemplos.
+                Obrigatórios: Dia e Exercício, além de Séries e Repetições (exercícios por séries) ou Minutos/Km
+                (exercícios por tempo ou distância). O campo Tipo aceita qualquer texto (Força, Resistência,
+                Funcional...). As demais colunas são opcionais.
               </p>
               <Button
                 variant="outline"
@@ -347,7 +347,7 @@ export function ImportWorkoutDialog({
                       <Input
                         aria-label="Nome do dia"
                         value={day.name}
-                        placeholder="Nome do dia (ex.: A - Peito)"
+                        placeholder="Nome do dia (ex.: Treino A)"
                         onChange={(e) => updateDay(dayIndex, { ...day, name: e.target.value })}
                         aria-invalid={!!nameError}
                         className="font-medium"
@@ -421,7 +421,7 @@ export function ImportWorkoutDialog({
               </div>
               {hasActiveProtocol && (
                 <p className="text-xs text-muted-foreground">
-                  Ao salvar, o treino atual é encerrado e vai para o histórico (as cargas já registradas continuam lá).
+                  Ao salvar, o treino atual será encerrado e movido para o histórico, com as cargas já registradas.
                 </p>
               )}
             </div>

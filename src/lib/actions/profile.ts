@@ -9,11 +9,11 @@ import { getLiveSessionUserId } from "@/lib/auth/session";
 // por aqui, então não serve para se promover depois.
 export async function chooseProfile(role: "trainer" | "standard") {
   if (role !== "trainer" && role !== "standard") {
-    return { error: "Perfil inválido." };
+    return { error: "Escolha um tipo de perfil válido." };
   }
 
   const userId = await getLiveSessionUserId();
-  if (!userId) return { error: "Não autenticado." };
+  if (!userId) return { error: "Sua sessão expirou. Entre novamente." };
 
   const admin = createAdminClient();
   const { data, error } = await admin

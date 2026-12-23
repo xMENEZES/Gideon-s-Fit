@@ -17,7 +17,7 @@ const OPTIONS: { key: keyof OwnModules; title: string; description: Record<Role,
     title: "Treino",
     description: {
       standard: "Monte e acompanhe o seu protocolo de treino.",
-      trainer: "Monte o SEU próprio treino e registre as suas séries.",
+      trainer: "Monte seu próprio treino e registre suas séries.",
     },
     icon: Dumbbell,
   },
@@ -26,13 +26,13 @@ const OPTIONS: { key: keyof OwnModules; title: string; description: Record<Role,
     title: "Dieta",
     description: {
       standard: "Monte e acompanhe o seu protocolo alimentar.",
-      trainer: "Monte a SUA própria dieta e marque as suas refeições.",
+      trainer: "Monte sua própria dieta e marque suas refeições.",
     },
     icon: Utensils,
   },
 ];
 
-// Escolha de telas do plano próprio: no primeiro acesso ("first-access") e em Configurações > Opções de Uso.
+// Escolha de telas do plano próprio: no primeiro acesso ("first-access") e em Configurações > Opções de uso.
 export function ModulesForm({
   role,
   initial,
@@ -107,8 +107,8 @@ export function ModulesForm({
 
       {role === "trainer" ? (
         <p className="text-xs text-muted-foreground">
-          É só para você: os seus alunos continuam com as telas que você define para cada um. Deixe as duas
-          desmarcadas se quiser só acompanhar os seus alunos.
+          Esta escolha vale apenas para a sua conta; seus alunos mantêm as telas definidas para cada um. Deixe
+          as duas opções desmarcadas se quiser apenas acompanhar seus alunos.
         </p>
       ) : (
         invalid && <p className="text-xs text-destructive">{invalid}</p>
@@ -118,7 +118,7 @@ export function ModulesForm({
         <p className="flex items-start gap-2 rounded-lg border border-border bg-muted/50 p-3 text-xs text-muted-foreground">
           <Info className="mt-0.5 size-4 shrink-0 text-primary-ink" />
           <span>
-            Você pode mudar isso depois em <strong className="text-foreground">Configurações &gt; Opções de Uso</strong>.
+            Você pode mudar isso depois em <strong className="text-foreground">Configurações &gt; Opções de uso</strong>.
           </span>
         </p>
       )}

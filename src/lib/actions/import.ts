@@ -38,7 +38,7 @@ export async function previewWorkoutImport(
   studentId: string,
   formData: FormData
 ): Promise<{ error: string } | { success: true; days: DraftDay[]; notices: ImportNotice[] }> {
-  if (!(await canEditPlan(studentId))) return { error: "Você não pode montar o treino deste plano." };
+  if (!(await canEditPlan(studentId))) return { error: "Você não tem permissão para editar o treino deste plano." };
 
   const file = formData.get("file");
   if (!(file instanceof File)) return { error: "Escolha a planilha do treino." };
@@ -56,7 +56,7 @@ export async function previewWorkoutImport(
 // Grava o treino revisado como o protocolo ativo (o atual vai para o histórico). O que vem da tela
 // de revisão é conferido de novo aqui (buildWorkoutPayload) e no banco.
 export async function saveWorkoutImport(studentId: string, input: { endDate: string; days: unknown }) {
-  if (!(await canEditPlan(studentId))) return { error: "Você não pode montar o treino deste plano." };
+  if (!(await canEditPlan(studentId))) return { error: "Você não tem permissão para editar o treino deste plano." };
 
   const today = todayBR();
   const endDate = typeof input?.endDate === "string" ? input.endDate : "";
@@ -77,7 +77,7 @@ export async function saveWorkoutImport(studentId: string, input: { endDate: str
   });
 
   if (error || !data) {
-    if (error?.message?.includes("import_forbidden")) return { error: "Você não pode montar o treino deste plano." };
+    if (error?.message?.includes("import_forbidden")) return { error: "Você não tem permissão para editar o treino deste plano." };
     return { error: quotaMessage(error) ?? "Não foi possível salvar o treino importado. Tente novamente." };
   }
 

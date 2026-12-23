@@ -82,7 +82,7 @@ export function StartProtocolDialog({
       toast.error(result.error);
       return;
     }
-    toast.success("Novo protocolo iniciado!");
+    toast.success("Novo protocolo iniciado.");
     setOpen(false);
   }
 
@@ -100,7 +100,7 @@ export function StartProtocolDialog({
           <DialogDescription>
             {hasActiveProtocol
               ? "O protocolo atual será encerrado e vai para o histórico."
-              : "Defina o período em que a pessoa deve seguir este plano."}
+              : "Defina por quanto tempo este protocolo será seguido."}
           </DialogDescription>
         </DialogHeader>
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">

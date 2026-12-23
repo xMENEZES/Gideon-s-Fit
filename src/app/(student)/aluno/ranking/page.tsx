@@ -16,11 +16,11 @@ export default async function AlunoRankingPage() {
       <Card>
         <CardHeader>
           <CardTitle>Ranking do time</CardTitle>
-          <CardDescription>O ranking não está ligado para o seu time.</CardDescription>
+          <CardDescription>O ranking não está ativo no seu time.</CardDescription>
         </CardHeader>
         <CardContent>
           <p className="text-sm text-muted-foreground">
-            Quando o seu profissional ligar o ranking, esta aba mostra a posição de cada aluno que participa.
+            Quando o seu profissional ativar o ranking, esta aba mostrará a posição de cada participante.
           </p>
         </CardContent>
       </Card>
@@ -32,7 +32,7 @@ export default async function AlunoRankingPage() {
       <Card>
         <CardHeader>
           <CardTitle>Ranking do time</CardTitle>
-          <CardDescription>O seu profissional ligou um ranking mensal entre os alunos do time.</CardDescription>
+          <CardDescription>O seu profissional ativou um ranking mensal entre os alunos do time.</CardDescription>
         </CardHeader>
         <CardContent className="flex flex-col gap-4">
           <p className="text-sm text-muted-foreground">Pontuação: {RULES}</p>
@@ -58,7 +58,7 @@ export default async function AlunoRankingPage() {
     <Card>
       <CardHeader>
         <CardTitle>Ranking de {month.toLowerCase()}</CardTitle>
-        <CardDescription>{participantsLabel(state.participants)}. Zera no dia 1 de cada mês.</CardDescription>
+        <CardDescription>{participantsLabel(state.participants)}. A pontuação é zerada no dia 1º de cada mês.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         {rows.length === 0 ? (
@@ -66,7 +66,7 @@ export default async function AlunoRankingPage() {
         ) : (
           <RankingList rows={rows} />
         )}
-        <p className="text-xs text-muted-foreground">Pontuação: {RULES} Empate divide a posição.</p>
+        <p className="text-xs text-muted-foreground">Pontuação: {RULES} Em caso de empate, os alunos dividem a posição.</p>
         <RankingParticipationButton join={false} />
       </CardContent>
     </Card>

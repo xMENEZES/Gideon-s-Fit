@@ -90,7 +90,7 @@ export const exerciseSchema = z
       ctx.addIssue({ code: "custom", path: ["sets"], message: "Mínimo 1 série" });
     }
     if (!value.reps) {
-      ctx.addIssue({ code: "custom", path: ["reps"], message: "Informe as repetições (ex: 8-12)" });
+      ctx.addIssue({ code: "custom", path: ["reps"], message: "Informe as repetições (ex.: 8-12)" });
     }
   });
 export type ExerciseInput = z.infer<typeof exerciseSchema>;

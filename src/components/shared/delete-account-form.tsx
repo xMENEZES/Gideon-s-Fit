@@ -41,12 +41,12 @@ export function DeleteAccountForm({ email }: { email: string }) {
       <form action={signOutForAccountDeletion} className="flex flex-col gap-3">
         <Alert>
           <AlertDescription>
-            Por segurança, excluir a conta exige ter entrado nos últimos {RECENT_LOGIN_MINUTES} minutos. Entre de
-            novo e volte a esta tela.
+            Por segurança, a exclusão da conta exige um login feito nos últimos {RECENT_LOGIN_MINUTES} minutos.
+            Entre novamente e volte a esta tela.
           </AlertDescription>
         </Alert>
         <Button type="submit" variant="outline" className="self-start">
-          Entrar de novo
+          Entrar novamente
         </Button>
       </form>
     );

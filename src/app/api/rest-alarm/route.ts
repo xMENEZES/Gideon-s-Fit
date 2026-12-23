@@ -22,7 +22,7 @@ export async function POST(request: Request) {
   if (!sameOrigin(request)) return Response.json({ error: "Origem não permitida." }, { status: 403 });
 
   const userId = await getSessionUserId();
-  if (!userId) return Response.json({ error: "Não autenticado." }, { status: 401 });
+  if (!userId) return Response.json({ error: "Sua sessão expirou. Entre novamente." }, { status: 401 });
 
   const parsed = parseAlarmRequest(await request.json().catch(() => null));
   if ("error" in parsed) return Response.json({ error: parsed.error }, { status: 400 });
@@ -73,7 +73,7 @@ export async function DELETE(request: Request) {
   if (!sameOrigin(request)) return Response.json({ error: "Origem não permitida." }, { status: 403 });
 
   const userId = await getSessionUserId();
-  if (!userId) return Response.json({ error: "Não autenticado." }, { status: 401 });
+  if (!userId) return Response.json({ error: "Sua sessão expirou. Entre novamente." }, { status: 401 });
 
   const id = new URL(request.url).searchParams.get("id") ?? "";
   if (!UUID.test(id)) return Response.json({ error: "Aviso inválido." }, { status: 400 });

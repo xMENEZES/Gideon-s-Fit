@@ -11,7 +11,7 @@ const MAX_NOTE_LENGTH = 500;
 
 async function validateTarget(mealId: string, date: string) {
   const userId = await getSessionUserId();
-  if (!userId) return { error: "Não autenticado." };
+  if (!userId) return { error: "Sua sessão expirou. Entre novamente." };
 
   if (!isIsoDate(date)) return { error: "Data inválida." };
   const today = todayBR();

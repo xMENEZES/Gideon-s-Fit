@@ -17,8 +17,9 @@ export default async function MensagensPage() {
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Mensagens de incentivo</h1>
         <p className="text-sm text-muted-foreground">
-          Textos que seus alunos veem ao concluir o treino, a alimentação ou o dia. Sem mensagens
-          suas, eles recebem as padrão do sistema. Quem usa o plano próprio sempre vê as padrão.
+          Mensagens exibidas aos seus alunos ao concluírem o treino, a dieta ou o dia. Se você não
+          cadastrar mensagens próprias, eles verão as mensagens padrão do Gideon&apos;s. Quem usa o
+          plano próprio sempre vê as mensagens padrão.
         </p>
       </div>
 

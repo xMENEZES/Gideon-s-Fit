@@ -6,8 +6,8 @@ export const EDITABLE_EVENTS: IncentiveEvent[] = ["workout", "diet", "day", "str
 
 export const EVENT_LABELS: Record<IncentiveEvent, { title: string; hint: string }> = {
   workout: { title: "Treino concluído", hint: "Quando todos os exercícios do dia de treino foram registrados." },
-  diet: { title: "Alimentação concluída", hint: "Quando todas as refeições do dia foram marcadas como feitas." },
-  day: { title: "Dia completo", hint: "Quando o treino e a alimentação do dia foram concluídos." },
+  diet: { title: "Dieta concluída", hint: "Quando todas as refeições do dia foram marcadas como feitas." },
+  day: { title: "Dia completo", hint: "Quando o treino e a dieta do dia foram concluídos." },
   streak: {
     title: "Sequência (novo selo)",
     hint: "Quando a pessoa conquista um selo de sequência (3, 7, 14, 30, 60, 100 e 200 dias). Use {sequencia} para o número de dias.",

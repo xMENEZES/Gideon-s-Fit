@@ -13,7 +13,7 @@ Ao tocar num botão, a pessoa recebe um retorno imediato de que o toque foi regi
 - Controle desabilitado (`disabled`, `aria-disabled="true"`, `data-disabled`) não reage nem vibra.
 - A vibração sai no `click` (o toque terminou sem rolar a tela) sempre que o clique **não** for de mouse. O app instalado (TWA) pode informar o tipo do clique vazio; por isso a regra é "não é mouse", e não "é toque". O `click` também é o gesto que o navegador exige para permitir vibrar.
 - O efeito visual não depende só do `:active`: no Android, num toque rápido, o navegador às vezes nem mostra o estado pressionado. O `TapFeedback` marca o botão com `data-tap-pressed` 40 ms depois do toque (se a pessoa começar a rolar, o navegador cancela e nada acende) e mantém por pelo menos 150 ms.
-- **Vibrar ao tocar** em Configurações > Permissões liga e desliga a vibração **neste aparelho** (`localStorage`, chave `gf_vibrar_ao_tocar`; vem ligada). Ao ligar, o aparelho vibra uma vez como amostra.
+- **Vibrar ao tocar** em Configurações > Conta e segurança liga e desliga a vibração **neste aparelho** (`localStorage`, chave `gf_vibrar_ao_tocar`; vem ligada). Ao ligar, o aparelho vibra uma vez como amostra.
 
 ## Limites
 
@@ -22,4 +22,4 @@ Ao tocar num botão, a pessoa recebe um retorno imediato de que o toque foi regi
 
 ## Onde está
 
-`src/app/globals.css` (fim do arquivo), `src/components/ui/button.tsx`, `src/lib/tap-feedback.ts` (+ teste), `src/components/shared/tap-feedback.tsx` (ouvinte único no layout raiz) e `src/components/shared/tap-feedback-card.tsx` (Configurações > Permissões).
+`src/app/globals.css` (fim do arquivo), `src/components/ui/button.tsx`, `src/lib/tap-feedback.ts` (+ teste), `src/components/shared/tap-feedback.tsx` (ouvinte único no layout raiz) e `src/components/shared/tap-feedback-card.tsx` (Configurações > Conta e segurança).

@@ -8,7 +8,7 @@ export default function RankingPage() {
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Ranking</h1>
         <p className="text-sm text-muted-foreground">
-          Ligue ou desligue o ranking mensal do seu time e acompanhe a classificação dos alunos que participam.
+          Ative ou desative o ranking mensal do seu time e acompanhe a classificação dos participantes.
         </p>
       </div>
 

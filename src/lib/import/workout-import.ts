@@ -145,13 +145,13 @@ export function parseWorkoutRows(rows: SheetRow[]): ParseResult {
     return {
       ok: false,
       error:
-        "Não encontrei os títulos das colunas. Use o modelo de planilha do app ou ponha, na primeira linha, pelo menos as colunas Dia e Exercício.",
+        "Não foi possível identificar os títulos das colunas. Use o modelo de planilha do Gideon's ou inclua, na primeira linha, pelo menos as colunas Dia e Exercício.",
     };
   }
 
   const columns = mapHeader(rows[headerIndex].cells);
   if (rows.length - headerIndex - 1 > IMPORT_MAX_ROWS) {
-    return { ok: false, error: `A planilha passa de ${IMPORT_MAX_ROWS} linhas. Divida o treino em arquivos menores.` };
+    return { ok: false, error: `A planilha ultrapassa ${IMPORT_MAX_ROWS} linhas. Divida o treino em arquivos menores.` };
   }
 
   const notices: ImportNotice[] = [];
@@ -209,7 +209,7 @@ export function parseWorkoutRows(rows: SheetRow[]): ParseResult {
     if (repsColumn !== undefined && dateColumns.has(repsColumn)) {
       notices.push({
         row: rowNumber,
-        message: `O Excel transformou as repetições em data ("${reps}"). Corrija na revisão; no modelo do app essa coluna já vem como texto.`,
+        message: `O Excel converteu as repetições em data ("${reps}"). Corrija na revisão. No modelo do Gideon's, essa coluna já vem formatada como texto.`,
       });
     }
 
@@ -289,7 +289,7 @@ export function exerciseErrors(exercise: DraftExercise): ExerciseErrors {
       const field = FIELD_BY_PATH[String(issue.path[0])];
       if (field && !errors[field]) {
         // O zod diz "Invalid input" quando o texto não é número; aqui a mensagem é em português.
-        errors[field] = /invalid|expected/i.test(issue.message) ? "Use só números" : issue.message;
+        errors[field] = /invalid|expected/i.test(issue.message) ? "Use apenas números" : issue.message;
       }
     }
   } else if (exercise.kind === "strength" && (parsed.data.recommendedLoadKg ?? 0) > LOAD_MAX) {
@@ -308,7 +308,7 @@ export function structureErrors(days: DraftDay[]): string[] {
   const errors: string[] = [];
   if (days.length === 0) errors.push("O treino precisa de pelo menos um dia.");
   if (days.length > IMPORT_MAX_DAYS) {
-    errors.push(`São ${days.length} dias; o limite é ${IMPORT_MAX_DAYS}. Remova dias na revisão.`);
+    errors.push(`O treino tem ${days.length} dias, mas o limite é ${IMPORT_MAX_DAYS}. Remova dias na revisão.`);
   }
   days.forEach((day) => {
     if (day.exercises.length === 0) errors.push(`O dia "${day.name || "sem nome"}" não tem exercícios.`);

@@ -111,7 +111,7 @@ export function ExerciseCard({
             {current && (
               <Badge className="gap-1 bg-primary-ink text-background">
                 <ChevronsRight className="size-3" />
-                Exercício da vez
+                Exercício atual
               </Badge>
             )}
             {exercise.category && <Badge variant="outline">{exercise.category}</Badge>}
@@ -127,10 +127,10 @@ export function ExerciseCard({
                 <Badge variant="secondary">{exercise.sets} séries</Badge>
                 <Badge variant="secondary">{exercise.reps} reps</Badge>
                 {exercise.rest_seconds != null && (
-                  <Badge variant="secondary">{exercise.rest_seconds}s descanso</Badge>
+                  <Badge variant="secondary">{exercise.rest_seconds} s de descanso</Badge>
                 )}
                 {exercise.recommended_load_kg != null && (
-                  <Badge variant="secondary">{exercise.recommended_load_kg} kg recomendado</Badge>
+                  <Badge variant="secondary">Carga sugerida: {exercise.recommended_load_kg} kg</Badge>
                 )}
               </>
             )}
@@ -176,7 +176,7 @@ export function ExerciseCard({
           <div className="flex shrink-0 items-center gap-1">
             <EditExerciseDialog studentId={studentId} exercise={exercise} />
             <ConfirmDeleteButton
-              confirmMessage={`Remover o exercício "${exercise.name}"?`}
+              confirmMessage={`Excluir o exercício "${exercise.name}"?`}
               action={() => deleteExercise(studentId, exercise.id)}
             />
           </div>

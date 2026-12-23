@@ -22,7 +22,7 @@ export function AdminStudentCard({
           <p className="truncate text-sm text-muted-foreground">{student.email}</p>
         </div>
         <ConfirmDeleteButton
-          confirmMessage={`Remover o aluno "${fullName}"? Essa ação não pode ser desfeita.`}
+          confirmMessage={`Remover o aluno "${fullName}"? Esta ação não pode ser desfeita.`}
           action={() => adminDeleteStudent(student.id)}
         />
       </CardContent>

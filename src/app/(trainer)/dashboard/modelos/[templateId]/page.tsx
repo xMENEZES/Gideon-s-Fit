@@ -70,7 +70,7 @@ export default async function ModeloPage({ params }: { params: Promise<{ templat
             <h1 className="truncate text-xl font-bold tracking-tight">{template.template_name}</h1>
             <RenameTemplateDialog templateId={template.id} currentName={template.template_name ?? ""} />
             <Badge variant="secondary" className="font-normal">
-              {template.type === "workout" ? "Treino" : "Alimentar"}
+              {template.type === "workout" ? "Treino" : "Dieta"}
             </Badge>
           </div>
           <ApplyProtocolDialog

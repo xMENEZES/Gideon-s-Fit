@@ -12,8 +12,8 @@ export default function AlunoTimePage() {
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
         <p className="text-sm text-muted-foreground">
-          Se quiser deixar o time e manter a conta, use o botão abaixo. Os protocolos que o profissional
-          montou, com o histórico, serão apagados e o seu plano próprio volta a ficar disponível.
+          Para sair do time e manter a sua conta, use o botão abaixo. Os protocolos montados pelo
+          profissional, incluindo o histórico, serão apagados, e o seu plano próprio voltará a ficar disponível.
         </p>
         <div>
           <LeaveTeamButton />

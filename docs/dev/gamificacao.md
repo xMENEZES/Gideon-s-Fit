@@ -19,7 +19,7 @@ Três partes: resultado diário (a base), sequências e selos, e mensagens de in
 
 - Tabela `incentive_messages`. **Dono nulo = mensagem do sistema** (só a migração mexe); o profissional cria, edita e ativa as dele, até **10 por evento** (cota por gatilho).
 - Eventos: treino concluído, alimentação concluída, dia completo e sequência (selo novo, com `{sequencia}`). `{nome}` vira o nome do aluno.
-- **Quem vê o quê:** aluno de time vê as do profissional (se houver alguma ativa para o evento; senão cai nas do sistema); Uso Pessoal sempre vê as do sistema. Com mais de uma ativa, cada aluno vê uma por dia.
+- **Quem vê o quê:** aluno de time vê as do profissional (se houver alguma ativa para o evento; senão cai nas do sistema); Uso pessoal sempre vê as do sistema. Com mais de uma ativa, cada aluno vê uma por dia.
 
 ## Onde está
 

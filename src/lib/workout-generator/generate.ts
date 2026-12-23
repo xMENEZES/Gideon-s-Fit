@@ -220,7 +220,7 @@ export function generateWorkoutPlan(input: GeneratorInput, today: string = today
         ...(exercise.timed ? { timed: true as const } : {}),
       });
     }
-    return { name: `${LETTERS[index]} - ${DAY_LABEL[type]}`, type, exercises };
+    return { name: `Treino ${LETTERS[index]} - ${DAY_LABEL[type]}`, type, exercises };
   });
 
   // Cardio no fim de alguns dias de força, espalhado pela semana.
@@ -238,8 +238,8 @@ export function generateWorkoutPlan(input: GeneratorInput, today: string = today
         name: activities[session % activities.length],
         targetMinutes: minutes,
         notes:
-          `Intensidade moderada: tente ficar entre ${heart.min} e ${heart.max} bpm ` +
-          `(estimativa pela idade) ou num ritmo em que ainda consiga conversar.`,
+          `Intensidade moderada: mantenha entre ${heart.min} e ${heart.max} bpm ` +
+          `(faixa estimada pela idade) ou um ritmo em que ainda consiga conversar.`,
       });
     });
   }
@@ -278,14 +278,14 @@ function buildNotes(
   }
   if (input.limitations.length > 0) {
     notes.push(
-      `Evitamos os exercícios que mais sobrecarregam: ${input.limitations.join(", ")}. Se a dor continuar, procure um profissional de saúde.`
+      `Foram evitados os exercícios que mais sobrecarregam ${new Intl.ListFormat("pt-BR", { type: "conjunction" }).format(input.limitations)}. Se a dor persistir, procure um profissional de saúde.`
     );
   }
   if (avoidImpact) {
     notes.push("Exercícios de impacto (saltos) e corrida foram evitados no seu treino.");
   }
   if (age >= 60) {
-    notes.push("Recomendamos conversar com um médico antes de começar.");
+    notes.push("É recomendável consultar um médico antes de começar.");
   }
   if (thinDay) {
     notes.push(

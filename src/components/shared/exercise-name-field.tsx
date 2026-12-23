@@ -152,7 +152,7 @@ export function ExerciseNameField({
                   <span className="truncate">{item.name}</span>
                   <span className="shrink-0 text-xs text-muted-foreground">
                     {MUSCLE_GROUP_LABELS[item.group]}
-                    {item.own ? " · meu" : ""}
+                    {item.own ? " · personalizado" : ""}
                   </span>
                 </div>
                 {item.own && (
@@ -178,7 +178,7 @@ export function ExerciseNameField({
           <div className="flex items-center gap-2">
             <Checkbox id={`${id}-save`} checked={save} onCheckedChange={(checked) => setSave(checked === true)} />
             <Label htmlFor={`${id}-save`} className="text-sm font-normal">
-              Guardar este nome no meu catálogo
+              Salvar este nome no meu catálogo
             </Label>
           </div>
           {save && (
@@ -201,7 +201,7 @@ export function ExerciseNameField({
               </select>
               {!group && (
                 <p className="text-xs text-muted-foreground">
-                  Escolha o grupo muscular para guardar, ou desmarque a opção.
+                  Selecione o grupo muscular para salvar ou desmarque a opção.
                 </p>
               )}
             </div>

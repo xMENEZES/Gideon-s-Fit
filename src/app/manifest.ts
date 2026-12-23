@@ -2,9 +2,9 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Gideon's Fit | Protocolos de Treino e Alimentar",
+    name: "Gideon's Fit | Protocolos de treino e dieta",
     short_name: "Gideon's Fit",
-    description: "Organize seus protocolos de treino e alimentar ou acompanhe seus alunos em um só lugar",
+    description: "Organize seus protocolos de treino e dieta ou acompanhe seus alunos em um só lugar.",
     start_url: "/",
     scope: "/",
     display: "standalone",

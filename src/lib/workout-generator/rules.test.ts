@@ -246,7 +246,7 @@ describe("validateGeneratorInput", () => {
   it("objetivo, local e limitações precisam ser opções válidas", () => {
     expect(check({ goal: "x" as never })).toBe("Escolha o seu objetivo.");
     expect(check({ location: "x" as never })).toBe("Escolha onde você treina.");
-    expect(check({ limitations: ["pescoço" as never] })).toBe("Dor ou lesão: escolha entre joelho, ombro e coluna.");
+    expect(check({ limitations: ["pescoço" as never] })).toBe("Escolha as articulações entre joelho, ombro e coluna.");
     expect(check({ limitations: ["joelho", "ombro", "coluna"] })).toBeNull();
   });
 });

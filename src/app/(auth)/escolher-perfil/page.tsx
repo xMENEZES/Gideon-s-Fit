@@ -12,8 +12,8 @@ export default async function EscolherPerfilPage() {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Como você vai usar o app?</CardTitle>
-        <CardDescription>Escolha o tipo de perfil para continuar</CardDescription>
+        <CardTitle>Como você vai usar o Gideon&apos;s?</CardTitle>
+        <CardDescription>Escolha o tipo de perfil para continuar.</CardDescription>
       </CardHeader>
       <CardContent>
         <ProfileChoice />

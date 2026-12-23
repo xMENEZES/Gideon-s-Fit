@@ -125,11 +125,11 @@ function DayCard({
           </section>
         )}
         {!showWorkoutDay && !showDietDay && (
-          <p className="text-sm text-muted-foreground">Nenhuma tela em uso neste dia.</p>
+          <p className="text-sm text-muted-foreground">Nenhuma tela ativa neste dia.</p>
         )}
         {showDietDay && dietDay?.inProgress && (
           <p className="text-xs text-muted-foreground">
-            Hoje está em andamento e só entra nos totais e no aproveitamento quando o dia terminar.
+            O dia de hoje ainda está em andamento e só entra nos totais quando terminar.
           </p>
         )}
       </CardContent>
@@ -163,8 +163,8 @@ function WorkoutPeriodCard({ panel, selection }: { panel: WorkoutPanel; selectio
           </div>
         )}
         <p className="text-xs text-muted-foreground">
-          Um dia conta como treinado quando há exercício registrado nele (carga ou sessão de cardio). Dias de
-          descanso marcados não entram em &quot;Sem treino&quot;. Toque num dia para ver o detalhe.
+          Um dia conta como treinado quando há ao menos um exercício registrado (carga ou sessão de cardio). Dias
+          marcados como descanso não entram em &quot;Sem treino&quot;.
         </p>
         {panel.note}
       </CardContent>
@@ -182,7 +182,7 @@ function DietPeriodCard({ panel, selection }: { panel: DietPanel; selection: Sel
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Alimentação no período</CardTitle>
+        <CardTitle>Dieta no período</CardTitle>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         {data.days.length === 0 || data.mealsPerDay === 0 ? (
@@ -206,8 +206,8 @@ function DietPeriodCard({ panel, selection }: { panel: DietPanel; selection: Sel
             {hasInProgress && (
               <p className="text-xs text-muted-foreground">
                 {noClosedDay
-                  ? "Ainda não há dia encerrado: o aproveitamento aparece quando o dia de hoje terminar."
-                  : "Hoje está em andamento e só entra nos totais e no aproveitamento quando o dia terminar."}
+                  ? "O aproveitamento aparece quando o primeiro dia for encerrado."
+                  : "O dia de hoje ainda está em andamento e só entra nos totais quando terminar."}
               </p>
             )}
             <Occurrences days={summary.days} />
@@ -306,7 +306,7 @@ export function StatusExplorer({
   const protocolInfo = (workout || diet) && (
     <div className="flex flex-col gap-3 border-t border-border pt-3">
       {workout && <ProtocolInfo label="Treino" description={workout.description} chips={workout.chips} />}
-      {diet && <ProtocolInfo label="Alimentar" description={diet.description} chips={diet.chips} />}
+      {diet && <ProtocolInfo label="Dieta" description={diet.description} chips={diet.chips} />}
     </div>
   );
 

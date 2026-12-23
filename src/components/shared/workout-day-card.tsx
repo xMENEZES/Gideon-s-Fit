@@ -46,7 +46,7 @@ export function WorkoutDayCard({
             <AddExerciseDialog studentId={studentId} workoutDayId={day.id} />
             <EditWorkoutDayDialog studentId={studentId} workoutDayId={day.id} name={day.name} />
             <ConfirmDeleteButton
-              confirmMessage={`Remover o dia de treino "${day.name}" e todos os seus exercícios?`}
+              confirmMessage={`Excluir o dia de treino "${day.name}" e todos os seus exercícios? Esta ação não pode ser desfeita.`}
               action={() => deleteWorkoutDay(studentId, day.id)}
             />
           </CardAction>

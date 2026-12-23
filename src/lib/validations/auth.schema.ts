@@ -9,7 +9,7 @@ export const passwordSchema = z.string().superRefine((value, ctx) => {
 });
 
 export const loginSchema = z.object({
-  email: z.string().email("Informe um email válido"),
+  email: z.string().email("Informe um e-mail válido"),
   password: z.string().min(1, "Informe a senha"),
 });
 
@@ -19,7 +19,7 @@ export const cadastroSchema = z
   .object({
     role: z.enum(["trainer", "standard"], { message: "Escolha o tipo de perfil" }),
     fullName: z.string().min(2, "Informe seu nome completo").max(120, "No máximo 120 caracteres"),
-    email: z.string().email("Informe um email válido"),
+    email: z.string().email("Informe um e-mail válido"),
     password: passwordSchema,
     confirmPassword: z.string(),
     acceptTerms: z
@@ -34,7 +34,7 @@ export const cadastroSchema = z
 export type CadastroInput = z.infer<typeof cadastroSchema>;
 
 export const esqueciSenhaSchema = z.object({
-  email: z.string().email("Informe um email válido"),
+  email: z.string().email("Informe um e-mail válido"),
 });
 
 export type EsqueciSenhaInput = z.infer<typeof esqueciSenhaSchema>;

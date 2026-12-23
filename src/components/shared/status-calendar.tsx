@@ -44,8 +44,8 @@ const WORKOUT_LABEL: Record<CircleState, string | null> = {
 
 const DIET_LABEL: Record<CircleState, string | null> = {
   none: null,
-  complete: "alimentação completa",
-  partial: "alimentação incompleta",
+  complete: "dieta completa",
+  partial: "dieta incompleta",
   missed: "nenhuma refeição feita",
   rest: null,
 };
@@ -112,7 +112,7 @@ export function StatusCalendar({
       <CardHeader>
         <CardTitle>Calendário</CardTitle>
         <CardDescription>
-          Toque num dia para ver o detalhe dele. Toque em outro dia para ver o período entre os dois.
+          Toque em um dia para ver os detalhes. Toque em um segundo dia para ver o período entre eles.
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
@@ -192,7 +192,7 @@ export function StatusCalendar({
           </div>
 
           <div className="flex flex-col gap-1 text-xs text-muted-foreground">
-            <p>Em cada dia, o círculo da esquerda é o treino e o da direita é a alimentação.</p>
+            <p>Em cada dia, o círculo da esquerda é o treino e o da direita é a dieta.</p>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <LegendDot state="complete" label="completo" />
               <LegendDot state="partial" label="incompleto" />
@@ -200,7 +200,7 @@ export function StatusCalendar({
               <LegendDot state="rest" label="descanso" />
               <LegendDot state="none" label="sem avaliação" />
             </div>
-            <p>A cor aparece quando o dia termina. Hoje, dias sem protocolo e dias com a tela desligada ficam só com o contorno.</p>
+            <p>A cor aparece quando o dia termina. O dia de hoje, os dias sem protocolo e os dias com a tela desativada aparecem só com o contorno.</p>
           </div>
         </div>
 

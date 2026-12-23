@@ -2,7 +2,7 @@ import { WifiOff } from "lucide-react";
 import { BrandMark } from "@/components/shared/brand-mark";
 
 export const metadata = {
-  title: "Sem conexão — Gideon's Fit",
+  title: "Sem conexão | Gideon's Fit",
 };
 
 export default function OfflinePage() {

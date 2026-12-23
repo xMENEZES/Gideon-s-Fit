@@ -106,7 +106,7 @@ export function SaveAsTemplateDialog({ protocolId }: { protocolId: string }) {
       toast.error(result.error);
       return;
     }
-    toast.success("Modelo salvo. Você o encontra em Modelos.");
+    toast.success("Modelo salvo. Ele está disponível na aba Modelos.");
     setName("");
     setOpen(false);
   }
@@ -121,7 +121,7 @@ export function SaveAsTemplateDialog({ protocolId }: { protocolId: string }) {
         <DialogHeader>
           <DialogTitle>Salvar como modelo</DialogTitle>
           <DialogDescription>
-            Guarda uma cópia deste protocolo para você aplicar a outros alunos. Depois de salvo, o
+            Salva uma cópia deste protocolo para você aplicar a outros alunos. Depois de salvo, o
             modelo é independente deste aluno.
           </DialogDescription>
         </DialogHeader>

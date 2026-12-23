@@ -39,7 +39,7 @@ export function StudentHeaderActions({
         hasDiet={hasDiet}
       />
       <ConfirmDeleteButton
-        confirmMessage={`Remover "${fullName}" do seu time? Todo o histórico dos protocolos de treino e alimentar que você montou para essa pessoa será apagado e isso não pode ser desfeito. A conta dela continua existindo.`}
+        confirmMessage={`Remover "${fullName}" do seu time? Todo o histórico de protocolos de treino e alimentar que você montou para este aluno será apagado. Esta ação não pode ser desfeita. A conta do aluno continuará ativa.`}
         action={handleDelete}
       />
     </div>

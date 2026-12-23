@@ -24,9 +24,9 @@ const REASONS: readonly SessionEndReason[] = ["encerrada", "expirada", "inativa"
 export const SESSION_END_MESSAGES: Record<SessionEndReason, string> = {
   encerrada: "Sua sessão foi encerrada. Entre novamente.",
   expirada: "Por segurança, sua sessão expirou. Entre novamente.",
-  inativa: "Você ficou um tempo sem usar o app. Por segurança, entre novamente.",
+  inativa: "Você ficou um tempo sem usar o Gideon's. Por segurança, entre novamente.",
   todas: "Você saiu de todos os aparelhos e as chaves de acesso da conta foram removidas.",
-  chave: "Entre de novo para criar a sua chave de acesso (Configurações > Permissões).",
+  chave: "Entre de novo para criar a sua chave de acesso (Configurações > Conta e segurança).",
   excluir: "Entre de novo para excluir a sua conta (Configurações).",
 };
 

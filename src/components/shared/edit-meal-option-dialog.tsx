@@ -74,7 +74,7 @@ export function EditMealOptionDialog({
         </DialogHeader>
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
-            <Label htmlFor="label">Rótulo</Label>
+            <Label htmlFor="label">Nome da opção</Label>
             <Input id="label" {...register("label")} />
             {errors.label && <p className="text-sm text-destructive">{errors.label.message}</p>}
           </div>

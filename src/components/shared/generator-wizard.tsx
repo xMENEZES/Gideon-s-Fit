@@ -29,9 +29,13 @@ import {
 import { cn } from "@/lib/utils";
 
 const GOAL_OPTIONS: { value: Goal; title: string; description: string }[] = [
-  { value: "ganhar_massa", title: "Ganhar massa muscular", description: "Treino mais pesado, com menos repetições." },
-  { value: "emagrecer", title: "Emagrecer", description: "Mais repetições e cardio 3 vezes por semana." },
-  { value: "condicionamento", title: "Condicionamento", description: "Mais repetições e cardio 2 vezes por semana." },
+  { value: "ganhar_massa", title: "Ganhar massa muscular", description: "Treinos mais pesados, com menos repetições." },
+  { value: "emagrecer", title: "Emagrecer", description: "Treinos com mais repetições e cardio 3 vezes por semana." },
+  {
+    value: "condicionamento",
+    title: "Condicionamento",
+    description: "Treinos com mais repetições e cardio 2 vezes por semana.",
+  },
 ];
 
 const LOCATION_OPTIONS: { value: Location; title: string; description: string }[] = [
@@ -39,9 +43,9 @@ const LOCATION_OPTIONS: { value: Location; title: string; description: string }[
   {
     value: "casa_halteres",
     title: "Em casa com halteres",
-    description: "Só halteres (e kettlebell), sem banco, máquinas nem barra.",
+    description: "Apenas halteres ou kettlebell, sem banco, máquinas ou barras.",
   },
-  { value: "casa_sem_equipamento", title: "Em casa sem equipamento", description: "Só o peso do corpo." },
+  { value: "casa_sem_equipamento", title: "Em casa sem equipamento", description: "Apenas o peso do corpo." },
 ];
 
 const JOINT_LABEL: Record<Joint, string> = { joelho: "Joelho", ombro: "Ombro", coluna: "Coluna" };
@@ -91,7 +95,7 @@ export function GeneratorWizard({
   summary,
   hasActiveWorkout,
 }: {
-  // Dados de Informações de Perfil que o gerador vai usar (só para mostrar).
+  // Dados de Informações do perfil que o gerador vai usar (só para mostrar).
   summary: { age: number; heightCm: number; weightKg: string };
   // Já existe um treino ativo com exercícios: ao usar o novo, o atual vai para o histórico.
   hasActiveWorkout: boolean;
@@ -122,7 +126,7 @@ export function GeneratorWizard({
     setBusy(null);
     if ("error" in result) {
       toast.error(result.error);
-      // Os dados de Informações de Perfil mudaram ou sumiram: volta para o formulário.
+      // Os dados de Informações do perfil mudaram ou sumiram: volta para o formulário.
       if ("needsData" in result && result.needsData) router.refresh();
       return;
     }
@@ -158,7 +162,7 @@ export function GeneratorWizard({
 
   const summaryLine = (
     <p className="text-sm text-muted-foreground">
-      Usando os seus dados: {summary.age} anos, {summary.heightCm} cm, {summary.weightKg} kg.{" "}
+      Com base nos seus dados: {summary.age} anos · {summary.heightCm} cm · {summary.weightKg} kg.{" "}
       <Link href="/conta/dados" className="font-medium text-primary-ink hover:underline">
         Alterar
       </Link>
@@ -192,10 +196,10 @@ export function GeneratorWizard({
         <Dialog open={confirmOpen} onOpenChange={setConfirmOpen}>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Trocar o seu treino atual?</DialogTitle>
+              <DialogTitle>Substituir o treino atual?</DialogTitle>
               <DialogDescription>
-                Você já tem um treino ativo. Ao usar este, o treino atual vai para o histórico (as cargas que você
-                registrou ficam guardadas) e este passa a valer por {PLAN_WEEKS} semanas.
+                Você já tem um treino ativo. Ao confirmar, ele será movido para o histórico, com todas as cargas
+                registradas, e o novo treino passará a valer por {PLAN_WEEKS} semanas.
               </DialogDescription>
             </DialogHeader>
             <DialogFooter>
@@ -203,7 +207,7 @@ export function GeneratorWizard({
                 Cancelar
               </Button>
               <Button type="button" onClick={() => void save()} disabled={busy !== null}>
-                {busy === "save" ? "Salvando..." : "Usar este treino"}
+                {busy === "save" ? "Salvando..." : "Substituir treino"}
               </Button>
             </DialogFooter>
           </DialogContent>
@@ -231,7 +235,7 @@ export function GeneratorWizard({
       {step === 0 && (
         <section className="flex flex-col gap-3" aria-labelledby="q-experience">
           <h2 id="q-experience" className="text-lg font-semibold">
-            Você já treinou? Há quanto tempo?
+            Há quanto tempo você treina?
           </h2>
           <div className="grid gap-2">
             {EXPERIENCE_OPTIONS.map((option) => (
@@ -263,7 +267,7 @@ export function GeneratorWizard({
             ))}
           </div>
           <p className="text-sm text-muted-foreground">
-            Para quem está começando, o treino de força tem no máximo 4 dias por semana.
+            Para iniciantes, a musculação fica limitada a 4 dias por semana.
           </p>
         </section>
       )}
@@ -312,8 +316,8 @@ export function GeneratorWizard({
             Você sente dor ou tem alguma lesão?
           </h2>
           <p className="text-sm text-muted-foreground">
-            Marque as articulações com dor ou lesão. O treino evita os exercícios que mais as sobrecarregam. As
-            respostas desta tela não ficam guardadas: só o treino gerado.
+            Selecione as articulações com dor ou lesão para que o Gideon&apos;s evite os exercícios que mais as
+            sobrecarregam. Essas respostas servem apenas para montar o treino e não ficam salvas.
           </p>
           <div className="grid gap-2">
             <ChoiceCard

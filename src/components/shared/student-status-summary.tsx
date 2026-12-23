@@ -11,11 +11,11 @@ export async function StudentStatusSummary({ studentId }: { studentId: string })
     <dl className="grid grid-cols-2 gap-x-4 gap-y-1 border-t border-border pt-3 text-sm">
       <div className="flex min-w-0 flex-col">
         <dt className="text-xs text-muted-foreground">Treino</dt>
-        <dd className="font-medium">{summary?.workoutOff ? "Tela desligada" : workoutSummaryText(summary?.workout ?? null)}</dd>
+        <dd className="font-medium">{summary?.workoutOff ? "Tela desativada" : workoutSummaryText(summary?.workout ?? null)}</dd>
       </div>
       <div className="flex min-w-0 flex-col">
-        <dt className="text-xs text-muted-foreground">Alimentar</dt>
-        <dd className="font-medium">{summary?.dietOff ? "Tela desligada" : dietSummaryText(summary?.diet ?? null)}</dd>
+        <dt className="text-xs text-muted-foreground">Dieta</dt>
+        <dd className="font-medium">{summary?.dietOff ? "Tela desativada" : dietSummaryText(summary?.diet ?? null)}</dd>
       </div>
     </dl>
   );

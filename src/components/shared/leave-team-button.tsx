@@ -41,9 +41,9 @@ export function LeaveTeamButton() {
           <DialogTitle>Sair do time?</DialogTitle>
         </DialogHeader>
         <p className="text-sm text-muted-foreground">
-          Os protocolos de treino e alimentar que o seu profissional montou para você, com o
-          histórico, serão apagados e isso não pode ser desfeito. A sua conta continua e o seu plano
-          próprio volta a ficar disponível.
+          Os protocolos de treino e alimentar montados pelo seu profissional, incluindo o histórico,
+          serão excluídos permanentemente. Sua conta continua ativa e seu plano próprio volta a ficar
+          disponível.
         </p>
         <DialogFooter>
           <Button variant="outline" onClick={() => setOpen(false)} disabled={pending}>

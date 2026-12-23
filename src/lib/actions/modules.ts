@@ -11,7 +11,7 @@ export async function chooseModules(input: OwnModules) {
   return saveOwnModules(input, true);
 }
 
-// Configurações > Opções de Uso: muda a escolha depois.
+// Configurações > Opções de uso: muda a escolha depois.
 export async function updateOwnModules(input: OwnModules) {
   return saveOwnModules(input, false);
 }
@@ -20,7 +20,7 @@ export async function updateOwnModules(input: OwnModules) {
 // `students` pelo navegador. Desligar uma tela só a esconde; protocolos e históricos não são apagados.
 async function saveOwnModules(input: OwnModules, firstAccess: boolean) {
   const userId = await getLiveSessionUserId();
-  if (!userId) return { error: "Não autenticado." };
+  if (!userId) return { error: "Sua sessão expirou. Entre novamente." };
 
   const admin = createAdminClient();
   const { data: profile } = await admin.from("profiles").select("role").eq("id", userId).maybeSingle();

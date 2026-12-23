@@ -96,7 +96,7 @@ function MealLogButtons({
         onClick={() => log.toggle(true)}
         aria-pressed={value?.done === true}
         aria-label="Fiz"
-        title={value?.done === true ? "Fiz (toque para desfazer)" : "Marcar como feita"}
+        title={value?.done === true ? "Feita (toque para desfazer)" : "Marcar como feita"}
       >
         <Check className="size-5" strokeWidth={3} />
       </button>
@@ -112,7 +112,7 @@ function MealLogButtons({
         onClick={() => log.toggle(false)}
         aria-pressed={value?.done === false}
         aria-label="Não fiz"
-        title={value?.done === false ? "Não fiz (toque para desfazer)" : "Marcar como não feita"}
+        title={value?.done === false ? "Não feita (toque para desfazer)" : "Marcar como não feita"}
       >
         <X className="size-5" strokeWidth={3} />
       </button>

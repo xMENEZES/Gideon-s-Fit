@@ -7,7 +7,7 @@ export const studentSettingsSchema = z
     hasDiet: z.boolean(),
   })
   .refine((data) => data.hasWorkout || data.hasDiet, {
-    message: "Habilite pelo menos Prot. Treino ou Prot. Alimentar para o aluno",
+    message: "Ative pelo menos o Treino ou a Dieta para o aluno.",
     path: ["hasWorkout"],
   });
 export type StudentSettingsInput = z.infer<typeof studentSettingsSchema>;

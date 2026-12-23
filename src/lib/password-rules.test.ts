@@ -44,8 +44,8 @@ describe("isCommonPassword", () => {
 
 describe("passwordProblem", () => {
   it("lista o que falta", () => {
-    expect(passwordProblem("abc")).toBe("A senha precisa de: 8 caracteres, letra maiúscula, número, símbolo.");
-    expect(passwordProblem("abcdefg1")).toBe("A senha precisa de: letra maiúscula, símbolo.");
+    expect(passwordProblem("abc")).toBe("A senha ainda precisa ter: pelo menos 8 caracteres, letra maiúscula, número, símbolo.");
+    expect(passwordProblem("abcdefg1")).toBe("A senha ainda precisa ter: letra maiúscula, símbolo.");
   });
 
   it("avisa de senha comum quando as regras estão cumpridas", () => {

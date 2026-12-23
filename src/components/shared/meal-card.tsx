@@ -118,7 +118,7 @@ export function MealCard({
               suggestedTime={meal.suggested_time}
             />
             <ConfirmDeleteButton
-              confirmMessage={`Remover a refeição "${meal.name}" e todos os seus itens?`}
+              confirmMessage={`Excluir a refeição "${meal.name}" e todos os seus itens?`}
               action={() => deleteMeal(studentId, meal.id)}
             />
           </CardAction>
@@ -143,7 +143,7 @@ export function MealCard({
                       />
                       <EditMealOptionDialog studentId={studentId} mealOptionId={option.id} label={option.label} />
                       <ConfirmDeleteButton
-                        confirmMessage={`Remover a opção "${option.label || `Opção ${index + 1}`}" e todos os seus itens?`}
+                        confirmMessage={`Excluir a opção "${option.label || `Opção ${index + 1}`}" e todos os seus itens?`}
                         action={() => deleteMealOption(studentId, option.id)}
                       />
                     </div>
@@ -170,7 +170,7 @@ export function MealCard({
                         <div className="flex shrink-0 items-center gap-1">
                           <EditMealItemDialog studentId={studentId} item={item} groups={groups} />
                           <ConfirmDeleteButton
-                            confirmMessage={`Remover "${item.food_name}"?`}
+                            confirmMessage={`Excluir "${item.food_name}"?`}
                             action={() => deleteMealItem(studentId, item.id)}
                           />
                         </div>

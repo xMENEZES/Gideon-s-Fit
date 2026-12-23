@@ -68,7 +68,7 @@ export default function DefinirSenhaPage() {
       <CardHeader>
         <CardTitle>Complete seu cadastro</CardTitle>
         <CardDescription>
-          Informe seu nome e crie uma senha para acessar seus protocolos de treino e alimentar
+          Informe seu nome e crie uma senha para acessar seus protocolos de treino e dieta.
         </CardDescription>
       </CardHeader>
       <form onSubmit={handleSubmit(onSubmit)}>

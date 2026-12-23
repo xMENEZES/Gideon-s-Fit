@@ -17,8 +17,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Gideon's Fit | Protocolos de Treino e Alimentar",
-  description: "Organize seus protocolos de treino e alimentar ou acompanhe seus alunos em um só lugar",
+  title: "Gideon's Fit | Protocolos de treino e dieta",
+  description: "Organize seus protocolos de treino e dieta ou acompanhe seus alunos em um só lugar.",
   appleWebApp: {
     capable: true,
     statusBarStyle: "black-translucent",

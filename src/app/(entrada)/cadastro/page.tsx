@@ -111,7 +111,7 @@ export default function CadastroPage() {
       )}
 
       <div className="flex flex-col gap-2">
-        <p className="text-sm font-medium">Como você vai usar o app?</p>
+        <p className="text-sm font-medium">Como você vai usar o Gideon&apos;s?</p>
         <ProfileTypeSelector
           value={role}
           onChange={(value) => setValue("role", value, { shouldValidate: true })}

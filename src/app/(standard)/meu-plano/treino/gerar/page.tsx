@@ -12,7 +12,7 @@ import { BodyDataForm } from "@/components/shared/body-data-form";
 import { GeneratorWizard } from "@/components/shared/generator-wizard";
 
 // "Gerar meu treino": só no plano próprio (Usuário Padrão ou profissional que usa o app para si). Precisa dos três dados
-// de Informações de Perfil (nascimento, altura e peso) e de maioridade; se faltar algo, mostra o formulário.
+// de Informações do perfil (nascimento, altura e peso) e de maioridade; se faltar algo, mostra o formulário.
 export default async function GerarTreinoPage() {
   const [studentId, profile] = await Promise.all([getSoloStudentId(), getProfile()]);
   const body = await getMyBodyData();
@@ -29,7 +29,7 @@ export default async function GerarTreinoPage() {
       <div>
         <h1 className="text-2xl font-bold tracking-tight">Gerar meu treino</h1>
         <p className="text-sm text-muted-foreground">
-          Responda a algumas perguntas e o sistema monta uma sugestão de treino para você.
+          Responda a algumas perguntas e o Gideon&apos;s monta uma sugestão de treino para você.
         </p>
       </div>
     </>
@@ -46,7 +46,7 @@ export default async function GerarTreinoPage() {
     );
   }
 
-  // Falta nascimento, altura ou peso: o formulário de Informações de Perfil, com os três obrigatórios.
+  // Falta nascimento, altura ou peso: o formulário de Informações do perfil, com os três obrigatórios.
   if (!body || body.height_cm == null || body.weight_kg == null) {
     return (
       <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
@@ -76,7 +76,7 @@ export default async function GerarTreinoPage() {
       <div className="mx-auto flex w-full max-w-2xl flex-col gap-6">
         {header}
         <p className="rounded-lg border border-border bg-muted/40 p-4 text-sm text-muted-foreground">
-          O gerador de treino é só para maiores de {MIN_AGE} anos.
+          O gerador de treino está disponível apenas para maiores de {MIN_AGE} anos.
         </p>
       </div>
     );

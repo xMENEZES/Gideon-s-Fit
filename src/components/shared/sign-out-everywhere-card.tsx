@@ -6,15 +6,15 @@ import { signOutEverywhere } from "@/lib/actions/auth";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
-// Configurações > Permissões: encerra a sessão em todos os aparelhos (inclusive este).
+// Configurações > Conta e segurança: encerra a sessão em todos os aparelhos (inclusive este).
 export function SignOutEverywhereCard() {
   return (
     <Card>
       <CardHeader>
         <CardTitle>Aparelhos conectados</CardTitle>
         <CardDescription>
-          Perdeu o celular ou entrou num computador que não é seu? Saia de todos os aparelhos de uma vez. Você
-          também sai deste e precisa entrar de novo.
+          Perdeu o celular ou entrou num computador que não é seu? Saia de todos os aparelhos de uma vez. Isso
+          inclui este aparelho, e será preciso entrar novamente.
         </CardDescription>
       </CardHeader>
       <CardContent>

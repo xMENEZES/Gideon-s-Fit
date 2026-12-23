@@ -103,7 +103,7 @@ export function AddLoadLogDialog({
   // Na edição: apaga o registro (com confirmação). O resultado do dia é recalculado pelo banco.
   async function handleDelete() {
     if (!editing) return;
-    if (!window.confirm(`Apagar o registro de ${formatChartDate(editing.date)}? Isso não pode ser desfeito.`)) return;
+    if (!window.confirm(`Excluir o registro de ${formatChartDate(editing.date)}? Esta ação não pode ser desfeita.`)) return;
     setDeleting(true);
     const result = await deleteLoadLog(studentId, editing.logId);
     setDeleting(false);
@@ -111,7 +111,7 @@ export function AddLoadLogDialog({
       toast.error(result.error);
       return;
     }
-    toast.success("Registro apagado.");
+    toast.success("Registro excluído.");
     setOpen(false);
   }
 
@@ -173,7 +173,7 @@ export function AddLoadLogDialog({
             )}
             {plannedSets ? (
               <p className="text-xs text-muted-foreground">
-                Em branco, contamos as {plannedSets} séries definidas no treino.
+                Se ficar em branco, serão consideradas as {plannedSets} séries previstas no treino.
               </p>
             ) : null}
           </div>
@@ -219,7 +219,7 @@ export function AddLoadLogDialog({
             Exercício conjugado? Toque em + para somar outro valor, por exemplo 10 + 15.
           </p>
           <div className="flex flex-col gap-2">
-            <Label id="equipment-label">Feito com (opcional)</Label>
+            <Label id="equipment-label">Equipamento utilizado (opcional)</Label>
             <div role="group" aria-labelledby="equipment-label" className="grid grid-cols-4 gap-1.5 sm:gap-2">
               {EQUIPMENT_OPTIONS.map((option) => {
                 const selected = equipment === option.value;
@@ -249,11 +249,11 @@ export function AddLoadLogDialog({
                 onClick={handleDelete}
               >
                 <Trash2 />
-                {deleting ? "Apagando..." : "Apagar registro"}
+                {deleting ? "Excluindo..." : "Excluir registro"}
               </Button>
             )}
             <Button type="submit" disabled={isSubmitting || deleting}>
-              {isSubmitting ? "Salvando..." : editing ? "Salvar alteração" : "Salvar"}
+              {isSubmitting ? "Salvando..." : editing ? "Salvar alterações" : "Salvar"}
             </Button>
           </DialogFooter>
         </form>

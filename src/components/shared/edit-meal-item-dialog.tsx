@@ -101,11 +101,11 @@ export function EditMealItemDialog({
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
-          <DialogTitle>Editar alimento/líquido</DialogTitle>
+          <DialogTitle>Editar alimento ou bebida</DialogTitle>
         </DialogHeader>
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
-            <Label htmlFor="foodName">Alimento ou líquido</Label>
+            <Label htmlFor="foodName">Alimento ou bebida</Label>
             <Input id="foodName" {...register("foodName")} />
             {errors.foodName && (
               <p className="text-sm text-destructive">{errors.foodName.message}</p>
@@ -158,8 +158,8 @@ export function EditMealItemDialog({
               ))}
             </datalist>
             <p className="text-xs text-muted-foreground">
-              Alimentos da mesma opção com o mesmo grupo viram alternativas (&quot;escolha 1&quot;) e
-              aparecem juntos, lado a lado.
+              Itens da mesma opção com o mesmo grupo são exibidos como alternativas, para escolher apenas
+              um.
             </p>
             {errors.choiceGroup && (
               <p className="text-sm text-destructive">{errors.choiceGroup.message}</p>

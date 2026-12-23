@@ -13,7 +13,7 @@ export async function setRestDay(studentId: string, date: string, rest: boolean)
 
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return { error: "Não autenticado." };
+  if (!user) return { error: "Sua sessão expirou. Entre novamente." };
 
   if (rest) {
     const { error } = await supabase.from("rest_days").insert({ student_id: studentId, rest_date: date });

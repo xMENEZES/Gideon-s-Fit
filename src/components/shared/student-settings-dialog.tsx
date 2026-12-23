@@ -37,7 +37,7 @@ export function StudentSettingsDialog({
 
   async function handleSave() {
     if (!workout && !diet) {
-      toast.error("Habilite pelo menos Prot. Treino ou Prot. Alimentar para o aluno");
+      toast.error("Ative pelo menos o Treino ou a Dieta para o aluno.");
       return;
     }
     setPending(true);
@@ -51,7 +51,7 @@ export function StudentSettingsDialog({
       toast.error(result.error);
       return;
     }
-    toast.success("Aluno atualizado");
+    toast.success("Aluno atualizado.");
     setOpen(false);
   }
 
@@ -64,7 +64,7 @@ export function StudentSettingsDialog({
         <DialogHeader>
           <DialogTitle>Editar aluno</DialogTitle>
           <DialogDescription>
-            O apelido só aparece pra você — útil pra diferenciar alunos com o mesmo nome.
+            O apelido aparece só para você e ajuda a diferenciar alunos com o mesmo nome.
           </DialogDescription>
         </DialogHeader>
         <div className="flex flex-col gap-4">
@@ -80,11 +80,11 @@ export function StudentSettingsDialog({
             <Label>Módulos habilitados</Label>
             <label className="flex items-center gap-2 text-sm">
               <Checkbox checked={workout} onCheckedChange={(c) => setWorkout(c === true)} />
-              Prot. Treino
+              Treino
             </label>
             <label className="flex items-center gap-2 text-sm">
               <Checkbox checked={diet} onCheckedChange={(c) => setDiet(c === true)} />
-              Prot. Alimentar
+              Dieta
             </label>
           </div>
         </div>

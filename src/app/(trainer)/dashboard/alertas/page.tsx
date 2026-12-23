@@ -13,8 +13,8 @@ function daysRemaining(endDate: string) {
 }
 
 const TYPE_LABEL: Record<string, string> = {
-  workout: "Prot. Treino",
-  diet: "Prot. Alimentar",
+  workout: "Treino",
+  diet: "Dieta",
 };
 
 export default async function AlertasPage() {
@@ -41,7 +41,7 @@ export default async function AlertasPage() {
       {!alerts?.length ? (
         <Card>
           <CardContent className="py-16 text-center text-muted-foreground">
-            Nenhum protocolo vencendo nos próximos 7 dias.
+            Nenhum protocolo vence nos próximos 7 dias.
           </CardContent>
         </Card>
       ) : (
@@ -66,10 +66,12 @@ export default async function AlertasPage() {
                     <Badge variant={remaining < 0 ? "destructive" : "secondary"} className="gap-1">
                       <AlertTriangle className="size-3" />
                       {remaining < 0
-                        ? `Vencido há ${Math.abs(remaining)}d`
+                        ? `Vencido há ${Math.abs(remaining)} ${Math.abs(remaining) === 1 ? "dia" : "dias"}`
                         : remaining === 0
                           ? "Vence hoje"
-                          : `${remaining}d restantes`}
+                          : remaining === 1
+                            ? "Falta 1 dia"
+                            : `Faltam ${remaining} dias`}
                     </Badge>
                   </CardContent>
                 </Card>

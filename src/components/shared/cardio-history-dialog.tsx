@@ -63,7 +63,7 @@ export function CardioHistoryDialog({
         </ul>
         {sorted.length > MAX_ROWS && (
           <p className="text-xs text-muted-foreground">
-            Mostrando as {MAX_ROWS} sessões mais recentes de {sorted.length}.
+            Exibindo as {MAX_ROWS} sessões mais recentes (de {sorted.length}).
           </p>
         )}
       </DialogContent>

@@ -31,10 +31,10 @@ async function buildPlan(rawAnswers: unknown): Promise<Built> {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: "Não autenticado." };
+  if (!user) return { error: "Sua sessão expirou. Entre novamente." };
 
   const { data: profile } = await supabase.from("profiles").select("role").eq("id", user.id).maybeSingle();
-  if (!canHaveOwnPlan(profile?.role)) return { error: "O gerador de treino é só para o seu plano próprio." };
+  if (!canHaveOwnPlan(profile?.role)) return { error: "O gerador de treino está disponível apenas para o seu plano pessoal." };
 
   const studentId = await getSoloStudentId();
   if (!studentId) return { error: "Não foi possível carregar o seu plano. Tente novamente." };
@@ -82,7 +82,7 @@ export async function saveGeneratedWorkout(rawAnswers: unknown) {
   });
   if (error || !data) {
     if (error?.message?.includes("generated_workout_forbidden")) {
-      return { error: "O gerador de treino é só para contas de Uso Pessoal." };
+      return { error: "O gerador de treino está disponível apenas para contas de uso pessoal." };
     }
     return { error: quotaMessage(error) ?? "Não foi possível salvar o treino. Tente novamente." };
   }

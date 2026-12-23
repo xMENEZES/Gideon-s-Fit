@@ -59,8 +59,8 @@ export async function AchievementsPanel({
         <CardTitle>Conquistas</CardTitle>
         <CardDescription>
           {seals.length === 0
-            ? `Seu primeiro selo vem com 3 dias seguidos de ${
-                showWorkout && showDiet ? "treino ou de dieta" : showWorkout ? "treino" : "dieta"
+            ? `Conquiste seu primeiro selo com 3 dias seguidos de ${
+                showWorkout && showDiet ? "treino ou dieta" : showWorkout ? "treino" : "dieta"
               }.`
             : `${seals.length} ${seals.length === 1 ? "selo conquistado" : "selos conquistados"}`}
         </CardDescription>
@@ -75,7 +75,7 @@ export async function AchievementsPanel({
                 <span className="text-lg font-semibold" style={{ color: theme.color }}>
                   {streaks[line].current} {streaks[line].current === 1 ? "dia" : "dias"}
                 </span>
-                <span className="text-xs text-muted-foreground">recorde {streaks[line].best}</span>
+                <span className="text-xs text-muted-foreground">Recorde: {streaks[line].best}</span>
               </div>
             );
           })}

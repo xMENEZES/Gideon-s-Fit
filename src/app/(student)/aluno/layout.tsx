@@ -10,8 +10,8 @@ export default async function AlunoLayout({ children }: { children: React.ReactN
   const [student, ranking] = await Promise.all([getOwnTeamStudent(), getRankingState()]);
 
   const tabs = [
-    (student?.has_workout ?? true) && { href: "/treino", label: "Prot. Treino", nav: "Treino", icon: "treino" },
-    (student?.has_diet ?? true) && { href: "/dieta", label: "Prot. Alimentar", nav: "Alimentar", icon: "dieta" },
+    (student?.has_workout ?? true) && { href: "/treino", label: "Treino", nav: "Treino", icon: "treino" },
+    (student?.has_diet ?? true) && { href: "/dieta", label: "Dieta", nav: "Dieta", icon: "dieta" },
     { href: "/status", label: "Status", nav: "Status", icon: "status" },
     // A aba só existe quando o profissional ligou o ranking do time.
     ranking?.enabled && { href: "/ranking", label: "Ranking", nav: "Ranking", icon: "ranking" },

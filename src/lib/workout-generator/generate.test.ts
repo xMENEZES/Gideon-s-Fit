@@ -85,7 +85,7 @@ describe("generateWorkoutPlan: cenários", () => {
   it("iniciante com 3 dias: corpo inteiro A, B e C, cada dia com 6 exercícios", () => {
     const plan = make();
     expect(plan.level).toBe("iniciante");
-    expect(plan.days.map((d) => d.name)).toEqual(["A - Corpo inteiro", "B - Corpo inteiro", "C - Corpo inteiro"]);
+    expect(plan.days.map((d) => d.name)).toEqual(["Treino A - Corpo inteiro", "Treino B - Corpo inteiro", "Treino C - Corpo inteiro"]);
     for (const day of plan.days) expect(day.exercises).toHaveLength(6);
   });
 
@@ -130,7 +130,7 @@ describe("generateWorkoutPlan: cenários", () => {
     expect(heavy.notes.join(" ")).toContain("impacto");
     const senior = make({ birthDate: "1960-01-01", goal: "emagrecer", trainedBefore: true, trainingMonths: 36 });
     expect(cardio(senior).map((c) => c.name)).not.toContain("Corrida");
-    expect(senior.notes.join(" ")).toContain("conversar com um médico");
+    expect(senior.notes.join(" ")).toContain("consultar um médico");
   });
 
   it("a partir de 60 anos nenhum exercício é de nível avançado, mesmo para quem é avançado", () => {
@@ -238,7 +238,7 @@ describe("generateWorkoutPlan: varredura de combinações", () => {
                       check(plan.notes.length >= 3, "poucos avisos");
 
                       plan.days.forEach((day, index) => {
-                        check(day.name.startsWith(`${"ABCDEF"[index]} - `), `nome do dia ${day.name}`);
+                        check(day.name.startsWith(`Treino ${"ABCDEF"[index]} - `), `nome do dia ${day.name}`);
                         const names = new Set<string>();
                         for (const exercise of day.exercises) {
                           check(!Object.keys(exercise).some((key) => /rest|descanso/i.test(key)), "tem descanso");

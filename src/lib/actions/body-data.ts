@@ -22,7 +22,7 @@ export async function saveBodyData(input: unknown, consent: boolean) {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: "Não autenticado." };
+  if (!user) return { error: "Sua sessão expirou. Entre novamente." };
 
   const { data: existing, error: readError } = await supabase
     .from("body_data")
@@ -55,7 +55,7 @@ export async function deleteBodyData() {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) return { error: "Não autenticado." };
+  if (!user) return { error: "Sua sessão expirou. Entre novamente." };
 
   const { error } = await supabase.from("body_data").delete().eq("profile_id", user.id);
   if (error) return { error: "Não foi possível apagar os seus dados. Tente novamente." };
