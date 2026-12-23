@@ -1,5 +1,7 @@
 // Dados do gráfico de carga (histórico de um exercício). Regras puras, sem tela.
 
+import { loadText } from "@/lib/load-format";
+
 export type LoadChartLog = {
   logged_at: string;
   weight_kg: number;
@@ -32,16 +34,12 @@ export function toChartData(logs: LoadChartLog[]): LoadChartPoint[] {
   return logs.map((log) => ({
     date: formatChartDate(log.logged_at),
     carga: log.weight_kg,
-    texto: log.weight_text ?? String(log.weight_kg),
+    texto: loadText(log),
     rotulo: pointLabel(log),
   }));
 }
 
-const NUMBER_FORMAT = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 });
-
 // Peso mostrado sobre cada ponto do gráfico: número com vírgula; o conjugado mostra o texto todo.
 export function pointLabel(log: Pick<LoadChartLog, "weight_kg" | "weight_text">): string {
-  const text = log.weight_text?.trim();
-  if (text && text !== String(log.weight_kg)) return text.replace(/(\d)\.(\d)/g, "$1,$2");
-  return NUMBER_FORMAT.format(log.weight_kg);
+  return loadText(log);
 }

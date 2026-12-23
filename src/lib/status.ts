@@ -2,6 +2,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/lib/types/database.types";
 import { addDays } from "@/lib/dates";
 import { formatCardioAmount } from "@/lib/cardio";
+import { loadText } from "@/lib/load-format";
 import { equipmentLabel } from "@/lib/equipment";
 import { isOffDay, type OffRange } from "@/lib/module-off";
 
@@ -37,7 +38,7 @@ export type WorkoutEntry = {
 export function describeWorkoutSet(entry: WorkoutEntry): string {
   if (entry.weight_kg != null) {
     const reps = entry.reps_text ?? entry.reps_done;
-    const load = `${entry.weight_text ?? entry.weight_kg} kg${reps ? ` x ${reps}` : ""}`;
+    const load = `${loadText({ weight_kg: entry.weight_kg, weight_text: entry.weight_text })} kg${reps ? ` x ${reps}` : ""}`;
     const withSets = entry.sets_done ? `${entry.sets_done} ${entry.sets_done === 1 ? "série" : "séries"} · ${load}` : load;
     const equipment = equipmentLabel(entry.equipment);
     return equipment ? `${withSets} · ${equipment}` : withSets;

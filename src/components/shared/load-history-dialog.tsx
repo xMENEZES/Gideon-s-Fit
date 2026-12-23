@@ -10,6 +10,7 @@ import {
 } from "@/components/ui/dialog";
 import dynamic from "next/dynamic";
 import type { LoadLogPoint } from "@/components/shared/load-chart";
+import { loadText } from "@/lib/load-format";
 
 // A biblioteca do gráfico é grande (~110 KB): só é carregada quando o histórico é aberto, não junto com
 // a tela de treino. O espaço do gráfico fica reservado enquanto ela chega.
@@ -51,7 +52,7 @@ export function LoadHistoryDialog({
           )
         }
       >
-        {lastLog.weight_text ?? lastLog.weight_kg} kg atual
+        {loadText(lastLog)} kg atual
       </DialogTrigger>
       <DialogContent>
         <DialogHeader>
