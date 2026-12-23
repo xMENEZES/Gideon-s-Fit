@@ -707,6 +707,34 @@ export interface Database {
           },
         ];
       };
+      // Períodos em que Treino ou Dieta ficou desligada (0046). Só leitura: quem grava é o gatilho do banco.
+      module_off_periods: {
+        Row: {
+          id: string;
+          student_id: string;
+          module: "workout" | "diet";
+          from_date: string;
+          to_date: string | null;
+          created_at: string;
+        };
+        // O navegador não tem permissão de gravar (só select); os tipos existem por compatibilidade.
+        Insert: {
+          student_id: string;
+          module: "workout" | "diet";
+          from_date: string;
+          to_date?: string | null;
+        };
+        Update: Partial<{ to_date: string | null }>;
+        Relationships: [
+          {
+            foreignKeyName: "module_off_periods_student_id_fkey";
+            columns: ["student_id"];
+            isOneToOne: false;
+            referencedRelation: "students";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       achievements: {
         Row: {
           id: string;

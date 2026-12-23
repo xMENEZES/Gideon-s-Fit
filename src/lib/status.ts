@@ -3,6 +3,7 @@ import type { Database } from "@/lib/types/database.types";
 import { addDays } from "@/lib/dates";
 import { formatCardioAmount } from "@/lib/cardio";
 import { equipmentLabel } from "@/lib/equipment";
+import { isOffDay, type OffRange } from "@/lib/module-off";
 
 type Client = SupabaseClient<Database>;
 
@@ -159,13 +160,15 @@ export type WorkoutStatus = {
   partial: boolean;
 };
 
+// `off`: períodos com o Treino desligado (0046). Esses dias não são avaliados: ficam fora do período.
 export function buildWorkoutStatus(
   period: ProtocolPeriod,
   today: string,
-  entries: WorkoutEntry[]
+  entries: WorkoutEntry[],
+  off: OffRange[] = []
 ): WorkoutStatus {
   const last = entries.reduce<string | null>((max, e) => (!max || e.date > max ? e.date : max), null);
-  const range = daysBetween(period.start_date, periodEnd(period, today, last));
+  const range = daysBetween(period.start_date, periodEnd(period, today, last)).filter((date) => !isOffDay(off, date));
   const inRange = new Set(range);
 
   const entriesByDate = new Map<string, WorkoutEntry[]>();
@@ -257,13 +260,14 @@ export function summarizeMeals(days: MealDayStatus[], mealsPerDay: number, parti
   };
 }
 
-export function buildMealStatus(period: ProtocolPeriod, today: string, meals: MealRow[]): MealStatus {
+// `off`: períodos com a Dieta desligada (0046). Esses dias não são avaliados: ficam fora da lista e dos totais.
+export function buildMealStatus(period: ProtocolPeriod, today: string, meals: MealRow[], off: OffRange[] = []): MealStatus {
   let last: string | null = null;
   for (const meal of meals) {
     for (const date of meal.logs.keys()) if (!last || date > last) last = date;
   }
   const range = daysBetween(period.start_date, periodEnd(period, today, last));
-  const days = range.map((date) => buildMealDay(date, today, meals));
+  const days = range.filter((date) => !isOffDay(off, date)).map((date) => buildMealDay(date, today, meals));
 
   return summarizeMeals(days, meals.length, period.is_active && today <= period.end_date);
 }
@@ -291,9 +295,10 @@ export function buildWorkoutRangeStatus(
   periods: ProtocolPeriod[],
   entriesByProtocol: Map<string, WorkoutEntry[]>,
   from: string,
-  to: string
+  to: string,
+  off: OffRange[] = []
 ): WorkoutStatus {
-  const range = daysBetween(from, to).filter((date) => protocolInEffect(periods, date));
+  const range = daysBetween(from, to).filter((date) => protocolInEffect(periods, date) && !isOffDay(off, date));
   const inRange = new Set(range);
 
   const entriesByDate = new Map<string, WorkoutEntry[]>();
@@ -312,13 +317,14 @@ export function buildMealRangeStatus(
   mealsByProtocol: Map<string, MealRow[]>,
   from: string,
   to: string,
-  today: string
+  today: string,
+  off: OffRange[] = []
 ): MealStatus {
   const days: MealDayStatus[] = [];
 
   for (const date of daysBetween(from, to)) {
     const period = protocolInEffect(periods, date);
-    if (!period) continue;
+    if (!period || isOffDay(off, date)) continue;
     days.push(buildMealDay(date, today, mealsByProtocol.get(period.id) ?? []));
   }
 
