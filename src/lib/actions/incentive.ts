@@ -99,7 +99,7 @@ export async function customizeIncentiveEvent(rawEvent: string) {
     .select("id", { count: "exact", head: true })
     .eq("owner_id", userId)
     .eq("event", event);
-  if (count) return { error: "Você já tem mensagens para este tipo." };
+  if (count) return { error: "Você já tem mensagens personalizadas para este evento." };
 
   const { data: defaults } = await supabase
     .from("incentive_messages")
@@ -131,7 +131,7 @@ export async function resetIncentiveEvent(rawEvent: string) {
     .delete()
     .eq("owner_id", userId)
     .eq("event", event);
-  if (error) return { error: "Não foi possível voltar ao padrão." };
+  if (error) return { error: "Não foi possível restaurar as mensagens padrão." };
 
   revalidatePath(PATH);
   return { success: true };

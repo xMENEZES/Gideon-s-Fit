@@ -50,7 +50,7 @@ export async function createWorkoutDay(
 export async function deleteWorkoutDay(studentId: string, workoutDayId: string) {
   const supabase = await createClient();
   const { error } = await supabase.from("workout_days").delete().eq("id", workoutDayId);
-  if (error) return { error: "Não foi possível remover o dia de treino." };
+  if (error) return { error: "Não foi possível excluir o dia de treino." };
 
   revalidateModule(studentId, "treino");
   return { success: true };
@@ -80,7 +80,7 @@ export async function createExercise(
 export async function deleteExercise(studentId: string, exerciseId: string) {
   const supabase = await createClient();
   const { error } = await supabase.from("exercises").delete().eq("id", exerciseId);
-  if (error) return { error: "Não foi possível remover o exercício." };
+  if (error) return { error: "Não foi possível excluir o exercício." };
 
   revalidateModule(studentId, "treino");
   return { success: true };
@@ -142,7 +142,7 @@ export async function createLoadLog(
 
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return { error: "Não autenticado." };
+  if (!user) return { error: "Sua sessão expirou. Entre novamente." };
 
   const { data: exercise } = await supabase
     .from("exercises")
@@ -150,7 +150,7 @@ export async function createLoadLog(
     .eq("id", exerciseId)
     .maybeSingle();
   if (!exercise) return { error: "Exercício não encontrado." };
-  if (exercise.kind !== "strength") return { error: "Este exercício é de cardio: registre a sessão." };
+  if (exercise.kind !== "strength") return { error: "Este é um exercício de cardio. Registre a sessão em vez da carga." };
 
   // Carga e repetições podem vir conjugadas ("10 + 15"): o primeiro valor vai para a coluna
   // numérica e o texto completo para weight_text / reps_text.
@@ -181,7 +181,7 @@ export async function createLoadLog(
   return { success: true };
 }
 
-const ONLY_LAST_WORKOUT = "Só dá para alterar os registros do último treino deste exercício.";
+const ONLY_LAST_WORKOUT = "Só é possível alterar os registros do último treino deste exercício.";
 
 // O registro é do último treino daquele exercício (o dia mais recente com registro dele)? Só esses
 // podem ser corrigidos ou apagados; o histórico mais antigo fica só para consulta (regra em
@@ -206,7 +206,7 @@ export async function updateLoadLog(studentId: string, logId: string, input: Loa
 
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return { error: "Não autenticado." };
+  if (!user) return { error: "Sua sessão expirou. Entre novamente." };
 
   const { data: log } = await supabase
     .from("exercise_load_logs")
@@ -245,7 +245,7 @@ export async function updateLoadLog(studentId: string, logId: string, input: Loa
 export async function deleteLoadLog(studentId: string, logId: string) {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return { error: "Não autenticado." };
+  if (!user) return { error: "Sua sessão expirou. Entre novamente." };
 
   const { data: log } = await supabase
     .from("exercise_load_logs")
@@ -278,11 +278,11 @@ export async function createCardioLog(
 
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return { error: "Não autenticado." };
+  if (!user) return { error: "Sua sessão expirou. Entre novamente." };
 
   const kind = await exerciseKind(supabase, exerciseId);
   if (!kind) return { error: "Exercício não encontrado." };
-  if (kind !== "cardio") return { error: "Este exercício é de musculação: registre a carga." };
+  if (kind !== "cardio") return { error: "Este é um exercício de musculação. Registre a carga em vez da sessão." };
 
   const { error } = await supabase.from("exercise_load_logs").insert({
     exercise_id: exerciseId,

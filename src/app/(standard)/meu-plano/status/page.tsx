@@ -15,7 +15,7 @@ export default async function MeuStatusPage({
     );
   }
 
-  // Só mostra o que a pessoa usa (Configurações > Opções de Uso).
+  // Só mostra o que a pessoa usa (Configurações > Opções de uso).
   return (
     <StatusReport
       studentId={plan.id}

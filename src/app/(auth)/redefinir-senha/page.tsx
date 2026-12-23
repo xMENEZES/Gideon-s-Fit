@@ -82,7 +82,7 @@ export default function RedefinirSenhaPage() {
     <Card>
       <CardHeader>
         <CardTitle>Nova senha</CardTitle>
-        <CardDescription>Crie uma nova senha para acessar sua conta</CardDescription>
+        <CardDescription>Crie uma nova senha para acessar sua conta.</CardDescription>
       </CardHeader>
       <form onSubmit={handleSubmit(onSubmit)}>
         <CardContent className="flex flex-col gap-4">

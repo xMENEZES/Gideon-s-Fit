@@ -147,7 +147,7 @@ describe("leitura das linhas", () => {
     ]);
     const messages = result.notices.map((n) => n.message).join(" | ");
     expect(messages).toContain("primeira linha de exercícios precisa do nome do Dia");
-    expect(messages).toContain("transformou as repetições em data");
+    expect(messages).toContain("converteu as repetições em data");
     expect(result.days[0].exercises[0]).toMatchObject({ kind: "strength", category: "Funcional" });
     expect(result.days[0].name).toBe("");
     expect(countDraftErrors(result.days)).toBeGreaterThan(0);
@@ -168,7 +168,7 @@ describe("conferência", () => {
   it("aponta o campo com problema", () => {
     expect(exerciseErrors(strength)).toEqual({});
     expect(exerciseErrors({ ...strength, sets: "" })).toHaveProperty("sets");
-    expect(exerciseErrors({ ...strength, sets: "abc" }).sets).toBe("Use só números");
+    expect(exerciseErrors({ ...strength, sets: "abc" }).sets).toBe("Use apenas números");
     expect(exerciseErrors({ ...strength, rest: "2" })).toHaveProperty("rest");
     expect(exerciseErrors({ ...strength, load: "10000" })).toHaveProperty("load");
     expect(exerciseErrors({ ...strength, video: "javascript:alert(1)" })).toHaveProperty("video");

@@ -50,7 +50,7 @@ export function AddMealOptionDialog({ studentId, mealId }: { studentId: string; 
         </DialogHeader>
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
-            <Label htmlFor="label">Rótulo</Label>
+            <Label htmlFor="label">Nome da opção</Label>
             <Input id="label" placeholder="Opção 2 (líquida)" {...register("label")} />
             {errors.label && <p className="text-sm text-destructive">{errors.label.message}</p>}
           </div>

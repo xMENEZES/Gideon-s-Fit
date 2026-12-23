@@ -2,7 +2,7 @@
 
 ## O que é
 
-Ranking do mês entre os alunos de um mesmo time. Só alunos de time participam (Uso Pessoal não tem time).
+Ranking do mês entre os alunos de um mesmo time. Só alunos de time participam (Uso pessoal não tem time).
 
 ## Regras
 

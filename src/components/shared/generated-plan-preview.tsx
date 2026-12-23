@@ -57,7 +57,7 @@ export function GeneratedPlanPreview({ plan }: { plan: GeneratedPlan }) {
 
       <Card>
         <CardHeader>
-          <CardTitle>Avisos</CardTitle>
+          <CardTitle>Recomendações</CardTitle>
         </CardHeader>
         <CardContent>
           <ul className="flex list-disc flex-col gap-2 pl-5 text-sm text-muted-foreground">

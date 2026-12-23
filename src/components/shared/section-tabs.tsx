@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 // elas, com letra e espaçamento menores, para caber todas sem rolagem lateral nem sobreposição
 // (dividir a largura por igual sobrepunha as abas de nome mais longo).
 // `shortLabel` é o texto reduzido usado só no celular
-// quando o nome completo não cabe (ex.: "Time" no lugar de "Entrar no Time").
+// quando o nome completo não cabe (ex.: "Time" no lugar de "Entrar no time").
 export function SectionTabs({
   basePath,
   items,

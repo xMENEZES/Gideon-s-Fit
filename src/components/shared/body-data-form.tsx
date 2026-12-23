@@ -44,8 +44,8 @@ export type BodyDataFormInitial = {
 export type BodyDataAudience = "student" | "standard" | "trainer";
 
 const SHARING_TEXT: Record<BodyDataAudience, string | null> = {
-  student: "Seu profissional pode ver estes dados (somente leitura).",
-  standard: "Se você entrar no time de um profissional, ele poderá ver estes dados (somente leitura).",
+  student: "Seu profissional pode visualizar estes dados, sem editá-los.",
+  standard: "Se você entrar no time de um profissional, ele poderá visualizar estes dados, sem editá-los.",
   trainer: null,
 };
 
@@ -111,7 +111,7 @@ export function BodyDataForm({
     setConfirmOpen(false);
     setConsent(false);
     reset({ birthDate: "", heightCm: "", weightKg: "" });
-    toast.success("Seus dados foram apagados.");
+    toast.success("Seus dados foram excluídos.");
     router.refresh();
   }
 
@@ -119,12 +119,12 @@ export function BodyDataForm({
     <>
       <Card>
         <CardHeader>
-          <CardTitle>Informações de Perfil</CardTitle>
+          <CardTitle>Informações do perfil</CardTitle>
           <CardDescription>
             {requireMeasures
               ? "Para gerar o seu treino, informe a data de nascimento, a altura e o peso."
-              : "Data de nascimento, altura e peso. Só a data de nascimento é obrigatória."}{" "}
-            O recurso é para maiores de {MIN_AGE} anos.
+              : "Informe data de nascimento, altura e peso (apenas a data de nascimento é obrigatória)."}{" "}
+            Disponível para maiores de {MIN_AGE} anos.
             {/* Antes do aceite, o aviso de quem pode ver já está no texto do aceite. */}
             {sharing && !needsConsent ? ` ${sharing}` : ""}
           </CardDescription>
@@ -197,7 +197,7 @@ export function BodyDataForm({
               </div>
             ) : (
               <p className="text-xs text-muted-foreground">
-                Aceite do uso dos dados registrado em {consentedOn(initial.consentedAt)}.
+                Consentimento registrado em {consentedOn(initial.consentedAt)}.
               </p>
             )}
 
@@ -208,7 +208,7 @@ export function BodyDataForm({
               {initial && (
                 <Button type="button" variant="outline" onClick={() => setConfirmOpen(true)}>
                   <Trash2 />
-                  Apagar meus dados
+                  Excluir meus dados
                 </Button>
               )}
             </div>
@@ -219,10 +219,10 @@ export function BodyDataForm({
       <Dialog open={confirmOpen} onOpenChange={setConfirmOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Apagar meus dados?</DialogTitle>
+            <DialogTitle>Excluir meus dados?</DialogTitle>
             <DialogDescription>
-              A data de nascimento, a altura e o peso serão apagados e o seu aceite será retirado. Para
-              informá-los de novo, será preciso aceitar outra vez.
+              Sua data de nascimento, altura e peso serão excluídos e seu consentimento será revogado. Para
+              informá-los novamente, será necessário autorizar o uso outra vez.
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>
@@ -230,7 +230,7 @@ export function BodyDataForm({
               Cancelar
             </Button>
             <Button type="button" variant="destructive" onClick={onDelete} disabled={deleting}>
-              {deleting ? "Apagando..." : "Apagar definitivamente"}
+              {deleting ? "Excluindo..." : "Excluir definitivamente"}
             </Button>
           </DialogFooter>
         </DialogContent>

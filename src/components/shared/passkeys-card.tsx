@@ -22,7 +22,7 @@ const noSubscription = () => () => {};
 const dateFormat = new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeZone: "America/Sao_Paulo" });
 const formatDate = (iso?: string) => (iso ? dateFormat.format(new Date(iso)) : null);
 
-// Configurações > Permissões: criar, ver e remover chaves de acesso (entrar com a digital, o
+// Configurações > Conta e segurança: criar, ver e remover chaves de acesso (entrar com a digital, o
 // rosto ou o PIN do aparelho). Criar exige login recente (src/lib/passkey.ts). Veja
 // docs/dev/chave-de-acesso.md.
 export function PasskeysCard() {
@@ -70,13 +70,13 @@ export function PasskeysCard() {
 
   async function handleRemove(passkey: Passkey) {
     const name = passkey.friendly_name ?? "esta chave";
-    if (!window.confirm(`Remover a chave de acesso "${name}"? Ela deixa de servir para entrar na sua conta.`)) return;
+    if (!window.confirm(`Excluir a chave de acesso "${name}"? Ela deixará de funcionar para entrar na sua conta.`)) return;
     setBusy(passkey.id);
     const { error } = await createClient().auth.passkey.delete({ passkeyId: passkey.id });
     if (error) {
-      toast.error("Não foi possível remover a chave. Tente de novo.");
+      toast.error("Não foi possível excluir a chave. Tente novamente.");
     } else {
-      toast.success("Chave de acesso removida. Se quiser, apague-a também do gerenciador de senhas do aparelho.");
+      toast.success("Chave de acesso excluída. Se quiser, apague-a também do gerenciador de senhas do aparelho.");
       await load();
     }
     setBusy(null);
@@ -113,7 +113,7 @@ export function PasskeysCard() {
                   type="button"
                   variant="ghost"
                   size="icon"
-                  aria-label={`Remover ${passkey.friendly_name ?? "chave de acesso"}`}
+                  aria-label={`Excluir ${passkey.friendly_name ?? "chave de acesso"}`}
                   disabled={busy !== null}
                   onClick={() => handleRemove(passkey)}
                 >

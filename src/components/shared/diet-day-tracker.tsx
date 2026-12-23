@@ -158,7 +158,7 @@ export function DietDayTracker({
         </p>
         {notStarted && (
           <p className="text-sm text-muted-foreground">
-            O protocolo começa em {startDate.slice(8)}/{startDate.slice(5, 7)}. Os registros abrem nessa data.
+            O protocolo começa em {startDate.slice(8)}/{startDate.slice(5, 7)}. Os registros ficam disponíveis a partir dessa data.
           </p>
         )}
       </div>

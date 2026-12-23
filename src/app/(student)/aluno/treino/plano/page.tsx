@@ -12,7 +12,7 @@ export default async function AlunoTreinoPlanoPage() {
   if (!student?.has_workout) {
     return (
       <p className="py-12 text-center text-muted-foreground">
-        Seu profissional não habilitou o módulo de treino para você.
+        Seu profissional não habilitou o treino para você.
       </p>
     );
   }
@@ -36,7 +36,7 @@ export default async function AlunoTreinoPlanoPage() {
 
       {!protocol ? (
         <p className="py-12 text-center text-muted-foreground">
-          Seu personal ainda não cadastrou um protocolo de treino.
+          Seu profissional ainda não cadastrou um protocolo de treino.
         </p>
       ) : failed ? (
         <p className="py-12 text-center text-muted-foreground">
@@ -44,7 +44,7 @@ export default async function AlunoTreinoPlanoPage() {
         </p>
       ) : !days?.length ? (
         <p className="py-12 text-center text-muted-foreground">
-          Seu personal ainda não cadastrou nenhum dia de treino.
+          Seu profissional ainda não cadastrou nenhum dia de treino.
         </p>
       ) : (
         <WorkoutDaysTabs days={days} studentId={student.id} editable={false} />

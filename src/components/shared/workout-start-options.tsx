@@ -60,8 +60,8 @@ export function WorkoutStartOptions({
           {protocolId
             ? "O protocolo já foi criado, mas ainda não tem nenhum dia de treino."
             : ownPlan
-              ? "Você ainda não tem um treino. Escolha um jeito de criar o seu:"
-              : "Este aluno ainda não tem treino. Escolha um jeito de criar:"}
+              ? "Você ainda não tem um treino. Escolha como criar o seu:"
+              : "Este aluno ainda não tem treino. Escolha como criar:"}
         </p>
       </div>
 
@@ -78,7 +78,7 @@ export function WorkoutStartOptions({
       <Option
         icon={<FileSpreadsheet />}
         title="Importar uma planilha"
-        description="Já tem o treino no Excel ou no Google Planilhas? Baixe o modelo do app, preencha e envie."
+        description="Já tem o treino no Excel ou no Google Planilhas? Baixe o modelo do Gideon's, preencha e envie."
       >
         <ImportWorkoutDialog studentId={studentId} hasActiveProtocol={!!protocolId} />
       </Option>

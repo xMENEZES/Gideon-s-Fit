@@ -143,12 +143,12 @@ export function IncentiveEventCard({
           {usingOwn
             ? `Seus alunos veem as suas mensagens (${ownActive} ${ownActive === 1 ? "ativa" : "ativas"}).`
             : own.length > 0
-              ? "Todas as suas mensagens estão desativadas: seus alunos veem as padrão do sistema."
-              : "Seus alunos veem as mensagens padrão do sistema."}
+              ? "Todas as suas mensagens estão desativadas. Seus alunos veem as mensagens padrão do Gideon's."
+              : "Seus alunos veem as mensagens padrão do Gideon's."}
         </p>
 
         <div className="flex flex-col gap-2">
-          <p className="text-sm font-medium">Padrão do sistema</p>
+          <p className="text-sm font-medium">Mensagens padrão do Gideon&apos;s</p>
           <ul className="flex flex-col gap-1.5">
             {system.map((message) => (
               <li key={message.id} className="rounded-lg border border-dashed border-border px-3 py-2 text-sm text-muted-foreground">
@@ -179,7 +179,7 @@ export function IncentiveEventCard({
                 type="button"
                 disabled={pending}
                 onClick={() => {
-                  if (window.confirm("Apagar as suas mensagens e voltar ao padrão do sistema?")) {
+                  if (window.confirm("Excluir suas mensagens e voltar às mensagens padrão do Gideon's?")) {
                     run(() => resetIncentiveEvent(event));
                   }
                 }}
@@ -218,8 +218,8 @@ export function IncentiveEventCard({
             </Button>
           </form>
           <p className="text-xs text-muted-foreground">
-            Até {MESSAGE_MAX} caracteres. Use {"{nome}"} para o nome do aluno. Com mais de uma mensagem
-            ativa, cada aluno vê uma por dia.
+            Até {MESSAGE_MAX} caracteres. Use {"{nome}"} para inserir o nome do aluno. Se houver mais de uma
+            mensagem ativa, cada aluno verá uma por dia.
           </p>
         </div>
       </CardContent>

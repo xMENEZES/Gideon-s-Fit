@@ -18,7 +18,7 @@ function dismissedBefore() {
 
 // Convite, no topo do treino do dia, para receber o aviso do fim do descanso com a tela
 // bloqueada. Só aparece quando dá para pedir (navegador com suporte, ainda sem escolha) e a pessoa
-// não dispensou. A escolha também fica em "Configurações" > "Permissões".
+// não dispensou. A escolha também fica em "Configurações" > "Conta e segurança".
 export function PushOptIn() {
   const [state, setState] = useState<PushState | "hidden">("hidden");
   const [busy, setBusy] = useState(false);
@@ -40,13 +40,13 @@ export function PushOptIn() {
     const result = await enablePushOnThisDevice();
     setBusy(false);
     if (result.ok) {
-      toast.success("Aviso ligado: você será avisado no fim do descanso, mesmo com a tela bloqueada.");
+      toast.success("Aviso ativado. Você será notificado ao fim do descanso, mesmo com a tela bloqueada.");
       setState("hidden");
     } else if (result.reason === "denied") {
-      toast.error("O aviso foi bloqueado. Para ligar depois, libere as notificações deste app nas configurações do aparelho.");
+      toast.error("As notificações foram bloqueadas. Para ativar o aviso, libere as notificações do Gideon's nas configurações do aparelho.");
       setState("hidden");
     } else {
-      toast.error(result.message ?? "Não foi possível ligar o aviso neste aparelho.");
+      toast.error(result.message ?? "Não foi possível ativar o aviso neste aparelho.");
     }
   }
 

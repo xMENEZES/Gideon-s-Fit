@@ -31,7 +31,7 @@ export function TrainerCard({
           </div>
         </Link>
         <ConfirmDeleteButton
-          confirmMessage={`Remover o profissional "${trainer.full_name}"? Essa ação não pode ser desfeita.`}
+          confirmMessage={`Excluir o profissional "${trainer.full_name}"? Esta ação não pode ser desfeita.`}
           action={() => deleteTrainer(trainer.id)}
           disabledReason={
             trainer.studentCount > 0

@@ -36,7 +36,7 @@ export default async function DietaPage({
 
       {!protocol ? (
         <p className="py-12 text-center text-muted-foreground">
-          Nenhum protocolo alimentar ativo. Inicie um para começar a montar o protocolo.
+          Nenhum protocolo alimentar ativo. Toque em &quot;Novo protocolo&quot; para começar.
         </p>
       ) : (
         <>

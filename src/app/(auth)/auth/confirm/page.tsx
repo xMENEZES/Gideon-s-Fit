@@ -16,17 +16,17 @@ const VALID_TYPES: EmailOtpType[] = ["signup", "recovery", "invite", "email", "m
 const COPY: Record<string, { title: string; description: string; button: string }> = {
   recovery: {
     title: "Redefinir senha",
-    description: "Clique no botão para escolher uma nova senha.",
+    description: "Toque no botão abaixo para escolher uma nova senha.",
     button: "Continuar",
   },
   invite: {
     title: "Aceitar convite",
-    description: "Clique no botão para aceitar o convite e criar a sua senha.",
+    description: "Toque no botão abaixo para aceitar o convite e criar a sua senha.",
     button: "Aceitar convite",
   },
   default: {
     title: "Confirmar e-mail",
-    description: "Clique no botão para confirmar o seu e-mail e entrar.",
+    description: "Toque no botão abaixo para confirmar o seu e-mail e entrar.",
     button: "Confirmar meu e-mail",
   },
 };

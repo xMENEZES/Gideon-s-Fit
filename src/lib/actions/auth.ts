@@ -17,7 +17,7 @@ export async function signOut() {
   redirect("/login");
 }
 
-// "Sair de todos os aparelhos" (Configurações > Permissões): encerra todas as sessões da conta,
+// "Sair de todos os aparelhos" (Configurações > Conta e segurança): encerra todas as sessões da conta,
 // inclusive esta, e remove todas as chaves de acesso. Útil para celular perdido ou computador
 // emprestado: quem tiver criado uma chave com a sessão alheia deixa de conseguir entrar.
 export async function signOutEverywhere() {
@@ -39,7 +39,7 @@ export async function signOutEverywhere() {
 // Quem redefine a senha por suspeita de invasão tira o acesso de quem pegou a sessão.
 export async function afterPasswordChanged() {
   const userId = await getSessionUserId();
-  if (!userId) return { error: "Não autenticado." };
+  if (!userId) return { error: "Sua sessão expirou. Entre novamente." };
   const revoked = await revokeAllPasskeys(userId);
   const supabase = await createClient();
   await supabase.auth.signOut({ scope: "others" });

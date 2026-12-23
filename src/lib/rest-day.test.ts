@@ -11,7 +11,7 @@ describe("restDayError", () => {
   });
 
   it("recusa dia futuro", () => {
-    expect(restDayError("2026-10-31", TODAY)).toMatch(/hoje ou um dia que já passou/);
+    expect(restDayError("2026-10-31", TODAY)).toMatch(/hoje ou dias anteriores/);
   });
 
   it("recusa mais de 400 dias atrás, mas aceita o limite", () => {

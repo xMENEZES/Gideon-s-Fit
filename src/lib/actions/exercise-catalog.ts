@@ -38,7 +38,7 @@ export async function listExerciseCatalog(): Promise<CatalogItem[]> {
 // Guarda um nome para a própria pessoa. Nome que ela já guardou conta como sucesso.
 export async function saveCatalogName(rawName: string, group: string) {
   const userId = await requirePlanEditor();
-  if (!userId) return { error: "Apenas quem monta treinos guarda nomes no catálogo." };
+  if (!userId) return { error: "Você não tem permissão para salvar nomes no catálogo." };
 
   const name = cleanCatalogName(rawName);
   if (!name) return { error: "O nome precisa ter de 2 a 120 caracteres." };
@@ -49,7 +49,7 @@ export async function saveCatalogName(rawName: string, group: string) {
     .from("exercise_catalog")
     .insert({ owner_id: userId, name, muscle_group: group });
   if (error && error.code !== "23505") {
-    return { error: quotaMessage(error) ?? "Não foi possível guardar o nome no catálogo." };
+    return { error: quotaMessage(error) ?? "Não foi possível salvar o nome no catálogo." };
   }
   return { success: true };
 }
@@ -57,7 +57,7 @@ export async function saveCatalogName(rawName: string, group: string) {
 // Remove um nome que a própria pessoa guardou (o RLS impede apagar os do sistema e os de outras pessoas).
 export async function deleteCatalogName(id: string) {
   const userId = await requirePlanEditor();
-  if (!userId) return { error: "Apenas quem monta treinos gerencia o catálogo." };
+  if (!userId) return { error: "Você não tem permissão para gerenciar o catálogo." };
 
   const supabase = await createClient();
   const { data, error } = await supabase
@@ -66,6 +66,6 @@ export async function deleteCatalogName(id: string) {
     .eq("id", id)
     .eq("owner_id", userId)
     .select("id");
-  if (error || !data?.length) return { error: "Não foi possível remover o nome." };
+  if (error || !data?.length) return { error: "Não foi possível excluir o nome." };
   return { success: true };
 }

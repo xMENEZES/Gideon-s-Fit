@@ -76,7 +76,7 @@ export function validateGeneratorInput(input: GeneratorInput, today: string): st
   if (!GOALS.includes(input.goal)) return "Escolha o seu objetivo.";
   if (!LOCATIONS.includes(input.location)) return "Escolha onde você treina.";
   if (!Array.isArray(input.limitations) || input.limitations.some((joint) => !JOINTS.includes(joint))) {
-    return "Dor ou lesão: escolha entre joelho, ombro e coluna.";
+    return "Escolha as articulações entre joelho, ombro e coluna.";
   }
   return null;
 }

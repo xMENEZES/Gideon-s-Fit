@@ -14,14 +14,14 @@ export type AlarmRequest = { seconds: number; label: string | null };
 // Confere o corpo do pedido: `seconds` inteiro entre 5 e 240 e `label` (nome do exercício)
 // opcional, que é cortado em 100 caracteres.
 export function parseAlarmRequest(input: unknown): AlarmRequest | { error: string } {
-  if (typeof input !== "object" || input === null) return { error: "Pedido inválido." };
+  if (typeof input !== "object" || input === null) return { error: "Não foi possível agendar o aviso." };
   const { seconds, label } = input as { seconds?: unknown; label?: unknown };
 
   if (typeof seconds !== "number" || !Number.isInteger(seconds)) {
     return { error: "Informe os segundos do descanso." };
   }
   if (seconds < MIN_PUSH_REST_SECONDS || seconds > MAX_PUSH_REST_SECONDS) {
-    return { error: `O descanso do aviso vai de ${MIN_PUSH_REST_SECONDS} a ${MAX_PUSH_REST_SECONDS} segundos.` };
+    return { error: `O aviso funciona para descansos de ${MIN_PUSH_REST_SECONDS} a ${MAX_PUSH_REST_SECONDS} segundos.` };
   }
 
   const cleaned = typeof label === "string" ? label.trim().replace(/\s+/g, " ").slice(0, LABEL_MAX) : "";
@@ -38,7 +38,7 @@ export type PushPayload = { title: string; body: string; url: string; tag: strin
 // Conteúdo da notificação. A tag fixa faz um aviso novo substituir o anterior em vez de empilhar.
 export function pushPayload(label: string | null): PushPayload {
   return {
-    title: "Descanso terminou",
+    title: "Fim do descanso",
     body: label ? `Hora da próxima série: ${label}.` : "Hora da próxima série.",
     url: "/",
     tag: "rest-timer",

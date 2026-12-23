@@ -18,7 +18,7 @@ export function TeamRankingToggle({ enabled }: { enabled: boolean }) {
         toast.error(result.error);
         return;
       }
-      toast.success(enabled ? "Ranking desligado." : "Ranking ligado.");
+      toast.success(enabled ? "Ranking desativado." : "Ranking ativado.");
       router.refresh();
     });
   }
@@ -32,7 +32,7 @@ export function TeamRankingToggle({ enabled }: { enabled: boolean }) {
       onClick={handleClick}
       className="self-start"
     >
-      {pending ? "Salvando..." : enabled ? "Desligar ranking" : "Ligar ranking"}
+      {pending ? "Salvando..." : enabled ? "Desativar ranking" : "Ativar ranking"}
     </Button>
   );
 }

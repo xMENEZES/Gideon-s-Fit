@@ -43,8 +43,8 @@ export function formatWait(totalSeconds: number): string {
   return h > 0 ? `${h}:${two(m)}:${two(sec)}` : `${m}:${two(sec)}`;
 }
 
-export const LOCKED_MESSAGE = "Muitas tentativas de login.";
-export const INVALID_MESSAGE = "Email ou senha inválidos.";
+export const LOCKED_MESSAGE = "Muitas tentativas de login. Aguarde alguns minutos e tente novamente.";
+export const INVALID_MESSAGE = "E-mail ou senha inválidos.";
 export const CAPTCHA_FAILED_MESSAGE = "Não foi possível confirmar a verificação de segurança. Tente de novo.";
 export const RATE_LIMITED_MESSAGE = "Muitas tentativas. Aguarde alguns minutos e tente novamente.";
 

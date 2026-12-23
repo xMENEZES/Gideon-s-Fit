@@ -21,7 +21,7 @@ const SYMBOL = /[!@#$%^&*()_+\-=[\]{};':"\\|<>?,./`~]/;
 export type PasswordRuleId = "length" | "lower" | "upper" | "digit" | "symbol";
 
 export const PASSWORD_RULES: { id: PasswordRuleId; label: string; missing: string; test: (value: string) => boolean }[] = [
-  { id: "length", label: `Pelo menos ${PASSWORD_MIN} caracteres`, missing: `${PASSWORD_MIN} caracteres`, test: (v) => v.length >= PASSWORD_MIN },
+  { id: "length", label: `Pelo menos ${PASSWORD_MIN} caracteres`, missing: `pelo menos ${PASSWORD_MIN} caracteres`, test: (v) => v.length >= PASSWORD_MIN },
   { id: "lower", label: "Uma letra minúscula", missing: "letra minúscula", test: (v) => LOWER.test(v) },
   { id: "upper", label: "Uma letra maiúscula", missing: "letra maiúscula", test: (v) => UPPER.test(v) },
   { id: "digit", label: "Um número", missing: "número", test: (v) => DIGIT.test(v) },
@@ -55,7 +55,7 @@ export function isCommonPassword(value: string): boolean {
 export function passwordProblem(value: string): string | null {
   if (value.length > PASSWORD_MAX) return `Use no máximo ${PASSWORD_MAX} caracteres.`;
   const missing = PASSWORD_RULES.filter((rule) => !rule.test(value)).map((rule) => rule.missing);
-  if (missing.length) return `A senha precisa de: ${missing.join(", ")}.`;
+  if (missing.length) return `A senha ainda precisa ter: ${missing.join(", ")}.`;
   if (isCommonPassword(value)) return "Essa senha é muito comum. Escolha outra, mais difícil de adivinhar.";
   return null;
 }

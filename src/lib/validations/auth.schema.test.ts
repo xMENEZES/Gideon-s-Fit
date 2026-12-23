@@ -8,7 +8,7 @@ describe("regras de senha nos formulários", () => {
     const base = { role: "standard", fullName: "Ana Souza", email: "ana@example.com", acceptTerms: true } as const;
     const weak = cadastroSchema.safeParse({ ...base, password: "abcdefgh", confirmPassword: "abcdefgh" });
     expect(weak.success).toBe(false);
-    expect(weak.error?.issues[0].message).toMatch(/precisa de/);
+    expect(weak.error?.issues[0].message).toMatch(/ainda precisa ter/);
     expect(cadastroSchema.safeParse({ ...base, password: STRONG, confirmPassword: STRONG }).success).toBe(true);
   });
 

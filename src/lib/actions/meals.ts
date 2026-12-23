@@ -62,7 +62,7 @@ export async function updateMeal(studentId: string, mealId: string, input: MealI
 export async function deleteMeal(studentId: string, mealId: string) {
   const supabase = await createClient();
   const { error } = await supabase.from("meals").delete().eq("id", mealId);
-  if (error) return { error: "Não foi possível remover a refeição." };
+  if (error) return { error: "Não foi possível excluir a refeição." };
 
   revalidateModule(studentId, "dieta");
   return { success: true };
@@ -132,7 +132,7 @@ export async function deleteMealOption(studentId: string, mealOptionId: string) 
   }
 
   const { error } = await supabase.from("meal_options").delete().eq("id", mealOptionId);
-  if (error) return { error: "Não foi possível remover a opção." };
+  if (error) return { error: "Não foi possível excluir a opção." };
 
   revalidateModule(studentId, "dieta");
   return { success: true };
@@ -188,7 +188,7 @@ export async function updateMealItem(studentId: string, mealItemId: string, inpu
 export async function deleteMealItem(studentId: string, mealItemId: string) {
   const supabase = await createClient();
   const { error } = await supabase.from("meal_items").delete().eq("id", mealItemId);
-  if (error) return { error: "Não foi possível remover o item." };
+  if (error) return { error: "Não foi possível excluir o item." };
 
   revalidateModule(studentId, "dieta");
   return { success: true };

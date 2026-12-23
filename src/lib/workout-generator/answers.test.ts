@@ -46,8 +46,8 @@ describe("generatorAnswersSchema", () => {
     expect(messages({ ...valid, experience: "um_dia" })).toContain("Escolha há quanto tempo você treina");
     expect(messages({ ...valid, goal: "voar" })).toContain("Escolha o seu objetivo");
     expect(messages({ ...valid, location: "lua" })).toContain("Escolha onde você treina");
-    expect(messages({ ...valid, limitations: ["pescoço"] })).toContain("Dor ou lesão: escolha entre joelho, ombro e coluna");
-    expect(messages({ ...valid, limitations: ["joelho", "joelho"] })).toContain("Dor ou lesão repetida");
+    expect(messages({ ...valid, limitations: ["pescoço"] })).toContain("Escolha as articulações entre joelho, ombro e coluna");
+    expect(messages({ ...valid, limitations: ["joelho", "joelho"] })).toContain("Cada articulação só pode ser marcada uma vez");
     expect(messages({ ...valid, limitations: ["joelho", "ombro", "coluna", "joelho"] }).length).toBeGreaterThan(0);
   });
 
@@ -91,7 +91,7 @@ describe("faixas de experiência", () => {
 });
 
 describe("toGeneratorInput", () => {
-  it("junta as respostas com os dados de Informações de Perfil", () => {
+  it("junta as respostas com os dados de Informações do perfil", () => {
     expect(toGeneratorInput({ ...valid, limitations: ["ombro"], seed: 4 }, body)).toEqual({
       ...body,
       trainedBefore: true,

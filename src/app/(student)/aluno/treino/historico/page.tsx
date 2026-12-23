@@ -34,7 +34,7 @@ export default async function AlunoTreinoHistoricoPage() {
   if (!protocols?.length) {
     return (
       <p className="py-12 text-center text-muted-foreground">
-        Nenhum protocolo de treino anterior ainda.
+        Ainda não há protocolos de treino anteriores.
       </p>
     );
   }

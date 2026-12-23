@@ -49,10 +49,10 @@ export async function generateTeamCode() {
 export async function requestToJoinTeam(rawCode: string) {
   const userId = await getLiveSessionUserId();
   const profile = await getProfile();
-  if (!userId || !profile) return { error: "Não autenticado." };
+  if (!userId || !profile) return { error: "Sua sessão expirou. Entre novamente." };
   if (profile.role === "student") return { error: "Você já faz parte de um time." };
   if (profile.role !== "standard") {
-    return { error: "Apenas contas de Uso Pessoal podem entrar no time de um profissional." };
+    return { error: "Apenas contas de uso pessoal podem entrar no time de um profissional." };
   }
 
   const code = rawCode.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
@@ -109,7 +109,7 @@ export async function requestToJoinTeam(rawCode: string) {
 
 export async function cancelJoinRequest(requestId: string) {
   const userId = await getLiveSessionUserId();
-  if (!userId) return { error: "Não autenticado." };
+  if (!userId) return { error: "Sua sessão expirou. Entre novamente." };
 
   const admin = createAdminClient();
   const { error } = await admin
@@ -140,7 +140,7 @@ export async function decideJoinRequest(
       return { error: "Escolha inválida." };
     }
     if (!modules.workout && !modules.diet) {
-      return { error: "Habilite pelo menos Prot. Treino ou Prot. Alimentar para o aluno" };
+      return { error: "Ative pelo menos o Treino ou a Dieta para o aluno." };
     }
   }
 
@@ -184,7 +184,7 @@ export async function decideJoinRequest(
   }
   if (result === "not_standard") {
     revalidatePath("/dashboard");
-    return { error: "Essa pessoa já não pode entrar no time (ela já está em outro time)." };
+    return { error: "Esta pessoa não pode entrar no seu time porque já faz parte de outro." };
   }
   if (result !== "approved") return { error: "Solicitação não encontrada." };
 
@@ -198,7 +198,7 @@ export async function decideJoinRequest(
 export async function leaveTeam() {
   const userId = await getLiveSessionUserId();
   const profile = await getProfile();
-  if (!userId || !profile) return { error: "Não autenticado." };
+  if (!userId || !profile) return { error: "Sua sessão expirou. Entre novamente." };
   if (profile.role !== "student") return { error: "Você não faz parte de nenhum time." };
 
   // Vínculo apagado e papel de volta a Usuário Padrão numa transação só (migração 0043).

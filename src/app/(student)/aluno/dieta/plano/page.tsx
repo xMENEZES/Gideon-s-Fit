@@ -13,7 +13,7 @@ export default async function AlunoDietaPlanoPage() {
   if (!student?.has_diet) {
     return (
       <p className="py-12 text-center text-muted-foreground">
-        Seu profissional não habilitou o protocolo alimentar para você.
+        Seu profissional não habilitou a dieta para você.
       </p>
     );
   }

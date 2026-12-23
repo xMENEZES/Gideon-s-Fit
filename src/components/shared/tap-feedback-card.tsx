@@ -25,7 +25,7 @@ function subscribe(onChange: () => void) {
   };
 }
 
-// "Vibrar ao tocar" (Configurações > Permissões): liga e desliga a vibração curta dos botões neste
+// "Vibrar ao tocar" (Configurações > Conta e segurança): liga e desliga a vibração curta dos botões neste
 // aparelho. A escolha fica só no aparelho (localStorage). Veja docs/dev/retorno-de-toque.md.
 export function TapFeedbackCard() {
   const supported = useSyncExternalStore(subscribe, () => canVibrate(navigator), () => true);
@@ -50,17 +50,17 @@ export function TapFeedbackCard() {
         {supported ? (
           <>
             <p className="text-sm text-muted-foreground">
-              {enabled ? "A vibração está ligada neste aparelho." : "A vibração está desligada neste aparelho."}
+              {enabled ? "A vibração está ativada neste aparelho." : "A vibração está desativada neste aparelho."}
             </p>
             <Button variant="outline" className="self-start" onClick={toggle}>
               <Vibrate />
-              {enabled ? "Desligar vibração" : "Ligar vibração"}
+              {enabled ? "Desativar vibração" : "Ativar vibração"}
             </Button>
           </>
         ) : (
           <p className="text-sm text-muted-foreground">
-            Este navegador não permite vibração (no iPhone, o Safari não oferece). Os botões continuam
-            mostrando o efeito visual ao serem tocados.
+            Este navegador não oferece vibração (o Safari do iPhone não tem esse recurso). O efeito visual
+            dos botões continua funcionando.
           </p>
         )}
       </CardContent>

@@ -71,7 +71,7 @@ export function AddExerciseDialog({
   async function onSubmit(values: ExerciseInput) {
     const choice = values.kind === "strength" ? catalogChoice : null;
     if (choice?.save && !choice.group) {
-      toast.error("Escolha o grupo muscular para guardar o nome no catálogo, ou desmarque a opção.");
+      toast.error("Selecione o grupo muscular para salvar o nome no catálogo ou desmarque a opção.");
       return;
     }
     const result = await createExercise(studentId, workoutDayId, values);

@@ -42,7 +42,7 @@ export default async function MinhaDietaEditarPage() {
 
       {!protocol ? (
         <p className="py-12 text-center text-muted-foreground">
-          Nenhum protocolo alimentar ativo. Inicie um para começar a montar o seu.
+          Nenhum protocolo alimentar ativo. Toque em &quot;Novo protocolo&quot; para começar.
         </p>
       ) : (
         <>

@@ -56,7 +56,7 @@ export function JoinRequestsList({ requests }: { requests: JoinRequestItem[] }) 
     <Card>
       <CardHeader>
         <CardTitle>Solicitações para entrar no time ({requests.length})</CardTitle>
-        <CardDescription>Aprove para a pessoa passar a ser sua aluna.</CardDescription>
+        <CardDescription>Ao aprovar, a pessoa passa a fazer parte dos seus alunos.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
         {requests.map((request) => (
@@ -92,8 +92,8 @@ export function JoinRequestsList({ requests }: { requests: JoinRequestItem[] }) 
           <DialogHeader>
             <DialogTitle>Aprovar {approving?.name || approving?.email}</DialogTitle>
             <DialogDescription>
-              Escolha as telas que a pessoa vai ver no seu time. Já vem marcado o que ela usa hoje; você pode mudar
-              depois na configuração do aluno.
+              Selecione as telas que esta pessoa poderá acessar no seu time. As que ela já usa vêm marcadas, e você
+              pode alterá-las depois nas configurações do aluno.
             </DialogDescription>
           </DialogHeader>
           <div className="flex flex-col gap-3">
@@ -103,14 +103,14 @@ export function JoinRequestsList({ requests }: { requests: JoinRequestItem[] }) 
                 checked={modules.workout}
                 onCheckedChange={(c) => setModules((m) => ({ ...m, workout: c === true }))}
               />
-              Prot. Treino
+              Treino
             </label>
             <label className="flex items-center gap-2 text-sm">
               <Checkbox checked={modules.diet} onCheckedChange={(c) => setModules((m) => ({ ...m, diet: c === true }))} />
-              Prot. Alimentar
+              Dieta
             </label>
             {noneChosen && (
-              <p className="text-xs text-destructive">Habilite pelo menos Prot. Treino ou Prot. Alimentar.</p>
+              <p className="text-xs text-destructive">Selecione pelo menos o Treino ou a Dieta.</p>
             )}
           </div>
           <DialogFooter>

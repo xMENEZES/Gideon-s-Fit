@@ -14,7 +14,7 @@ import {
 export async function deleteStudent(studentId: string) {
   const supabase = await createClient();
   const { data: { user } } = await supabase.auth.getUser();
-  if (!user) return { error: "Não autenticado." };
+  if (!user) return { error: "Sua sessão expirou. Entre novamente." };
 
   // RLS já restringe esta consulta ao aluno do próprio trainer logado —
   // se não pertencer a ele, a busca simplesmente não retorna nada.

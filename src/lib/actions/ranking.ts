@@ -9,7 +9,7 @@ import { getProfile, getSessionUserId } from "@/lib/auth/session";
 export async function setTeamRanking(enabled: boolean) {
   const userId = await getSessionUserId();
   const profile = await getProfile();
-  if (!userId || !profile) return { error: "Não autenticado." };
+  if (!userId || !profile) return { error: "Sua sessão expirou. Entre novamente." };
   if (profile.role !== "trainer") return { error: "Apenas profissionais configuram o ranking do time." };
 
   const supabase = await createClient();
@@ -29,7 +29,7 @@ export async function setTeamRanking(enabled: boolean) {
 // O aluno do time aceita ou deixa de participar do ranking (só ele altera a própria participação).
 export async function setRankingParticipation(join: boolean) {
   const userId = await getSessionUserId();
-  if (!userId) return { error: "Não autenticado." };
+  if (!userId) return { error: "Sua sessão expirou. Entre novamente." };
 
   const supabase = await createClient();
   const { data, error } = await supabase.rpc("set_ranking_participation", { p_join: join });
@@ -37,7 +37,7 @@ export async function setRankingParticipation(join: boolean) {
   if (!data) {
     return {
       error: join
-        ? "O ranking do seu time não está ligado."
+        ? "O ranking do seu time não está ativado."
         : "Você não faz parte de um time.",
     };
   }

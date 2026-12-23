@@ -29,7 +29,7 @@ function validateEndDate(endDate: string) {
   const today = todayBR();
   if (!isIsoDate(endDate)) return "Informe a data de término.";
   if (endDate < today) return "A data de término não pode ser anterior a hoje.";
-  if (endDate > addDays(today, 3 * 365)) return "A data de término está muito distante.";
+  if (endDate > addDays(today, 3 * 365)) return "A data de término pode ser de, no máximo, 3 anos a partir de hoje.";
   return null;
 }
 

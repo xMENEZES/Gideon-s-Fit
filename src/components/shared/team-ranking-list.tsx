@@ -6,7 +6,7 @@ import { participantsLabel } from "@/lib/ranking";
 import { RankingList } from "@/components/shared/ranking-list";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 
-const RULES = "1 ponto por dia de treino completo e 1 ponto por dia de alimentação completa, no mês atual.";
+const RULES = "1 ponto por dia de treino completo e 1 ponto por dia de dieta completa, no mês atual.";
 
 // Classificação do mês na visão do profissional: só quem aceitou participar aparece, como para os
 // alunos. Não aparece com o ranking desligado nem sem nenhum participante (o cartão de cima já avisa).
@@ -24,11 +24,11 @@ export async function TeamRankingList() {
     <Card>
       <CardHeader>
         <CardTitle>Classificação de {month.toLowerCase()}</CardTitle>
-        <CardDescription>{participantsLabel(ranking.participants)}. Zera no dia 1 de cada mês.</CardDescription>
+        <CardDescription>{participantsLabel(ranking.participants)}. A pontuação é zerada no dia 1 de cada mês.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         <RankingList rows={ranking.rows} />
-        <p className="text-xs text-muted-foreground">Pontuação: {RULES} Empate divide a posição.</p>
+        <p className="text-xs text-muted-foreground">Pontuação: {RULES} Empates dividem a mesma posição.</p>
         {hidden > 0 && (
           <p className="text-xs text-muted-foreground">
             {hidden === 1

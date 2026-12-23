@@ -18,7 +18,7 @@ export default async function AlunoTreinoPage() {
   if (!student?.has_workout) {
     return (
       <p className="py-12 text-center text-muted-foreground">
-        Seu profissional não habilitou o módulo de treino para você.
+        Seu profissional não habilitou o treino para você.
       </p>
     );
   }

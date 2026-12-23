@@ -6,7 +6,7 @@ Botão **Importar planilha** no cabeçalho do treino (o mesmo do "Novo protocolo
 
 **Sem IA**, por decisão do dono do produto: a leitura é por regras, é gratuita, instantânea, sempre igual para o mesmo arquivo e os dados de saúde não saem do sistema. Por isso a Política de Privacidade não muda.
 
-Quem usa: o profissional (treino do aluno e "Meu plano") e o Uso Pessoal ("Editar plano"). Aluno de time não vê o botão (quem monta o plano dele é o profissional). A dieta entra numa segunda etapa.
+Quem usa: o profissional (treino do aluno e "Meu plano") e o Uso pessoal ("Editar plano"). Aluno de time não vê o botão (quem monta o plano dele é o profissional). A dieta entra numa segunda etapa.
 
 ## O modelo de planilha
 
@@ -32,7 +32,7 @@ Quem usa: o profissional (treino do aluno e "Meu plano") e o Uso Pessoal ("Edita
 - **Conversões:** "3x12" numa coluna só vira 3 séries de 12; "4 séries" vira 4; vírgula decimal ("12,5"); descanso em "90", "90s", "1:30", "1'30", "2 min".
 - **Repetições que o Excel virou data** (planilha própria, fora do modelo) geram aviso para corrigir.
 - A conferência de cada exercício é a **mesma do formulário** (`exerciseSchema`), na revisão e de novo no servidor; o banco confere outra vez.
-- Nomes parecidos com o catálogo (erro de digitação, acento, plural) ganham o botão "Usar ... do catálogo".
+- Nomes parecidos com o catálogo (erro de digitação, acento, plural) ganham o botão "Usar "..." (do catálogo)".
 
 ## Segurança
 
@@ -40,7 +40,7 @@ Quem usa: o profissional (treino do aluno e "Meu plano") e o Uso Pessoal ("Edita
 - `.xlsx`: o tamanho descompactado declarado no zip é conferido antes de abrir (máximo 20 MB), contra "bomba de zip". Leitura limitada a 2.100 linhas e 40 colunas.
 - Fórmulas não são executadas: só o valor já calculado que o Excel guardou é lido.
 - O arquivo é lido em memória e descartado; nada é guardado.
-- A gravação é a função `import_workout_protocol` (migração `0044`), com as permissões de quem chama (RLS), as cotas e a trava da data de início valendo: só quem monta o plano (o profissional nos alunos dele e no plano próprio; o Uso Pessoal no plano próprio). Tudo numa transação.
+- A gravação é a função `import_workout_protocol` (migração `0044`), com as permissões de quem chama (RLS), as cotas e a trava da data de início valendo: só quem monta o plano (o profissional nos alunos dele e no plano próprio; o Uso pessoal no plano próprio). Tudo numa transação.
 - Biblioteca de leitura: SheetJS 0.20.3, instalada do endereço oficial (`cdn.sheetjs.com`): a versão do registro do npm está parada na 0.18.5. Para atualizar, troque a URL no `package.json` (o Dependabot não acompanha).
 
 ## Onde está
@@ -49,4 +49,4 @@ Quem usa: o profissional (treino do aluno e "Meu plano") e o Uso Pessoal ("Edita
 
 ## Tipo do treino fora da importação
 
-A mesma etiqueta (`category`, migração `0044`) aparece no formulário de exercício ("Tipo do treino (opcional)", com sugestões e qualquer outro texto) e no cartão. As funções que copiam exercícios (novo protocolo duplicando o atual, aplicar e salvar modelo) levam o tipo junto. Treinos antigos e o gerador de treino ficam sem tipo (o cartão do cardio continua mostrando "Cardio").
+A mesma etiqueta (`category`, migração `0044`) aparece no formulário de exercício ("Tipo de exercício (opcional)", com sugestões e qualquer outro texto) e no cartão. As funções que copiam exercícios (novo protocolo duplicando o atual, aplicar e salvar modelo) levam o tipo junto. Treinos antigos e o gerador de treino ficam sem tipo (o cartão do cardio continua mostrando "Cardio").

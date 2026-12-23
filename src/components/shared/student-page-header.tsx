@@ -12,8 +12,8 @@ export async function StudentPageHeader({ studentId }: { studentId: string }) {
   if (!student) notFound();
 
   const tabs = [
-    student.has_workout && { href: "/treino", label: "Prot. Treino" },
-    student.has_diet && { href: "/dieta", label: "Prot. Alimentar" },
+    student.has_workout && { href: "/treino", label: "Treino" },
+    student.has_diet && { href: "/dieta", label: "Dieta" },
     { href: "/status", label: "Status" },
     { href: "/dados", label: "Dados" },
   ].filter((tab): tab is { href: string; label: string } => Boolean(tab));

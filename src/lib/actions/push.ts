@@ -21,7 +21,7 @@ const subscriptionSchema = z.object({
 // mesmo aparelho, a inscrição passa para quem chamou.
 export async function savePushSubscription(input: { endpoint: string; p256dh: string; auth: string }) {
   const userId = await getSessionUserId();
-  if (!userId) return { error: "Não autenticado." };
+  if (!userId) return { error: "Sua sessão expirou. Entre novamente." };
 
   const parsed = subscriptionSchema.safeParse(input);
   if (!parsed.success) return { error: parsed.error.issues[0]?.message ?? "Dados inválidos." };
@@ -41,8 +41,8 @@ export async function savePushSubscription(input: { endpoint: string; p256dh: st
 // Tira este aparelho da lista da pessoa (as regras de acesso só deixam apagar o dela).
 export async function removePushSubscription(endpoint: string) {
   const userId = await getSessionUserId();
-  if (!userId) return { error: "Não autenticado." };
-  if (typeof endpoint !== "string" || !endpoint.startsWith("https://")) return { error: "Endereço inválido." };
+  if (!userId) return { error: "Sua sessão expirou. Entre novamente." };
+  if (typeof endpoint !== "string" || !endpoint.startsWith("https://")) return { error: "Não foi possível identificar este aparelho. Tente novamente." };
 
   const supabase = await createClient();
   const { error } = await supabase

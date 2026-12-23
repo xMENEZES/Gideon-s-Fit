@@ -2,7 +2,7 @@ import Link from "next/link";
 import { BrandMark } from "@/components/shared/brand-mark";
 
 export const metadata = {
-  title: "Termos de Uso — Gideon's Fit",
+  title: "Termos de Uso | Gideon's Fit",
 };
 
 const CONTACT_EMAIL = "gabrielprojects97@gmail.com";
@@ -31,7 +31,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
       <ul className="list-disc space-y-1 pl-5">
         <li>
           Você pode entrar com sua conta Google, com e-mail e senha ou com uma chave de acesso (digital, rosto ou
-          PIN do aparelho) criada em Configurações &gt; Permissões. As informações da conta devem ser verdadeiras e
+          PIN do aparelho) criada em Configurações &gt; Conta e segurança. As informações da conta devem ser verdadeiras e
           mantidas atualizadas.
         </li>
         <li>
@@ -41,7 +41,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
         </li>
         <li>
           O serviço não é destinado a menores de 18 anos sem a supervisão de um responsável legal. Os dados de saúde
-          (Configurações &gt; Informações de Perfil) e a geração de treino pelo aplicativo são exclusivos para maiores de 18 anos.
+          (Configurações &gt; Informações do perfil) e a geração de treino pelo aplicativo são exclusivos para maiores de 18 anos.
         </li>
         <li>Cada pessoa deve ter a sua própria conta; não compartilhe o acesso.</li>
       </ul>
@@ -52,15 +52,15 @@ const sections: { title: string; body: React.ReactNode }[] = [
     body: (
       <ul className="list-disc space-y-1 pl-5">
         <li>
-          <strong>Uso Pessoal:</strong> monta e acompanha o próprio plano de treino e de alimentação.
+          <strong>Uso pessoal:</strong> monta e acompanha o próprio plano de treino e de alimentação.
         </li>
         <li>
-          <strong>Uso Profissional:</strong> monta protocolos para os alunos do seu time e, se quiser, para si mesmo.
+          <strong>Uso profissional:</strong> monta protocolos para os alunos do seu time e, se quiser, para si mesmo.
         </li>
         <li>
           <strong>Aluno de um time:</strong> segue os protocolos montados pelo profissional. Ao entrar num time (pelo
           código e com a aprovação do profissional), você autoriza o profissional a ver o seu plano, os seus registros
-          de treino e alimentação e, se informados, os seus dados de Informações de Perfil, somente para acompanhar você. Você
+          de treino e alimentação e, se informados, os seus dados de Informações do perfil, somente para acompanhar você. Você
           pode sair do time a qualquer momento.
         </li>
       </ul>
@@ -96,7 +96,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
         <ul className="mt-1 list-disc space-y-1 pl-5">
           <li>usar o serviço para fins ilegais ou para prejudicar outras pessoas;</li>
           <li>inserir conteúdo ofensivo, discriminatório, falso ou que viole direitos de terceiros;</li>
-          <li>tentar acessar contas, dados ou partes do sistema sem autorização, ou contornar as proteções;</li>
+          <li>tentar acessar contas, dados ou partes do Gideon&apos;s Fit sem autorização, ou contornar as proteções;</li>
           <li>sobrecarregar o serviço de propósito, inclusive com acessos automatizados;</li>
           <li>copiar, revender ou explorar o serviço comercialmente sem autorização.</li>
         </ul>
@@ -145,7 +145,7 @@ const sections: { title: string; body: React.ReactNode }[] = [
     title: "10. Encerramento da conta",
     body: (
       <p>
-        Você pode excluir sua conta a qualquer momento em Configurações &gt; Permissões (veja também{" "}
+        Você pode excluir sua conta a qualquer momento em Configurações &gt; Conta e segurança (veja também{" "}
         <Link className={link} href="/excluir-conta">
           como excluir sua conta
         </Link>

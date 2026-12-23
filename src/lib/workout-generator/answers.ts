@@ -2,7 +2,7 @@
 // relógio), para valer igual na tela, no servidor e nos testes.
 //
 // As respostas NÃO são guardadas em tabela: só o treino gerado fica gravado. A data de nascimento,
-// a altura e o peso vêm de Informações de Perfil (lidos pelo servidor), nunca do que o celular envia.
+// a altura e o peso vêm de Informações do perfil (lidos pelo servidor), nunca do que o celular envia.
 
 import { z } from "zod";
 import { addDays } from "@/lib/dates";
@@ -35,15 +35,15 @@ export const generatorAnswersSchema = z.object({
   goal: z.enum(GOALS, "Escolha o seu objetivo"),
   location: z.enum(LOCATIONS, "Escolha onde você treina"),
   limitations: z
-    .array(z.enum(JOINTS, "Dor ou lesão: escolha entre joelho, ombro e coluna"), "Dor ou lesão: escolha entre joelho, ombro e coluna")
+    .array(z.enum(JOINTS, "Escolha as articulações entre joelho, ombro e coluna"), "Escolha as articulações entre joelho, ombro e coluna")
     .max(JOINTS.length)
-    .refine((list) => new Set(list).size === list.length, "Dor ou lesão repetida"),
+    .refine((list) => new Set(list).size === list.length, "Cada articulação só pode ser marcada uma vez"),
   // Muda a escolha entre exercícios equivalentes ("gerar outra variação").
   seed: z.number().int().min(0).max(MAX_SEED),
 });
 export type GeneratorAnswers = z.infer<typeof generatorAnswersSchema>;
 
-// Dados de Informações de Perfil que o gerador usa.
+// Dados de Informações do perfil que o gerador usa.
 export type BodyForGenerator = { birthDate: string; heightCm: number; weightKg: number };
 
 export function toGeneratorInput(answers: GeneratorAnswers, body: BodyForGenerator): GeneratorInput {

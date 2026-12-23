@@ -32,12 +32,12 @@ export async function TeamRankingCard() {
       <CardHeader>
         <CardTitle className="flex flex-wrap items-center gap-2">
           Ranking do time
-          <Badge variant={enabled ? "default" : "secondary"}>{enabled ? "Ligado" : "Desligado"}</Badge>
+          <Badge variant={enabled ? "default" : "secondary"}>{enabled ? "Ativo" : "Inativo"}</Badge>
         </CardTitle>
         <CardDescription>
-          Ranking mensal entre os seus alunos: 1 ponto por dia de treino completo e 1 por dia de alimentação
-          completa. Cada aluno decide se participa, e quem não participa não vê o ranking. Quem participa
-          aparece para os outros só com o apelido (ou primeiro nome) e os pontos do mês.
+          Ranking mensal entre os seus alunos, com 1 ponto por dia de treino completo e 1 por dia de dieta
+          completa. A participação é opcional. Quem não participa não vê o ranking, e quem participa aparece
+          apenas com o apelido (ou primeiro nome) e a pontuação do mês.
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">

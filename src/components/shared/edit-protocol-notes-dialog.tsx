@@ -72,10 +72,13 @@ export function EditProtocolNotesDialog({
         </DialogHeader>
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
-            <Label htmlFor="notes">
-              Resumo técnico, conduta do período, recomendações essenciais...
-            </Label>
-            <Textarea id="notes" rows={8} {...register("notes")} />
+            <Label htmlFor="notes">Observações</Label>
+            <Textarea
+              id="notes"
+              rows={8}
+              placeholder="Resumo técnico, orientações do período e principais recomendações"
+              {...register("notes")}
+            />
           </div>
           <DialogFooter>
             <Button type="submit" disabled={isSubmitting}>

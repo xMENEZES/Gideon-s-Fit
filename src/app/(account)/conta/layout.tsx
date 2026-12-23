@@ -7,15 +7,16 @@ import { SectionTabs } from "@/components/shared/section-tabs";
 
 const ROLE_LABEL: Record<string, string> = {
   admin: "Administrador",
-  trainer: "Uso Profissional",
+  trainer: "Uso profissional",
   student: "Aluno de um time",
-  standard: "Uso Pessoal",
+  standard: "Uso pessoal",
 };
 
-// Configurações (ícone de engrenagem; antes "Perfil" e "Minha conta"): "Informações de Perfil" (data
-// de nascimento, altura e peso), "Opções de Uso" (telas de Treino e/ou Dieta) e "Permissões" (aviso de
-// descanso, chaves de acesso, aparelhos conectados e exclusão). O administrador não treina, então só
-// tem "Permissões". Os endereços continuam /conta/dados, /conta/configuracoes e /conta/informacoes.
+// Configurações (ícone de engrenagem; antes "Perfil" e "Minha conta"): "Informações do perfil" (data
+// de nascimento, altura e peso), "Opções de uso" (telas de Treino e/ou Dieta) e "Conta e segurança" (antes
+// "Conta e segurança": aviso de descanso, chaves de acesso, aparelhos conectados e exclusão). O administrador não
+// treina, então só tem "Conta e segurança". Os endereços continuam /conta/dados, /conta/configuracoes e
+// /conta/informacoes.
 export default async function ProfileLayout({ children }: { children: React.ReactNode }) {
   const profile = await getProfile();
   const userId = await getSessionUserId();
@@ -30,9 +31,9 @@ export default async function ProfileLayout({ children }: { children: React.Reac
   const email = account?.email ?? "";
 
   const tabs = [
-    role !== "admin" && { href: "/dados", label: "Informações de Perfil", shortLabel: "Perfil" },
-    role !== "admin" && { href: "/configuracoes", label: "Opções de Uso" },
-    { href: "/informacoes", label: "Permissões" },
+    role !== "admin" && { href: "/dados", label: "Informações do perfil", shortLabel: "Perfil" },
+    role !== "admin" && { href: "/configuracoes", label: "Opções de uso" },
+    { href: "/informacoes", label: "Conta e segurança", shortLabel: "Conta" },
   ].filter((tab): tab is { href: string; label: string; shortLabel?: string } => Boolean(tab));
 
   return (

@@ -15,17 +15,17 @@ const OPTIONS: {
 }[] = [
   {
     value: "trainer",
-    title: "Uso Profissional",
+    title: "Uso profissional",
     description:
-      "Personal trainer ou nutricionista. Monte protocolos de treino e/ou alimentação e acompanhe os alunos do seu time.",
+      "Para personal trainers e nutricionistas. Monte protocolos de treino e/ou alimentação e acompanhe os alunos do seu time.",
     icon: Dumbbell,
   },
   {
     value: "standard",
-    title: "Uso Pessoal",
+    title: "Uso pessoal",
     description:
-      "Treina por conta própria. Monte seus protocolos de treino e/ou alimentação, gere um treino usando o app ou entre no time de um profissional.",
-    note: "Por segurança, o app não gera dieta. Se você já tem uma (de um nutricionista, por exemplo), pode cadastrá-la.",
+      "Para quem treina por conta própria. Monte seus protocolos de treino e/ou alimentação, gere um treino com o Gideon's ou entre no time de um profissional.",
+    note: "Por segurança, o Gideon's não gera dietas. Se você já tem uma (de um nutricionista, por exemplo), pode cadastrá-la.",
     icon: User,
   },
 ];

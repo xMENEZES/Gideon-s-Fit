@@ -75,7 +75,7 @@ export default function EsqueciSenhaPage() {
     <Card>
       <CardHeader>
         <CardTitle>Esqueci minha senha</CardTitle>
-        <CardDescription>Informe seu e-mail para receber o link de redefinição</CardDescription>
+        <CardDescription>Informe seu e-mail para receber o link de redefinição.</CardDescription>
       </CardHeader>
       <form onSubmit={handleSubmit(onSubmit)}>
         <CardContent className="flex flex-col gap-4">
@@ -85,7 +85,7 @@ export default function EsqueciSenhaPage() {
             </Alert>
           )}
           <div className="flex flex-col gap-2">
-            <Label htmlFor="email">Email</Label>
+            <Label htmlFor="email">E-mail</Label>
             <Input id="email" type="email" autoComplete="email" {...register("email")} />
             {errors.email && <p className="text-sm text-destructive">{errors.email.message}</p>}
           </div>

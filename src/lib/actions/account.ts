@@ -18,7 +18,7 @@ export async function deleteMyAccount(confirmEmail: string) {
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user?.email) return { error: "Não autenticado." };
+  if (!user?.email) return { error: "Sua sessão expirou. Entre novamente." };
 
   const { data: claimsData } = await supabase.auth.getClaims(undefined, { jwks: SUPABASE_JWKS });
   if (!isRecentLogin(claimsData?.claims, Date.now()) || claimsData?.claims?.sub !== user.id) {
@@ -37,7 +37,7 @@ export async function deleteMyAccount(confirmEmail: string) {
     .maybeSingle();
   if (!profile) return { error: "Conta não encontrada." };
   if (profile.role === "admin") {
-    return { error: "A conta de administrador não pode ser excluída por aqui." };
+    return { error: "A conta de administrador não pode ser excluída nesta tela." };
   }
 
   if (profile.role === "trainer") {

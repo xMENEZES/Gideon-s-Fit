@@ -137,7 +137,7 @@ export function ExerciseFormFields({
         </>
       )}
       <div className="flex flex-col gap-2">
-        <Label htmlFor="category">Tipo do treino (opcional)</Label>
+        <Label htmlFor="category">Tipo de exercício (opcional)</Label>
         <Input
           id="category"
           list={CATEGORY_DATALIST_ID}

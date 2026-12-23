@@ -39,11 +39,11 @@ export function JoinTeamForm({ pending }: { pending: PendingJoin[] }) {
     <div className="flex flex-col gap-4">
       <Card>
         <CardHeader>
-          <CardTitle>Entrar no Time</CardTitle>
+          <CardTitle>Entrar em um time</CardTitle>
           <CardDescription>
-            Digite o código que o seu profissional te enviou. Ele precisa aprovar a solicitação
-            para você entrar no time. Depois disso, ele passa a montar os seus protocolos de treino e
-            alimentar, e o seu plano próprio fica guardado e oculto.
+            Digite o código enviado pelo seu profissional. Após a aprovação, você entra no time e ele
+            passa a montar seus protocolos de treino e alimentar. Seu plano atual fica salvo, mas
+            oculto.
           </CardDescription>
         </CardHeader>
         <CardContent>

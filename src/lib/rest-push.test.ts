@@ -54,7 +54,7 @@ describe("canPush", () => {
 describe("pushPayload", () => {
   it("usa o nome do exercício quando há", () => {
     expect(pushPayload("Supino reto")).toEqual({
-      title: "Descanso terminou",
+      title: "Fim do descanso",
       body: "Hora da próxima série: Supino reto.",
       url: "/",
       tag: "rest-timer",

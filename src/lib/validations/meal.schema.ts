@@ -9,7 +9,7 @@ export type MealInput = z.infer<typeof mealSchema>;
 export const mealOptionSchema = z.object({
   label: z
     .string()
-    .min(1, "Dê um rótulo para a opção (ex: Opção 2 líquida)")
+    .min(1, "Dê um rótulo para a opção (ex.: Opção 2 líquida)")
     .max(80, "No máximo 80 caracteres"),
 });
 export type MealOptionInput = z.infer<typeof mealOptionSchema>;
