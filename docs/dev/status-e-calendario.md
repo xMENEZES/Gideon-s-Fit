@@ -12,7 +12,8 @@ A aba **Status** mostra como a pessoa está cumprindo o protocolo: um calendári
 - **Treino completo** é o `workout_done` do resultado diário (`daily_scores`), a mesma regra das sequências e dos selos: todos os exercícios de um dia do protocolo registrados na data. Já o "dia treinado" do detalhe conta **qualquer registro** na data.
 - **Alimentação só conta dias encerrados.** O dia de hoje aparece como "Em andamento" e só entra nos totais e no aproveitamento quando termina.
 - **Dia de descanso** é marcado pela própria pessoa, no cartão do dia (tabela `rest_days`, migração `0030`). Um gatilho recusa marcar um dia que já tem exercício registrado. A pessoa grava; o profissional só lê. **Descanso não segura a sequência** (decisão do dono).
-- **Seleção:** um toque num dia mostra o dia; um segundo toque em outro dia forma um período (totais e só as ocorrências "Não fez", com motivo). A seleção é instantânea no cliente. Os atalhos "Protocolo atual" e "Últimos 7, 14 e 30 dias" são resolvidos no servidor.
+- **Seleção:** um toque num dia mostra o dia; um segundo toque em outro dia forma um período (totais e só as ocorrências "Não fez", com motivo). A seleção é instantânea no cliente. Os atalhos "Todo o histórico", "Protocolo atual" e "Últimos 7, 14 e 30 dias" são resolvidos no servidor.
+- **Todo o histórico (padrão):** sem parâmetros na URL, o calendário vai do início do primeiro protocolo até hoje (limite de 400 dias), e cada dia é avaliado pelo protocolo que valia nele (`buildWorkoutHistoryStatus` / `buildMealHistoryStatus` em `src/lib/status.ts`). Assim, um protocolo novo não esconde o que foi feito antes dele. "Protocolo atual" (`?ver=atual`) e os botões de cada protocolo (`?treino=` / `?alimentar=`) mostram um protocolo só; o texto abaixo do calendário cita o protocolo atual.
 
 ## Resumo nos cards do profissional
 

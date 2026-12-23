@@ -3,8 +3,10 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import { addDays, isIsoDate, todayBR } from "@/lib/dates";
 import {
+  buildMealHistoryStatus,
   buildMealRangeStatus,
   buildMealStatus,
+  buildWorkoutHistoryStatus,
   buildWorkoutRangeStatus,
   buildWorkoutStatus,
   clampRange,
@@ -19,7 +21,8 @@ import { StatusExplorer, type DietPanel, type WorkoutPanel } from "@/components/
 import { cn } from "@/lib/utils";
 import { loadOffRanges } from "@/lib/module-off";
 
-export type StatusSearchParams = { treino?: string; alimentar?: string; de?: string; ate?: string };
+// Sem parâmetros: todo o histórico. `ver=atual` (ou `treino`/`alimentar`): um protocolo. `de`/`ate`: atalhos.
+export type StatusSearchParams = { treino?: string; alimentar?: string; de?: string; ate?: string; ver?: string };
 
 function periodLabel(period: ProtocolPeriod) {
   return `${formatShort(period.start_date)} a ${formatShort(period.end_date)}`;
@@ -137,17 +140,26 @@ export async function StatusReport({
       ? clampRange(searchParams.de, searchParams.ate, today)
       : null;
 
-  const workout = !customRange && showWorkout ? pick(workoutPeriods, searchParams.treino) : null;
-  const diet = !customRange && showDiet ? pick(dietPeriods, searchParams.alimentar) : null;
+  // Um protocolo só quando pedido (atalho "Protocolo atual" ou botão de um protocolo). O padrão é todo o
+  // histórico: um protocolo novo não esconde os dias feitos antes dele.
+  const protocolMode =
+    !customRange && (searchParams.ver === "atual" || !!searchParams.treino || !!searchParams.alimentar);
+  const historyMode = !customRange && !protocolMode;
+  const allDays = !!customRange || historyMode;
+
+  const workout = protocolMode && showWorkout ? pick(workoutPeriods, searchParams.treino) : null;
+  const diet = protocolMode && showDiet ? pick(dietPeriods, searchParams.alimentar) : null;
+  const activeWorkout = workoutPeriods.find((period) => period.is_active) ?? null;
+  const activeDiet = dietPeriods.find((period) => period.is_active) ?? null;
 
   const workoutIds =
-    customRange && showWorkout
+    allDays && showWorkout
       ? workoutPeriods.map((period) => period.id)
       : workout
         ? [workout.id]
         : [];
   const dietIds =
-    customRange && showDiet ? dietPeriods.map((period) => period.id) : diet ? [diet.id] : [];
+    allDays && showDiet ? dietPeriods.map((period) => period.id) : diet ? [diet.id] : [];
 
   // Resultado diário (dia de treino completo, calculado pelo banco) e dias de descanso marcados:
   // os mais recentes primeiro, que são os que o calendário mostra. Só interessam ao treino.
@@ -177,17 +189,26 @@ export async function StatusReport({
 
   const workoutStatus = customRange
     ? buildWorkoutRangeStatus(workoutPeriods, workoutEntries, customRange.from, customRange.to, off.workout)
-    : workout
-      ? buildWorkoutStatus(workout, today, workoutEntries.get(workout.id) ?? [], off.workout)
-      : null;
+    : historyMode
+      ? showWorkout
+        ? buildWorkoutHistoryStatus(workoutPeriods, workoutEntries, today, off.workout)
+        : null
+      : workout
+        ? buildWorkoutStatus(workout, today, workoutEntries.get(workout.id) ?? [], off.workout)
+        : null;
   const mealStatus = customRange
     ? buildMealRangeStatus(dietPeriods, mealRows, customRange.from, customRange.to, today, off.diet)
-    : diet
-      ? buildMealStatus(diet, today, mealRows.get(diet.id) ?? [], off.diet)
-      : null;
+    : historyMode
+      ? showDiet
+        ? buildMealHistoryStatus(dietPeriods, mealRows, today, off.diet)
+        : null
+      : diet
+        ? buildMealStatus(diet, today, mealRows.get(diet.id) ?? [], off.diet)
+        : null;
 
   const presets: PeriodPreset[] = [
-    { label: "Protocolo atual", href: basePath, active: !customRange },
+    { label: "Todo o histórico", href: basePath, active: historyMode },
+    { label: "Protocolo atual", href: `${basePath}?ver=atual`, active: protocolMode },
     ...[7, 14, 30].map((days) => {
       const from = addDays(today, -(days - 1));
       return {
@@ -200,6 +221,13 @@ export async function StatusReport({
   const rangeDescription = customRange
     ? `De ${formatDate(customRange.from)} até ${formatDate(customRange.to)}`
     : null;
+  // Todo o histórico: o texto fala do protocolo atual (o calendário mostra os anteriores também).
+  const historyDescription = (active: ProtocolPeriod | null, count: number, kind: "de treino" | "alimentar") =>
+    active
+      ? `Protocolo atual de ${formatDate(active.start_date)} até ${formatDate(active.end_date)}`
+      : count > 0
+        ? `Nenhum protocolo ${kind} ativo. O calendário mostra os anteriores.`
+        : `Nenhum protocolo ${kind} cadastrado.`;
 
   const hrefFor = (kind: "treino" | "alimentar") => (id: string) => {
     const params = new URLSearchParams();
@@ -217,11 +245,13 @@ export async function StatusReport({
     ? {
         description:
           rangeDescription ??
-          (workout
-            ? `Período de ${formatDate(workout.start_date)} até ${formatDate(workout.end_date)}`
-            : "Nenhum protocolo de treino cadastrado."),
+          (historyMode
+            ? historyDescription(activeWorkout, workoutPeriods.length, "de treino")
+            : workout
+              ? `Período de ${formatDate(workout.start_date)} até ${formatDate(workout.end_date)}`
+              : "Nenhum protocolo de treino cadastrado."),
         data:
-          workoutStatus && (customRange ? workoutPeriods.length > 0 : !!workout)
+          workoutStatus && (allDays ? workoutPeriods.length > 0 : !!workout)
             ? {
                 range: workoutStatus.range,
                 entries: Object.fromEntries(workoutStatus.entriesByDate),
@@ -230,11 +260,11 @@ export async function StatusReport({
               }
             : null,
         chips:
-          !customRange && workout && workoutPeriods.length > 1 ? (
-            <PeriodChips periods={workoutPeriods} selectedId={workout.id} hrefFor={hrefFor("treino")} />
+          !customRange && workoutPeriods.length > 1 ? (
+            <PeriodChips periods={workoutPeriods} selectedId={workout?.id ?? ""} hrefFor={hrefFor("treino")} />
           ) : null,
         note: workoutStatus ? (
-          <PeriodNote period={workout} partial={workoutStatus.partial} today={today} />
+          <PeriodNote period={historyMode ? activeWorkout : workout} partial={workoutStatus.partial} today={today} />
         ) : null,
         off: off.workout,
       }
@@ -244,18 +274,22 @@ export async function StatusReport({
     ? {
         description:
           rangeDescription ??
-          (diet
-            ? `Período de ${formatDate(diet.start_date)} até ${formatDate(diet.end_date)}`
-            : "Nenhum protocolo alimentar cadastrado."),
+          (historyMode
+            ? historyDescription(activeDiet, dietPeriods.length, "alimentar")
+            : diet
+              ? `Período de ${formatDate(diet.start_date)} até ${formatDate(diet.end_date)}`
+              : "Nenhum protocolo alimentar cadastrado."),
         data:
-          mealStatus && (customRange ? dietPeriods.length > 0 : !!diet)
+          mealStatus && (allDays ? dietPeriods.length > 0 : !!diet)
             ? { days: mealStatus.days, mealsPerDay: mealStatus.mealsPerDay }
             : null,
         chips:
-          !customRange && diet && dietPeriods.length > 1 ? (
-            <PeriodChips periods={dietPeriods} selectedId={diet.id} hrefFor={hrefFor("alimentar")} />
+          !customRange && dietPeriods.length > 1 ? (
+            <PeriodChips periods={dietPeriods} selectedId={diet?.id ?? ""} hrefFor={hrefFor("alimentar")} />
           ) : null,
-        note: mealStatus ? <PeriodNote period={diet} partial={mealStatus.partial} today={today} /> : null,
+        note: mealStatus ? (
+          <PeriodNote period={historyMode ? activeDiet : diet} partial={mealStatus.partial} today={today} />
+        ) : null,
         off: off.diet,
       }
     : null;
@@ -268,7 +302,7 @@ export async function StatusReport({
 
       <StatusExplorer
         // A seleção recomeça quando o período (atalho ou protocolo) muda.
-        key={customRange ? `${customRange.from}|${customRange.to}` : `${workout?.id}|${diet?.id}`}
+        key={customRange ? `${customRange.from}|${customRange.to}` : historyMode ? "historico" : `${workout?.id}|${diet?.id}`}
         today={today}
         studentId={studentId}
         canMarkRest={canMarkRest}

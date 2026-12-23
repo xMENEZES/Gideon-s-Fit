@@ -35,7 +35,7 @@ Legenda: **A** = dá para automatizar ou checar no preview local; **C** = só no
 - [ ] **A** Configurações > Opções de uso: Uso pessoal liga e desliga Treino/Dieta (pelo menos uma), "Opções de uso salvas", o menu e o Status seguem a escolha (a parte de uma tela desligada só continua no Status se já houver histórico dela) e, ao religar, o treino/dieta montados continuam lá; acessar `/meu-plano/treino` com o Treino desligado leva à dieta. Aluno de time vê as telas "Ligada/Desligada" sem poder mudar, com o aviso do profissional. Administrador não tem Configurações.
 
 ## Uso pessoal
-- [ ] **A** Abas Treino, Alimentar, Status e Time (Treino e Alimentar conforme a escolha de telas); a barra de baixo some ao rolar para baixo e volta ao rolar para cima.
+- [ ] **A** Abas Treino, Dieta, Status e Time (Treino e Dieta conforme a escolha de telas); a barra de baixo some ao rolar para baixo e volta ao rolar para cima.
 - [ ] **A** Registrar carga: valor simples, conjugado com o botão "+", séries preenchidas e em branco.
 - [ ] **A** Editar e apagar registro: o balão "X kg atual" tem o lápis dentro, à direita; tocar no valor abre o histórico (só o gráfico) e tocar no lápis abre "Editar registro de dd/mm" com os valores do registro mais recente (carga com vírgula, conjugado, séries e equipamento); "Salvar alterações" atualiza o balão e o gráfico; "Excluir registro" pede confirmação e apaga (o balão volta ao registro anterior; apagar o único registro do dia desfaz o dia treinado no Status). O profissional e os históricos de protocolos antigos mostram o balão sem lápis. Cabe em 360 px nos dois temas.
 - [ ] **A** Exercício atual: no treino do dia o primeiro exercício sem registro hoje tem borda e selo "Exercício atual"; ao registrar carga, o destaque passa ao próximo e a tela rola até ele; com todos registrados, nenhum fica destacado; nas telas de montagem não há destaque.
@@ -47,6 +47,7 @@ Legenda: **A** = dá para automatizar ou checar no preview local; **C** = só no
 - [ ] **C** Cronômetro: no fim da contagem tocam o som e a vibração, sem nenhuma camada roxa sobre a tela; pausar, reiniciar ou iniciar de novo funciona.
 - [ ] **A** Alimentação: marcar refeição como feita e como "não fiz" com motivo.
 - [ ] **A** Status: calendário com os dois círculos por dia, cores corretas, dia de hoje só com contorno.
+- [ ] **A** Status com histórico: abre em "Todo o histórico" (atalhos Todo o histórico, Protocolo atual, Últimos 7/14/30 dias); depois de começar um protocolo novo, voltar os meses mostra os dias do protocolo anterior coloridos; "Protocolo atual" mostra só o novo; os botões de cada protocolo continuam mostrando um protocolo sozinho.
 - [ ] **A** Status com tela desligada: desligar a Dieta (ou o Treino) de quem já tem histórico mantém no Status o calendário, os protocolos e as sequências/selos dessa tela; para quem nunca usou, a parte não aparece. Vale para Uso pessoal, aluno de time e a visão do profissional.
 - [ ] **A** Dia de descanso: marcar e desmarcar; não aparece no dia com treino registrado.
 - [ ] **A** Editar plano: criar dia de treino, exercício, refeição, opção e alimento.
