@@ -332,6 +332,68 @@ export function buildMealRangeStatus(
   return summarizeMeals(days, Math.max(0, ...days.map((day) => day.total)), false);
 }
 
+// ---- Todo o histórico (padrão do Status) ----
+
+// Do início do primeiro protocolo até hoje (ou até o fim do último, sem protocolo ativo), limitado aos
+// últimos MAX_DAYS (400) dias. Cada dia é avaliado pelo protocolo que valia nele (`protocolInEffect`), então
+// um protocolo novo não esconde o que foi feito antes dele.
+export function historyRange(
+  periods: ProtocolPeriod[],
+  today: string,
+  lastActivity: (protocolId: string) => string | null
+): { from: string; to: string } | null {
+  if (!periods.length) return null;
+  let from = periods[0].start_date;
+  let to = periods[0].start_date;
+  for (const period of periods) {
+    if (period.start_date < from) from = period.start_date;
+    const end = periodEnd(period, today, lastActivity(period.id));
+    if (end > to) to = end;
+  }
+  // Um protocolo encerrado antes do fim previsto (entrou outro) não leva o calendário para o futuro.
+  if (to > today) to = today;
+  const earliest = addDays(to, -(MAX_DAYS - 1));
+  return { from: from < earliest ? earliest : from, to };
+}
+
+function isPartial(periods: ProtocolPeriod[], today: string) {
+  return periods.some((period) => period.is_active && today <= period.end_date);
+}
+
+export function buildWorkoutHistoryStatus(
+  periods: ProtocolPeriod[],
+  entriesByProtocol: Map<string, WorkoutEntry[]>,
+  today: string,
+  off: OffRange[] = []
+): WorkoutStatus {
+  const bounds = historyRange(periods, today, (id) => {
+    let last: string | null = null;
+    for (const entry of entriesByProtocol.get(id) ?? []) if (!last || entry.date > last) last = entry.date;
+    return last;
+  });
+  if (!bounds) return { range: [], entriesByDate: new Map(), trainedCount: 0, partial: false };
+  const status = buildWorkoutRangeStatus(periods, entriesByProtocol, bounds.from, bounds.to, off);
+  return { ...status, partial: isPartial(periods, today) };
+}
+
+export function buildMealHistoryStatus(
+  periods: ProtocolPeriod[],
+  mealsByProtocol: Map<string, MealRow[]>,
+  today: string,
+  off: OffRange[] = []
+): MealStatus {
+  const bounds = historyRange(periods, today, (id) => {
+    let last: string | null = null;
+    for (const meal of mealsByProtocol.get(id) ?? []) {
+      for (const date of meal.logs.keys()) if (!last || date > last) last = date;
+    }
+    return last;
+  });
+  if (!bounds) return summarizeMeals([], 0, false);
+  const status = buildMealRangeStatus(periods, mealsByProtocol, bounds.from, bounds.to, today, off);
+  return { ...status, partial: isPartial(periods, today) };
+}
+
 // Lista do Status sem rolagem infinita: ficam à vista só os dias mais recentes e o resto vai
 // para "Dias anteriores". `daysNewestFirst` já vem do mais novo para o mais antigo.
 export function splitRecentDays<T>(daysNewestFirst: T[], visible: number): { recent: T[]; older: T[] } {
