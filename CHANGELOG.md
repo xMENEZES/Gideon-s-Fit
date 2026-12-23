@@ -5,6 +5,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## Não lançado
 
 ### Corrigido
+- **Carga com vírgula:** a carga atual ("22,5 kg atual"), a carga sugerida, o gráfico e os registros do Status mostravam o número com ponto ("22.5"). Agora todos usam vírgula decimal, inclusive no texto de exercício conjugado ("10 + 12,5").
 - **Status com Treino ou Dieta desligado:** os dias seguintes ao desligamento continuavam avaliados ("nada feito" em vermelho) e o detalhe do dia mostrava a parte da tela desligada. Agora o banco guarda quando cada tela ficou desligada (migração `0046_module_off_periods.sql`) e esses dias não são avaliados; o que foi feito antes continua no calendário para consulta, e religar volta a avaliar a partir daquele dia. Cards de "Alunos" mostram "Tela desligada". Telas já desligadas contam a partir do dia seguinte ao último registro nelas.
 - **Cache do app (service worker):** os arquivos estáticos (scripts, estilos, ícones) às vezes não eram guardados para uso sem internet, com o erro "Response body is already used" no console: a cópia era feita depois de a página já ter lido a resposta. Agora a cópia é feita assim que a resposta chega.
 - **Excluir a conta:** voltava "Não foi possível excluir a conta" para quem já tinha treino, dieta ou registros (o banco conferia quem criou cada protocolo e registro no meio da exclusão em cascata). Migração `0045_account_delete_fix.sql`: essa conferência passa para o fim da transação. O motivo de uma falha na exclusão agora vai para o log do servidor.
