@@ -269,8 +269,8 @@ describe("histórico do dia", () => {
       duration_minutes: null,
       distance_km: null,
     };
-    expect(describeWorkoutEntry(conjugated)).toBe("Rosca + tríceps: 10 + 15 kg x 12 + 10");
-    expect(groupWorkoutEntries([conjugated])[0].exercises[0].sets).toEqual(["10 + 15 kg x 12 + 10"]);
+    expect(describeWorkoutEntry(conjugated)).toBe("Rosca + tríceps: 10×12 · 15×10 kg");
+    expect(groupWorkoutEntries([conjugated])[0].exercises[0].sets).toEqual(["10×12 · 15×10 kg"]);
   });
 
   it("mostra as séries feitas quando o registro tem esse dado", () => {

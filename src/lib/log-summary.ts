@@ -3,6 +3,7 @@
 import { formatCardioAmount } from "@/lib/cardio";
 import { equipmentLabel, isLoadEquipment, type LoadEquipment } from "@/lib/equipment";
 import { loadText } from "@/lib/load-format";
+import { loadPairs, pairsText } from "@/lib/load-rows";
 
 export type StrengthLog = {
   weight_kg: number;
@@ -16,7 +17,13 @@ export type StrengthLog = {
 export type CardioLog = { duration_minutes: number | null; distance_km: number | null };
 
 // "3 × 12 · 22,5 kg · Halter"; sem repetições: "3 séries · 22,5 kg"; sem séries: "22,5 kg x 12".
+// Mais de um peso: "20×12 · 25×10 kg · Halter" (cada peso com as suas repetições).
 export function strengthSummary(log: StrengthLog): string {
+  const pairs = loadPairs(log);
+  if (pairs) {
+    const equipmentText = equipmentLabel(log.equipment);
+    return equipmentText ? `${pairsText(pairs)} · ${equipmentText}` : pairsText(pairs);
+  }
   const reps = log.reps_text ?? (log.reps_done != null ? String(log.reps_done) : "");
   const kg = `${loadText(log)} kg`;
   let main: string;

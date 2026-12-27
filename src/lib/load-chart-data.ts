@@ -1,11 +1,12 @@
 // Dados do gráfico de carga (histórico de um exercício). Regras puras, sem tela.
 
 import { loadText } from "@/lib/load-format";
+import { maxWeight } from "@/lib/load-rows";
 
 export type LoadChartLog = {
   logged_at: string;
   weight_kg: number;
-  // Exercício conjugado: o texto completo ("10 + 15"); o gráfico usa o primeiro valor.
+  // Mais de um peso: o texto completo ("10 + 15"); a linha do gráfico usa o maior.
   weight_text?: string | null;
 };
 
@@ -33,7 +34,7 @@ export function formatChartDate(loggedAt: string): string {
 export function toChartData(logs: LoadChartLog[]): LoadChartPoint[] {
   return logs.map((log) => ({
     date: formatChartDate(log.logged_at),
-    carga: log.weight_kg,
+    carga: maxWeight(log),
     texto: loadText(log),
     rotulo: pointLabel(log),
   }));

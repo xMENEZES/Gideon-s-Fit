@@ -13,7 +13,7 @@ describe("strengthSummary", () => {
   });
   it("conjugado mantém o texto digitado", () => {
     expect(strengthSummary({ ...log, weight_kg: 10, weight_text: "10 + 12.5", reps_text: "12 + 10", equipment: null })).toBe(
-      "3 × 12 + 10 · 10 + 12,5 kg"
+      "10×12 · 12,5×10 kg"
     );
   });
 });
