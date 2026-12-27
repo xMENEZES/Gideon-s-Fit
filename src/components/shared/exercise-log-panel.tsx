@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
-import { Pencil, Plus, Repeat, Trash2 } from "lucide-react";
+import { Pencil, Plus, Repeat, Trash2, X } from "lucide-react";
 import { toast } from "sonner";
 import type {
   CardioLogFormInput,
@@ -14,6 +14,7 @@ import { lazyZodResolver } from "@/lib/lazy-zod-resolver";
 import { createCardioLog, createLoadLog, deleteLoadLog, updateLoadLog } from "@/lib/actions/workouts";
 import { formatChartDate } from "@/lib/load-chart-data";
 import { EQUIPMENT_OPTIONS, type LoadEquipment } from "@/lib/equipment";
+import { MAX_LOAD_ROWS, rowsError, rowsFromLog, rowsToInput, type LoadRow } from "@/lib/load-rows";
 import {
   cardioSummary,
   repeatCardio,
@@ -24,6 +25,7 @@ import {
   type StrengthLog,
 } from "@/lib/log-summary";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
@@ -70,28 +72,13 @@ function offerUndo(message: string, studentId: string, logId: string | undefined
   });
 }
 
-// O teclado numérico do celular não tem o "+": este botão acrescenta " + " ao campo e mantém o foco.
-function PlusButton({ onClick }: { onClick: () => void }) {
-  return (
-    <Button
-      type="button"
-      variant="outline"
-      size="icon"
-      aria-label="Somar outro valor (exercício conjugado)"
-      title="Somar outro valor (exercício conjugado)"
-      onMouseDown={(event) => event.preventDefault()}
-      onClick={onClick}
-    >
-      <Plus />
-    </Button>
-  );
-}
-
+// Uma linha só: se não couber, termina em "..." (o texto completo fica no title).
 function SummaryLine({ label, text, date }: { label: string; text: string; date?: string }) {
+  const suffix = date ? ` · ${formatChartDate(date)}` : "";
   return (
-    <p className="text-xs text-muted-foreground">
+    <p className="truncate text-xs text-muted-foreground" title={`${label}: ${text}${suffix}`}>
       {label}: <span className="font-medium text-foreground">{text}</span>
-      {date ? ` · ${formatChartDate(date)}` : null}
+      {suffix}
     </p>
   );
 }
@@ -115,6 +102,9 @@ export function StrengthLogPanel({
   const [mode, setMode] = useState<Mode>("closed");
   const [busy, setBusy] = useState<"repeat" | "delete" | null>(null);
   const [equipment, setEquipment] = useState<LoadEquipment | null>(null);
+  // Um peso por linha, cada um com as suas repetições (uma linha = o caso comum).
+  const [rows, setRows] = useState<LoadRow[]>([{ weight: "", reps: "" }]);
+  const [rowsProblem, setRowsProblem] = useState<string | null>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const loggedToday = !!latest && !!today && latest.logged_at === today;
   const canEdit = loggedToday && !!latest?.id;
@@ -126,9 +116,7 @@ export function StrengthLogPanel({
     register,
     handleSubmit,
     reset,
-    getValues,
     setValue,
-    setFocus,
     formState: { errors, isSubmitting },
   } = useForm<LoadLogFormInput, unknown, LoadLogInput>({
     // A validação (zod) só é carregada no primeiro envio: não pesa na abertura da tela de treino.
@@ -139,11 +127,9 @@ export function StrengthLogPanel({
 
   function open(next: Exclude<Mode, "closed">) {
     const prefill = latest ? strengthPrefill(latest) : null;
-    reset({
-      weightKg: prefill?.weightKg ?? "",
-      repsDone: prefill?.repsDone ?? "",
-      setsDone: prefill?.setsDone ?? "",
-    });
+    reset({ weightKg: "", repsDone: "", setsDone: prefill?.setsDone ?? "" });
+    setRows(rowsFromLog(latest));
+    setRowsProblem(null);
     setEquipment(prefill?.equipment ?? null);
     setMode(next);
   }
@@ -155,11 +141,34 @@ export function StrengthLogPanel({
     formRef.current.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
   }, [mode]);
 
-  function addValue(field: "weightKg" | "repsDone") {
-    const current = String(getValues(field) ?? "").trim();
-    if (!current || current.endsWith("+")) return;
-    setValue(field, `${current} + `, { shouldDirty: true });
-    setFocus(field);
+  function updateRow(index: number, field: keyof LoadRow, value: string) {
+    setRows((current) => current.map((row, i) => (i === index ? { ...row, [field]: value } : row)));
+    setRowsProblem(null);
+  }
+
+  function addRow() {
+    if (rows.length >= MAX_LOAD_ROWS) return;
+    const index = rows.length;
+    setRows((current) => [...current, { weight: "", reps: "" }]);
+    // Foco no peso da linha nova (depois de ela aparecer).
+    requestAnimationFrame(() => document.getElementById(`${panelId}-weight-${index}`)?.focus());
+  }
+
+  function removeRow(index: number) {
+    setRows((current) => current.filter((_, i) => i !== index));
+    setRowsProblem(null);
+  }
+
+  // As linhas viram o formato de sempre ("20 + 25" / "12 + 10") antes da validação do formulário.
+  function submit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const problem = rowsError(rows);
+    setRowsProblem(problem);
+    if (problem) return;
+    const input = rowsToInput(rows);
+    setValue("weightKg", input.weightKg);
+    setValue("repsDone", input.repsDone ?? "");
+    void handleSubmit(onSubmit)();
   }
 
   async function onSubmit(values: LoadLogInput) {
@@ -198,47 +207,75 @@ export function StrengthLogPanel({
 
   if (mode !== "closed") {
     const editing = mode === "edit";
+    const multi = rows.length > 1;
     return (
       <form
         ref={formRef}
-        onSubmit={handleSubmit(onSubmit)}
+        onSubmit={submit}
         aria-label={editing ? "Editar registro de hoje" : "Registrar carga"}
         className="flex scroll-mb-24 flex-col gap-3 rounded-lg border border-border bg-muted/40 p-3 animate-in fade-in-0 slide-in-from-top-2 duration-200 motion-reduce:animate-none"
       >
         <p className="text-sm font-medium">{editing ? "Editar registro de hoje" : "Registrar carga"}</p>
-        <div className="grid grid-cols-2 gap-3">
-          <div className="flex min-w-0 flex-col gap-1.5">
-            <Label htmlFor={`${panelId}-weight`}>Carga (kg)</Label>
-            <div className="flex gap-1.5">
+        <div className="flex flex-col gap-1.5">
+          <div className={cn("grid items-center gap-x-2", multi ? "grid-cols-[1.25rem_1fr_1fr_2rem]" : "grid-cols-2")}>
+            {multi && <span />}
+            <Label htmlFor={`${panelId}-weight-0`}>Carga (kg)</Label>
+            <Label htmlFor={`${panelId}-reps-0`}>Repetições</Label>
+            {multi && <span />}
+          </div>
+          {rows.map((row, index) => (
+            <div
+              key={index}
+              className={cn("grid items-center gap-x-2", multi ? "grid-cols-[1.25rem_1fr_1fr_2rem]" : "grid-cols-2")}
+            >
+              {multi && <span className="text-center text-xs text-muted-foreground">{index + 1}º</span>}
               <Input
-                id={`${panelId}-weight`}
+                id={`${panelId}-weight-${index}`}
                 type="text"
                 inputMode="decimal"
                 autoComplete="off"
                 placeholder="Ex.: 20"
-                className="min-w-0"
-                {...register("weightKg")}
+                aria-label={multi ? `Carga do ${index + 1}º peso (kg)` : undefined}
+                value={row.weight}
+                onChange={(event) => updateRow(index, "weight", event.target.value)}
               />
-              <PlusButton onClick={() => addValue("weightKg")} />
-            </div>
-            {errors.weightKg && <p className="text-sm text-destructive">{errors.weightKg.message}</p>}
-          </div>
-          <div className="flex min-w-0 flex-col gap-1.5">
-            <Label htmlFor={`${panelId}-reps`}>Repetições</Label>
-            <div className="flex gap-1.5">
               <Input
-                id={`${panelId}-reps`}
+                id={`${panelId}-reps-${index}`}
                 type="text"
                 inputMode="numeric"
                 autoComplete="off"
                 placeholder="Ex.: 12"
-                className="min-w-0"
-                {...register("repsDone")}
+                aria-label={multi ? `Repetições do ${index + 1}º peso` : undefined}
+                value={row.reps}
+                onChange={(event) => updateRow(index, "reps", event.target.value)}
               />
-              <PlusButton onClick={() => addValue("repsDone")} />
+              {multi && (
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  className="size-8"
+                  aria-label={`Remover o ${index + 1}º peso`}
+                  onClick={() => removeRow(index)}
+                >
+                  <X />
+                </Button>
+              )}
             </div>
-            {errors.repsDone && <p className="text-sm text-destructive">{errors.repsDone.message}</p>}
-          </div>
+          ))}
+          {(rowsProblem ?? errors.weightKg?.message ?? errors.repsDone?.message) && (
+            <p className="text-sm text-destructive">{rowsProblem ?? errors.weightKg?.message ?? errors.repsDone?.message}</p>
+          )}
+          {rows.length < MAX_LOAD_ROWS && (
+            <button
+              type="button"
+              onClick={addRow}
+              className="inline-flex w-fit items-center gap-1 rounded-sm text-sm font-medium text-primary-ink underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-primary-ink"
+            >
+              <Plus className="size-4" />
+              Registrar outro Peso / Rep
+            </button>
+          )}
         </div>
         <div className="flex flex-col gap-1.5">
           <Label htmlFor={`${panelId}-sets`}>Séries feitas (opcional)</Label>
@@ -280,9 +317,6 @@ export function StrengthLogPanel({
             })}
           </div>
         </div>
-        <p className="text-xs text-muted-foreground">
-          Exercício conjugado? Toque em + para somar outro valor, por exemplo 10 + 15.
-        </p>
         <div className="flex flex-wrap items-center gap-2">
           {editing && (
             <Button
@@ -318,7 +352,7 @@ export function StrengthLogPanel({
     <div className="flex flex-col gap-2">
       {latest ? (
         <SummaryLine
-          label={loggedToday ? "Hoje" : "Última vez"}
+          label={loggedToday ? "Hoje" : "Última"}
           text={strengthSummary(latest)}
           date={loggedToday ? undefined : latest.logged_at}
         />
@@ -457,7 +491,7 @@ export function CardioLogPanel({
     <div className="flex flex-col gap-2">
       {latest ? (
         <SummaryLine
-          label={loggedToday ? "Hoje" : "Última vez"}
+          label={loggedToday ? "Hoje" : "Última"}
           text={cardioSummary(latest)}
           date={loggedToday ? undefined : latest.logged_at}
         />

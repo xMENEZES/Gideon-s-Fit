@@ -29,6 +29,10 @@ describe("toChartData", () => {
     expect(data.map((point) => point.texto)).toEqual(["10 + 15", "12,5", "20"]);
   });
 
+  it("com mais de um peso no dia, a linha usa o maior", () => {
+    expect(toChartData([{ logged_at: "2026-11-01", weight_kg: 20, weight_text: "20 + 25" }])[0].carga).toBe(25);
+  });
+
   it("devolve lista vazia sem registros", () => {
     expect(toChartData([])).toEqual([]);
   });
