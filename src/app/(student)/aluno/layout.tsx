@@ -1,7 +1,7 @@
 import { getOwnTeamStudent } from "@/lib/data/students";
 import { getRankingState } from "@/lib/data/ranking";
 import { SectionTabs } from "@/components/shared/section-tabs";
-import { BottomNav, type BottomNavItem } from "@/components/shared/bottom-nav";
+import { BottomNav, TabTransition, type BottomNavItem } from "@/components/shared/bottom-nav";
 
 type Tab = { href: string; label: string; nav: string; icon: BottomNavItem["icon"] };
 
@@ -17,6 +17,7 @@ export default async function AlunoLayout({ children }: { children: React.ReactN
     ranking?.enabled && { href: "/ranking", label: "Ranking", nav: "Ranking", icon: "ranking" },
     { href: "/time", label: "Time", nav: "Time", icon: "time" },
   ].filter((tab): tab is Tab => Boolean(tab));
+  const navItems: BottomNavItem[] = tabs.map(({ href, nav, icon }) => ({ href, label: nav, icon }));
 
   return (
     <div className="flex flex-col gap-6">
@@ -25,8 +26,10 @@ export default async function AlunoLayout({ children }: { children: React.ReactN
         basePath="/aluno"
         items={tabs.map(({ href, label }) => ({ href, label }))}
       />
-      {children}
-      <BottomNav basePath="/aluno" items={tabs.map(({ href, nav, icon }) => ({ href, label: nav, icon }))} />
+      <TabTransition basePath="/aluno" items={navItems}>
+        {children}
+      </TabTransition>
+      <BottomNav basePath="/aluno" items={navItems} />
     </div>
   );
 }

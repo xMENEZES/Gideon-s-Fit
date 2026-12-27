@@ -158,7 +158,7 @@ export async function createLoadLog(
   const reps = parsed.data.repsDone ? parseLoadValue(parsed.data.repsDone, "reps") : null;
   if (!weight) return { error: "Informe a carga em kg." };
 
-  const { error } = await supabase.from("exercise_load_logs").insert({
+  const { data: created, error } = await supabase.from("exercise_load_logs").insert({
     exercise_id: exerciseId,
     weight_kg: weight.first,
     weight_text: weight.text,
@@ -172,13 +172,14 @@ export async function createLoadLog(
     logged_at: todayBR(),
     notes: parsed.data.notes || null,
     created_by: user.id,
-  });
+  }).select("id").single();
 
-  if (error) return { error: "Não foi possível registrar a carga." };
+  if (error || !created) return { error: "Não foi possível registrar a carga." };
 
   await awardSeals(studentId);
   revalidateModule(studentId, "treino");
-  return { success: true };
+  // O id permite o "Desfazer" logo depois de registrar (apaga este registro).
+  return { success: true, id: created.id };
 }
 
 const ONLY_LAST_WORKOUT = "Só é possível alterar os registros do último treino deste exercício.";
@@ -284,7 +285,7 @@ export async function createCardioLog(
   if (!kind) return { error: "Exercício não encontrado." };
   if (kind !== "cardio") return { error: "Este é um exercício de musculação. Registre a carga em vez da sessão." };
 
-  const { error } = await supabase.from("exercise_load_logs").insert({
+  const { data: created, error } = await supabase.from("exercise_load_logs").insert({
     exercise_id: exerciseId,
     duration_minutes: parsed.data.durationMinutes ?? null,
     distance_km: parsed.data.distanceKm ?? null,
@@ -293,11 +294,11 @@ export async function createCardioLog(
     logged_at: todayBR(),
     notes: parsed.data.notes || null,
     created_by: user.id,
-  });
+  }).select("id").single();
 
-  if (error) return { error: "Não foi possível registrar a sessão." };
+  if (error || !created) return { error: "Não foi possível registrar a sessão." };
 
   await awardSeals(studentId);
   revalidateModule(studentId, "treino");
-  return { success: true };
+  return { success: true, id: created.id };
 }

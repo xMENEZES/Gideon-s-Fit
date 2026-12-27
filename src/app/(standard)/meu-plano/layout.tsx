@@ -1,7 +1,7 @@
 import { getProfile } from "@/lib/auth/session";
 import { getOwnPlan } from "@/lib/team/solo";
 import { SectionTabs } from "@/components/shared/section-tabs";
-import { BottomNav, type BottomNavItem } from "@/components/shared/bottom-nav";
+import { BottomNav, TabTransition, type BottomNavItem } from "@/components/shared/bottom-nav";
 
 type Tab = { href: string; label: string; nav: string; icon: BottomNavItem["icon"] };
 
@@ -24,7 +24,9 @@ export default async function MeuPlanoLayout({ children }: { children: React.Rea
   return (
     <div className="flex flex-col gap-6">
       <SectionTabs desktopOnly basePath="" items={tabs.map(({ href, label }) => ({ href, label }))} />
-      {children}
+      <TabTransition basePath="" items={bottom}>
+        {children}
+      </TabTransition>
       <BottomNav basePath="" items={bottom} />
     </div>
   );

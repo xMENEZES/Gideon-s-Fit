@@ -5,15 +5,13 @@ import { Check, ChevronsRight } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { VideoEmbed } from "@/components/shared/video-embed";
 import { LoadHistoryDialog } from "@/components/shared/load-history-dialog";
-import { AddLoadLogDialog } from "@/components/shared/add-load-log-dialog";
-import { AddCardioLogDialog } from "@/components/shared/add-cardio-log-dialog";
+import { CardioLogPanel, StrengthLogPanel } from "@/components/shared/exercise-log-panel";
 import { CardioHistoryDialog } from "@/components/shared/cardio-history-dialog";
 import { ConfirmDeleteButton } from "@/components/shared/confirm-delete-button";
 import dynamic from "next/dynamic";
 import { RestTimer } from "@/components/shared/rest-timer";
 import { deleteExercise } from "@/lib/actions/workouts";
 import { formatCardioAmount } from "@/lib/cardio";
-import { isLoadEquipment, lastEquipment } from "@/lib/equipment";
 import { latestLog } from "@/lib/load-log-edit";
 import { formatKg } from "@/lib/load-format";
 import type { ExerciseKind } from "@/lib/types/database.types";
@@ -95,6 +93,7 @@ export function ExerciseCard({
   );
   const cardioLogs = exercise.exercise_load_logs.filter((log) => log.weight_kg == null);
   const latestStrength = latestLog(strengthLogs);
+  const latestCardio = latestLog(cardioLogs);
 
   return (
     <div
@@ -144,32 +143,8 @@ export function ExerciseCard({
             {isCardio ? (
               <CardioHistoryDialog exerciseName={exercise.name} logs={cardioLogs} />
             ) : (
-              logging && latestStrength?.id ? (
-              // Balão da carga atual com o lápis dentro: o valor abre o histórico e o lápis corrige (ou
-              // apaga) o registro mais recente. Só para quem treina.
-              <span className="inline-flex h-5 shrink-0 items-center overflow-hidden whitespace-nowrap rounded-4xl bg-primary text-xs font-medium text-primary-foreground">
-                <LoadHistoryDialog exerciseName={exercise.name} logs={strengthLogs} inPill />
-                {(
-                  <AddLoadLogDialog
-                    studentId={studentId}
-                    exerciseId={exercise.id}
-                    plannedSets={exercise.sets}
-                    editing={{
-                      logId: latestStrength.id,
-                      date: latestStrength.logged_at,
-                      weight: latestStrength.weight_text ?? String(latestStrength.weight_kg),
-                      reps:
-                        latestStrength.reps_text ??
-                        (latestStrength.reps_done != null ? String(latestStrength.reps_done) : ""),
-                      sets: latestStrength.sets_done ?? null,
-                      equipment: isLoadEquipment(latestStrength.equipment) ? latestStrength.equipment : null,
-                    }}
-                  />
-                )}
-              </span>
-              ) : (
-                <LoadHistoryDialog exerciseName={exercise.name} logs={strengthLogs} />
-              )
+              // A carga atual abre o histórico (gráfico). Registrar e corrigir ficam no próprio card.
+              <LoadHistoryDialog exerciseName={exercise.name} logs={strengthLogs} />
             )}
           </div>
         </div>
@@ -188,19 +163,20 @@ export function ExerciseCard({
       {exercise.video_url && <VideoEmbed url={exercise.video_url} />}
 
       {logging && (
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-3">
           {isCardio ? (
-            <AddCardioLogDialog studentId={studentId} exerciseId={exercise.id} />
+            <CardioLogPanel studentId={studentId} exerciseId={exercise.id} latest={latestCardio} today={today} />
           ) : (
             <>
               {exercise.rest_seconds != null && (
                 <RestTimer seconds={exercise.rest_seconds} label={exercise.name} />
               )}
-              <AddLoadLogDialog
+              <StrengthLogPanel
                 studentId={studentId}
                 exerciseId={exercise.id}
                 plannedSets={exercise.sets}
-                defaultEquipment={lastEquipment(exercise.exercise_load_logs)}
+                latest={latestStrength}
+                today={today}
               />
             </>
           )}
