@@ -193,3 +193,71 @@
     }
   }
 }
+
+/* Troca de aba (TabTransition em bottom-nav.tsx): a tela nova entra deslizando de leve na direção da
+   navegação, com um fade curto. O resto da página (topo e menu em cápsula) não se mexe. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-group(bottom-nav) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(bottom-nav) {
+  display: none;
+}
+::view-transition-new(bottom-nav) {
+  animation: none;
+}
+::view-transition-old(.nav-forward) {
+  --slide-offset: -40px;
+  animation:
+    120ms ease-in both gf-fade reverse,
+    260ms ease-in-out both gf-slide reverse;
+}
+::view-transition-new(.nav-forward) {
+  --slide-offset: 40px;
+  animation:
+    180ms ease-out 80ms both gf-fade,
+    260ms ease-in-out both gf-slide;
+}
+::view-transition-old(.nav-back) {
+  --slide-offset: 40px;
+  animation:
+    120ms ease-in both gf-fade reverse,
+    260ms ease-in-out both gf-slide reverse;
+}
+::view-transition-new(.nav-back) {
+  --slide-offset: -40px;
+  animation:
+    180ms ease-out 80ms both gf-fade,
+    260ms ease-in-out both gf-slide;
+}
+@keyframes gf-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes gf-slide {
+  from {
+    translate: var(--slide-offset);
+  }
+  to {
+    translate: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+  }
+}
