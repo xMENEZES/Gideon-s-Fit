@@ -188,6 +188,9 @@ export function BottomNav({ basePath, items }: { basePath: string; items: Bottom
               <li key={href} className={cn("min-w-0", active ? "flex-none" : "flex-1")}>
                 <Link
                   href={href}
+                  // O nome das abas inativas fica recolhido (largura zero): o rótulo garante o nome para leitores de tela.
+                  aria-label={item.label}
+                  title={item.label}
                   aria-current={index === routeIndex ? "page" : undefined}
                   transitionTypes={routeIndex >= 0 && index !== routeIndex ? directionTypes(routeIndex, index) : undefined}
                   onClick={() => {
