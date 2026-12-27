@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import { cookies } from "next/headers";
 import { createClient } from "@/lib/supabase/server";
 import { addDays, isIsoDate, todayBR } from "@/lib/dates";
 import {
@@ -16,6 +17,10 @@ import {
 } from "@/lib/status";
 import { formatDate, formatShort } from "@/lib/status-format";
 import { AchievementsPanel } from "@/components/shared/achievements-panel";
+import { AchievementsCard } from "@/components/shared/achievements-card";
+import { AchievementsSkeleton } from "@/components/shared/achievements-skeleton";
+import { ACHIEVEMENTS_COOKIE, achievementsOpen } from "@/lib/achievements-pref";
+import { visibleSealLines } from "@/lib/streaks";
 import { type PeriodPreset } from "@/components/shared/status-calendar";
 import { StatusExplorer, type DietPanel, type WorkoutPanel } from "@/components/shared/status-explorer";
 import { cn } from "@/lib/utils";
@@ -116,6 +121,7 @@ export async function StatusReport({
 }) {
   const supabase = await createClient();
   const today = todayBR();
+  const achievementsVisible = achievementsOpen((await cookies()).get(ACHIEVEMENTS_COOKIE)?.value);
 
   const [{ data }, off] = await Promise.all([
     supabase
@@ -296,9 +302,17 @@ export async function StatusReport({
 
   return (
     <div className="flex flex-col gap-6">
-      <Suspense fallback={null}>
-        <AchievementsPanel studentId={studentId} showWorkout={showWorkout} showDiet={showDiet} />
-      </Suspense>
+      {visibleSealLines(showWorkout, showDiet).length > 0 && (
+        // O cartão aparece junto com a tela; o conteúdo chega depois no espaço reservado (sem empurrar
+        // o calendário). Minimizado (escolha deste aparelho), os dados nem são buscados.
+        <AchievementsCard initialOpen={achievementsVisible}>
+          {achievementsVisible ? (
+            <Suspense fallback={<AchievementsSkeleton />}>
+              <AchievementsPanel studentId={studentId} showWorkout={showWorkout} showDiet={showDiet} />
+            </Suspense>
+          ) : null}
+        </AchievementsCard>
+      )}
 
       <StatusExplorer
         // A seleção recomeça quando o período (atalho ou protocolo) muda.

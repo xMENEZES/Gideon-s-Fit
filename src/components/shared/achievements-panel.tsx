@@ -4,13 +4,14 @@ import { MILESTONES, SEAL_LINES, computeStreaks, visibleSealLines } from "@/lib/
 import { SEAL_THEME, sealName } from "@/lib/seals";
 import type { SealLine } from "@/lib/types/database.types";
 import { SealBadge } from "@/components/shared/seal-badge";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+
 
 function shortDate(iso: string) {
   const [, month, day] = iso.split("-");
   return `${day}/${month}`;
 }
 
+// Conteúdo do cartão "Conquistas" (o cartão, com o título e o minimizar, é o AchievementsCard).
 // Sequências atuais e só os selos que a pessoa já conquistou (sem os bloqueados, para não
 // poluir a tela). Vale para o dono do plano e para o profissional do time (o RLS limita os
 // dados a quem pode ver aquele plano). Só mostra as linhas das telas que a pessoa usa (sem Dieta, nada de
@@ -54,18 +55,14 @@ export async function AchievementsPanel({
   );
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Conquistas</CardTitle>
-        <CardDescription>
+    <div className="flex flex-col gap-4 animate-in fade-in-0 duration-200 motion-reduce:animate-none">
+        <p className="-mt-2 text-sm text-muted-foreground">
           {seals.length === 0
             ? `Conquiste seu primeiro selo com 3 dias seguidos de ${
                 showWorkout && showDiet ? "treino ou dieta" : showWorkout ? "treino" : "dieta"
               }.`
             : `${seals.length} ${seals.length === 1 ? "selo conquistado" : "selos conquistados"}`}
-        </CardDescription>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-4">
+        </p>
         <div className="grid grid-cols-3 gap-2">
           {lines.map((line: SealLine) => {
             const theme = SEAL_THEME[line];
@@ -98,7 +95,7 @@ export async function AchievementsPanel({
             ))}
           </ul>
         )}
-      </CardContent>
-    </Card>
+    </div>
   );
 }
+

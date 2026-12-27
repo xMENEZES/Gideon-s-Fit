@@ -49,6 +49,7 @@ Legenda: **A** = dá para automatizar ou checar no preview local; **C** = só no
 - [ ] **C** Cronômetro: no fim da contagem tocam o som e a vibração, sem nenhuma camada roxa sobre a tela; pausar, reiniciar ou iniciar de novo funciona.
 - [ ] **A** Alimentação: marcar refeição como feita e como "não fiz" com motivo.
 - [ ] **A** Status: calendário com os dois círculos por dia, cores corretas, dia de hoje só com contorno.
+- [ ] **A** Status — Conquistas: ao abrir o Status o cartão "Conquistas" aparece junto (com espaço reservado enquanto carrega) e o calendário não pula; a setinha minimiza o cartão (fica só o título); recarregar a página mantém minimizado; tocar de novo abre e o conteúdo carrega; a escolha vale neste aparelho.
 - [ ] **A** Status com histórico: abre em "Todo o histórico" (atalhos Todo o histórico, Protocolo atual, Últimos 7/14/30 dias); depois de começar um protocolo novo, voltar os meses mostra os dias do protocolo anterior coloridos; "Protocolo atual" mostra só o novo; os botões de cada protocolo continuam mostrando um protocolo sozinho.
 - [ ] **A** Status com tela desligada: desligar a Dieta (ou o Treino) de quem já tem histórico mantém no Status o calendário, os protocolos e as sequências/selos dessa tela; para quem nunca usou, a parte não aparece. Vale para Uso pessoal, aluno de time e a visão do profissional.
 - [ ] **A** Dia de descanso: marcar e desmarcar; não aparece no dia com treino registrado.

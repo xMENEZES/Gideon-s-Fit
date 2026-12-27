@@ -5,6 +5,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## Não lançado
 
 ### Corrigido
+- **Status "pulando" ao abrir:** o cartão de Conquistas carregava depois e empurrava o calendário para baixo. Agora ele aparece junto com a tela, com um espaço reservado enquanto os dados chegam.
 - **Status depois de um protocolo novo:** ao cadastrar um protocolo novo, o calendário do Status passava a começar nele e o histórico dos dias anteriores parecia sumir. Agora o Status abre em "Todo o histórico": o calendário vai do primeiro protocolo até hoje, cada dia avaliado pelo protocolo que valia nele. Os atalhos passam a ser Todo o histórico, Protocolo atual e Últimos 7/14/30 dias; os botões de cada protocolo continuam.
 - **Carga com vírgula:** a carga atual ("22,5 kg atual"), a carga sugerida, o gráfico e os registros do Status mostravam o número com ponto ("22.5"). Agora todos usam vírgula decimal, inclusive no texto de exercício conjugado ("10 + 12,5").
 - **Status com Treino ou Dieta desligado:** os dias seguintes ao desligamento continuavam avaliados ("nada feito" em vermelho) e o detalhe do dia mostrava a parte da tela desligada. Agora o banco guarda quando cada tela ficou desligada (migração `0046_module_off_periods.sql`) e esses dias não são avaliados; o que foi feito antes continua no calendário para consulta, e religar volta a avaliar a partir daquele dia. Cards de "Alunos" mostram "Tela desligada". Telas já desligadas contam a partir do dia seguinte ao último registro nelas.
@@ -13,6 +14,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 - **Retorno de toque no Android:** a vibração dos botões passa de 10 ms para 30 ms (10 ms não fazia o motor girar em vários celulares) e passa a valer também quando o app instalado não informa o tipo do toque; o efeito visual fica visível por pelo menos 0,15 s mesmo num toque rápido.
 
 ### Adicionado
+- **Conquistas minimizável no Status:** a setinha do título minimiza o cartão, e a escolha fica guardada neste aparelho (a tela já abre minimizada e, assim, nem busca os dados).
 - **Mais de um peso no mesmo exercício:** o botão "+" dos campos (que parecia "aumentar o peso") deu lugar ao link "Registrar outro Peso / Rep", que acrescenta linhas de peso + repetições (até 4). O card mostra os pares numa linha só ("Última: 20×12 · 25×10 kg") e o gráfico de carga passa a usar o maior peso do dia.
 - **Registro no próprio card:** "Registrar" abre o formulário dentro do card do exercício (sem janela), já preenchido com a última vez; a linha "Última vez: …" mostra o que foi feito e **"Igual à última"** grava o mesmo registro com um toque. Depois de gravar aparece "Desfazer". "Editar registro de hoje" corrige no card.
 - **Menu em cápsula flutuante** no celular (só a aba ativa mostra o nome, com animação), **deslizar o dedo para trocar de aba** e **animação suave na troca de telas** (direção conforme a navegação; respeita "reduzir movimento").
