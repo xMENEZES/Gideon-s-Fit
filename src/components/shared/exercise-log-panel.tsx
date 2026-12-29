@@ -365,7 +365,9 @@ export function StrengthLogPanel({
       ) : (
         <p className="text-xs text-muted-foreground">Ainda sem registro neste exercício.</p>
       )}
-      <div className="flex gap-2">
+      {/* flex-wrap: em tela estreita ou com fonte grande, os botões quebram de linha em vez de
+          passar da borda do card. */}
+      <div className="flex flex-wrap gap-2">
         {latest && !loggedToday && (
           <Button className="flex-1" size="sm" disabled={busy !== null} onClick={repeatLast}>
             <Repeat />
@@ -373,9 +375,15 @@ export function StrengthLogPanel({
           </Button>
         )}
         {canEdit && (
-          <Button className="flex-1" size="sm" variant="outline" onClick={() => open("edit")}>
+          <Button
+            className="flex-1"
+            size="sm"
+            variant="outline"
+            aria-label="Editar registro de hoje"
+            onClick={() => open("edit")}
+          >
             <Pencil />
-            Editar registro de hoje
+            Editar hoje
           </Button>
         )}
         <Button
@@ -504,7 +512,7 @@ export function CardioLogPanel({
       ) : (
         <p className="text-xs text-muted-foreground">Ainda sem registro neste exercício.</p>
       )}
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         {latest && !loggedToday && (
           <Button className="flex-1" size="sm" disabled={repeating} onClick={repeatLast}>
             <Repeat />

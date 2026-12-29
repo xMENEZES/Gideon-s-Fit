@@ -5,6 +5,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## Não lançado
 
 ### Corrigido
+- **Botões do card de exercício (QA M1):** em tela de 320 px ou com fonte grande, "Editar registro de hoje" e "Registrar" passavam da borda do card. O botão passa a se chamar "Editar hoje" (o leitor de tela continua lendo "Editar registro de hoje") e a fileira quebra de linha quando não cabe, também no cardio.
 - **Fonte grande no celular (QA M5 e B1):** os botões de equipamento (Halter, Máquina, Barra, Cross) ficavam colados e cortados, e o nome "Gideon's Fit" no topo quebrava em duas linhas. Agora os botões passam para duas colunas quando não cabem numa linha (também em 320 px com fonte normal, onde "Máquina" era cortado), e o topo mostra só o logo quando falta espaço (o nome continua para leitor de tela). Com fonte normal a 360 px, nada muda.
 - **Status "pulando" ao abrir:** o cartão de Conquistas carregava depois e empurrava o calendário para baixo. Agora ele aparece junto com a tela, com um espaço reservado enquanto os dados chegam.
 - **Status depois de um protocolo novo:** ao cadastrar um protocolo novo, o calendário do Status passava a começar nele e o histórico dos dias anteriores parecia sumir. Agora o Status abre em "Todo o histórico": o calendário vai do primeiro protocolo até hoje, cada dia avaliado pelo protocolo que valia nele. Os atalhos passam a ser Todo o histórico, Protocolo atual e Últimos 7/14/30 dias; os botões de cada protocolo continuam.
