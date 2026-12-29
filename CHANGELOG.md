@@ -5,6 +5,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## Não lançado
 
 ### Corrigido
+- **Botões do card de exercício (QA M1):** em tela de 320 px ou com fonte grande, "Editar registro de hoje" e "Registrar" passavam da borda do card. O botão passa a se chamar "Editar hoje" (o leitor de tela continua lendo "Editar registro de hoje") e a fileira quebra de linha quando não cabe, também no cardio.
 - **Calendário do Status sem depender só da cor (QA M2):** com daltonismo, "incompleto" (amarelo) e "nada feito" (vermelho) ficavam quase iguais. Agora cada estado tem também uma forma própria, no calendário e na legenda: cheio = completo, metade = incompleto, X = nada feito, traço = descanso. O que o leitor de tela anuncia não muda.
 - **Status "pulando" ao abrir:** o cartão de Conquistas carregava depois e empurrava o calendário para baixo. Agora ele aparece junto com a tela, com um espaço reservado enquanto os dados chegam.
 - **Status depois de um protocolo novo:** ao cadastrar um protocolo novo, o calendário do Status passava a começar nele e o histórico dos dias anteriores parecia sumir. Agora o Status abre em "Todo o histórico": o calendário vai do primeiro protocolo até hoje, cada dia avaliado pelo protocolo que valia nele. Os atalhos passam a ser Todo o histórico, Protocolo atual e Últimos 7/14/30 dias; os botões de cada protocolo continuam.
