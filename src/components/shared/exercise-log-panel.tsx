@@ -295,9 +295,15 @@ export function StrengthLogPanel({
             </p>
           ) : null}
         </div>
-        <div className="flex flex-col gap-1.5">
+        {/* Os 4 numa linha quando cabem (cada botão do tamanho do nome); em tela estreita ou com
+            fonte grande, duas colunas. A medida em rem acompanha o tamanho da fonte. */}
+        <div className="@container flex flex-col gap-1.5">
           <Label id={`${panelId}-equipment`}>Equipamento (opcional)</Label>
-          <div role="group" aria-labelledby={`${panelId}-equipment`} className="grid grid-cols-4 gap-1.5">
+          <div
+            role="group"
+            aria-labelledby={`${panelId}-equipment`}
+            className="grid grid-cols-2 gap-1.5 @min-[13.5rem]:flex"
+          >
             {EQUIPMENT_OPTIONS.map((option) => {
               const selected = equipment === option.value;
               return (
@@ -307,7 +313,7 @@ export function StrengthLogPanel({
                   size="sm"
                   variant={selected ? "default" : "outline"}
                   aria-pressed={selected}
-                  className="px-1"
+                  className="flex-1 px-1"
                   // Tocar de novo na opção marcada desmarca (a escolha é opcional).
                   onClick={() => setEquipment(selected ? null : option.value)}
                 >
