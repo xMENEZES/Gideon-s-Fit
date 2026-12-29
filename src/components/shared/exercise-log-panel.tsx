@@ -295,9 +295,15 @@ export function StrengthLogPanel({
             </p>
           ) : null}
         </div>
-        <div className="flex flex-col gap-1.5">
+        {/* Os 4 numa linha quando cabem (cada botão do tamanho do nome); em tela estreita ou com
+            fonte grande, duas colunas. A medida em rem acompanha o tamanho da fonte. */}
+        <div className="@container flex flex-col gap-1.5">
           <Label id={`${panelId}-equipment`}>Equipamento (opcional)</Label>
-          <div role="group" aria-labelledby={`${panelId}-equipment`} className="grid grid-cols-4 gap-1.5">
+          <div
+            role="group"
+            aria-labelledby={`${panelId}-equipment`}
+            className="grid grid-cols-2 gap-1.5 @min-[13.5rem]:flex"
+          >
             {EQUIPMENT_OPTIONS.map((option) => {
               const selected = equipment === option.value;
               return (
@@ -307,7 +313,7 @@ export function StrengthLogPanel({
                   size="sm"
                   variant={selected ? "default" : "outline"}
                   aria-pressed={selected}
-                  className="px-1"
+                  className="flex-1 px-1"
                   // Tocar de novo na opção marcada desmarca (a escolha é opcional).
                   onClick={() => setEquipment(selected ? null : option.value)}
                 >
@@ -359,7 +365,9 @@ export function StrengthLogPanel({
       ) : (
         <p className="text-xs text-muted-foreground">Ainda sem registro neste exercício.</p>
       )}
-      <div className="flex gap-2">
+      {/* flex-wrap: em tela estreita ou com fonte grande, os botões quebram de linha em vez de
+          passar da borda do card. */}
+      <div className="flex flex-wrap gap-2">
         {latest && !loggedToday && (
           <Button className="flex-1" size="sm" disabled={busy !== null} onClick={repeatLast}>
             <Repeat />
@@ -367,9 +375,15 @@ export function StrengthLogPanel({
           </Button>
         )}
         {canEdit && (
-          <Button className="flex-1" size="sm" variant="outline" onClick={() => open("edit")}>
+          <Button
+            className="flex-1"
+            size="sm"
+            variant="outline"
+            aria-label="Editar registro de hoje"
+            onClick={() => open("edit")}
+          >
             <Pencil />
-            Editar registro de hoje
+            Editar hoje
           </Button>
         )}
         <Button
@@ -498,7 +512,7 @@ export function CardioLogPanel({
       ) : (
         <p className="text-xs text-muted-foreground">Ainda sem registro neste exercício.</p>
       )}
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         {latest && !loggedToday && (
           <Button className="flex-1" size="sm" disabled={repeating} onClick={repeatLast}>
             <Repeat />

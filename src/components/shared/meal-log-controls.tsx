@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useEffect, useRef, useState, useTransition } from "react";
 import { Check, X } from "lucide-react";
 import { toast } from "sonner";
 import { clearMealLog, saveMealLog } from "@/lib/actions/meal-logs";
+import { pendingNote } from "@/lib/meal-note";
 import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -14,7 +15,8 @@ export type MealLogValue = { done: boolean; note: string | null };
 
 // Estado e ações do registro de uma refeição em um dia. Tocar de novo no botão já marcado
 // desfaz o registro. A tela muda NA HORA (otimista); se o servidor recusar, volta ao que era e
-// mostra o motivo. `onSaved` avisa quando o servidor já gravou.
+// mostra o motivo. `onSaved` avisa quando o servidor já gravou. A anotação de "Não fiz" é salva
+// sozinha ao sair do campo e, se a pessoa sair da tela antes, ao desmontar.
 function useMealLog({
   mealId,
   date,
@@ -29,9 +31,31 @@ function useMealLog({
   onSaved?: () => void;
 }) {
   const [pending, startTransition] = useTransition();
+  // Transição própria da anotação: salvar ao sair do campo não pode desativar ✓/✕ (o toque que
+  // tirou o foco do campo precisa chegar ao botão).
+  const [notePending, startNoteTransition] = useTransition();
   const [draft, setDraft] = useState(value?.note ?? "");
+  // Muda a cada toque em ✓/✕: a resposta de uma anotação enviada antes não desfaz o toque.
+  const versionRef = useRef(0);
+  // Texto de anotação já a caminho do servidor (evita gravar duas vezes o mesmo texto).
+  const inFlightRef = useRef<string | null>(null);
+  const latestRef = useRef({ draft, value });
+  useEffect(() => {
+    latestRef.current = { draft, value };
+  });
+
+  // Saiu da tela com a anotação digitada e não salva: salva sem esperar resposta.
+  useEffect(() => {
+    return () => {
+      const { draft: text, value: current } = latestRef.current;
+      if (current?.done !== false) return;
+      const note = pendingNote(text, current.note, inFlightRef.current);
+      if (note !== null) void saveMealLog(mealId, date, false, note);
+    };
+  }, [mealId, date]);
 
   function toggle(done: boolean) {
+    versionRef.current += 1;
     const previous = value;
     const clearing = value?.done === done;
     onChange(clearing ? null : { done, note: null });
@@ -49,18 +73,25 @@ function useMealLog({
   }
 
   function saveNote() {
-    startTransition(async () => {
-      const result = await saveMealLog(mealId, date, false, draft);
+    if (value?.done !== false) return;
+    const note = pendingNote(draft, value.note, inFlightRef.current);
+    if (note === null) return;
+    inFlightRef.current = note;
+    const version = versionRef.current;
+    startNoteTransition(async () => {
+      const result = await saveMealLog(mealId, date, false, note);
+      inFlightRef.current = null;
       if (result?.error) {
         toast.error(result.error);
         return;
       }
+      if (versionRef.current !== version) return;
       onChange({ done: false, note: result.note ?? null });
       toast.success("Anotação salva.");
     });
   }
 
-  return { pending, draft, setDraft, toggle, saveNote, noteChanged: (value?.note ?? "") !== draft.trim() };
+  return { pending, notePending, draft, setDraft, toggle, saveNote, noteChanged: (value?.note ?? "") !== draft.trim() };
 }
 
 type MealLog = ReturnType<typeof useMealLog>;
@@ -127,6 +158,7 @@ function MealLogNote({ log }: { log: MealLog }) {
       <Textarea
         value={log.draft}
         onChange={(e) => log.setDraft(e.target.value)}
+        onBlur={log.saveNote}
         maxLength={500}
         rows={2}
         placeholder="Por que não conseguiu seguir a refeição? (opcional)"
@@ -137,7 +169,7 @@ function MealLogNote({ log }: { log: MealLog }) {
           size="sm"
           variant="outline"
           className="self-end"
-          disabled={log.pending}
+          disabled={log.notePending}
           onClick={log.saveNote}
         >
           Salvar anotação
