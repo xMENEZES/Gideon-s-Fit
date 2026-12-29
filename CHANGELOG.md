@@ -5,6 +5,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## Não lançado
 
 ### Corrigido
+- **Botões do card de exercício (QA M1):** em tela de 320 px ou com fonte grande, "Editar registro de hoje" e "Registrar" passavam da borda do card. O botão passa a se chamar "Editar hoje" (o leitor de tela continua lendo "Editar registro de hoje") e a fileira quebra de linha quando não cabe, também no cardio.
 - **Modelo vazio atribuído sem aviso (QA M3):** um modelo sem nenhum dia de treino (ou sem nenhuma refeição) podia ser atribuído, e o aluno ficava com um protocolo vazio enquanto o atual ia para o histórico. Agora "Atribuir" abre só com o aviso "Este modelo ainda não tem dias de treino. Adicione pelo menos um dia antes de atribuir." e o botão fica desativado; o servidor também recusa, inclusive em "Novo protocolo" a partir de um modelo vazio ou do protocolo vazio de outro aluno.
 - **Status "pulando" ao abrir:** o cartão de Conquistas carregava depois e empurrava o calendário para baixo. Agora ele aparece junto com a tela, com um espaço reservado enquanto os dados chegam.
 - **Status depois de um protocolo novo:** ao cadastrar um protocolo novo, o calendário do Status passava a começar nele e o histórico dos dias anteriores parecia sumir. Agora o Status abre em "Todo o histórico": o calendário vai do primeiro protocolo até hoje, cada dia avaliado pelo protocolo que valia nele. Os atalhos passam a ser Todo o histórico, Protocolo atual e Últimos 7/14/30 dias; os botões de cada protocolo continuam.
