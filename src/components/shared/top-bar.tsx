@@ -58,12 +58,14 @@ export function TopBar({
   const layout = children ? LAYOUT.withNav : LAYOUT.withoutNav;
 
   return (
-    <header className="border-b border-border">
+    // @container: com fonte grande (ou tela muito estreita) o nome some e fica só o logo, em vez de
+    // quebrar em duas linhas. O nome continua para leitor de tela.
+    <header className="@container border-b border-border">
       <div className={layout.outer}>
         <div className={layout.firstRow}>
           <Link href={homeHref} className="flex items-center gap-2 text-brand">
             <BrandMark className="h-7 w-auto" />
-            <span className="text-lg font-bold tracking-tight text-foreground">
+            <span className="text-lg font-bold tracking-tight whitespace-nowrap text-foreground @max-[19rem]:sr-only">
               Gideon&apos;s Fit
             </span>
           </Link>
