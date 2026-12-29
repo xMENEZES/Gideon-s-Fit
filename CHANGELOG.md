@@ -5,6 +5,7 @@ Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/). 
 ## Não lançado
 
 ### Corrigido
+- **Anotação de "refeição não feita" perdida (QA M4):** o motivo digitado só era gravado ao tocar em "Salvar anotação"; quem saía da tela antes perdia o texto sem aviso. Agora ele é salvo sozinho ao sair do campo (e, por garantia, ao sair da tela). O botão continua aparecendo enquanto há texto não salvo, e o mesmo texto não é gravado duas vezes.
 - **Status "pulando" ao abrir:** o cartão de Conquistas carregava depois e empurrava o calendário para baixo. Agora ele aparece junto com a tela, com um espaço reservado enquanto os dados chegam.
 - **Status depois de um protocolo novo:** ao cadastrar um protocolo novo, o calendário do Status passava a começar nele e o histórico dos dias anteriores parecia sumir. Agora o Status abre em "Todo o histórico": o calendário vai do primeiro protocolo até hoje, cada dia avaliado pelo protocolo que valia nele. Os atalhos passam a ser Todo o histórico, Protocolo atual e Últimos 7/14/30 dias; os botões de cada protocolo continuam.
 - **Carga com vírgula:** a carga atual ("22,5 kg atual"), a carga sugerida, o gráfico e os registros do Status mostravam o número com ponto ("22.5"). Agora todos usam vírgula decimal, inclusive no texto de exercício conjugado ("10 + 12,5").
