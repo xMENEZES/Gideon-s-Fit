@@ -2,13 +2,13 @@
 
 ## O que é
 
-A aba **Status** mostra como a pessoa está cumprindo o protocolo: um calendário com dois círculos por dia, o detalhe do dia tocado e o resumo de um período. O profissional vê o Status de cada aluno na ficha dele (somente leitura) e um **resumo** de cada aluno nos cards da tela "Alunos".
+A aba **Status** mostra como a pessoa está cumprindo o protocolo: um calendário com duas marcas por dia, o detalhe do dia tocado e o resumo de um período. O profissional vê o Status de cada aluno na ficha dele (somente leitura) e um **resumo** de cada aluno nos cards da tela "Alunos".
 
 ## Regras do calendário
 
-- **Dois círculos fixos por dia:** o da esquerda é o treino, o da direita é a alimentação.
+- **Duas marcas fixas por dia:** a da esquerda é o treino, a da direita é a dieta.
 - **A cor só aparece depois que o dia termina.** Hoje fica só com o contorno; dias sem protocolo também.
-- **Tela desativada não é avaliada:** nos dias em que Treino ou Dieta esteve desligada (`module_off_periods`, 0046), o círculo daquela tela fica só com o contorno, o dia sai dos totais e o detalhe do dia não mostra a parte dela. Os dias de antes de desligar continuam avaliados, para consulta ([escolha-de-telas](escolha-de-telas.md)). Protocolo vencido e ainda ativo continua sendo avaliado (decisão do dono). Verde = completo, amarelo = parcial, vermelho = nada feito, azul = descanso (só no círculo do treino).
+- **Tela desativada não é avaliada:** nos dias em que Treino ou Dieta esteve desligada (`module_off_periods`, 0046), a marca daquela tela fica só com o contorno, o dia sai dos totais e o detalhe do dia não mostra a parte dela. Os dias de antes de desligar continuam avaliados, para consulta ([escolha-de-telas](escolha-de-telas.md)). Protocolo vencido e ainda ativo continua sendo avaliado (decisão do dono). Cada estado tem cor e forma, para não depender só da cor (daltonismo): verde cheio = completo, amarelo pela metade = parcial, X vermelho = nada feito, traço azul = descanso (só na marca do treino).
 - **Treino completo** é o `workout_done` do resultado diário (`daily_scores`), a mesma regra das sequências e dos selos: todos os exercícios de um dia do protocolo registrados na data. Já o "dia treinado" do detalhe conta **qualquer registro** na data.
 - **Alimentação só conta dias encerrados.** O dia de hoje aparece como "Em andamento" e só entra nos totais e no aproveitamento quando termina.
 - **Dia de descanso** é marcado pela própria pessoa, no cartão do dia (tabela `rest_days`, migração `0030`). Um gatilho recusa marcar um dia que já tem exercício registrado. A pessoa grava; o profissional só lê. **Descanso não segura a sequência** (decisão do dono).
