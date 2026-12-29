@@ -31,6 +31,9 @@ function useMealLog({
   onSaved?: () => void;
 }) {
   const [pending, startTransition] = useTransition();
+  // Transição própria da anotação: salvar ao sair do campo não pode desativar ✓/✕ (o toque que
+  // tirou o foco do campo precisa chegar ao botão).
+  const [notePending, startNoteTransition] = useTransition();
   const [draft, setDraft] = useState(value?.note ?? "");
   // Muda a cada toque em ✓/✕: a resposta de uma anotação enviada antes não desfaz o toque.
   const versionRef = useRef(0);
@@ -75,7 +78,7 @@ function useMealLog({
     if (note === null) return;
     inFlightRef.current = note;
     const version = versionRef.current;
-    startTransition(async () => {
+    startNoteTransition(async () => {
       const result = await saveMealLog(mealId, date, false, note);
       inFlightRef.current = null;
       if (result?.error) {
@@ -88,7 +91,7 @@ function useMealLog({
     });
   }
 
-  return { pending, draft, setDraft, toggle, saveNote, noteChanged: (value?.note ?? "") !== draft.trim() };
+  return { pending, notePending, draft, setDraft, toggle, saveNote, noteChanged: (value?.note ?? "") !== draft.trim() };
 }
 
 type MealLog = ReturnType<typeof useMealLog>;
@@ -166,7 +169,7 @@ function MealLogNote({ log }: { log: MealLog }) {
           size="sm"
           variant="outline"
           className="self-end"
-          disabled={log.pending}
+          disabled={log.notePending}
           onClick={log.saveNote}
         >
           Salvar anotação
