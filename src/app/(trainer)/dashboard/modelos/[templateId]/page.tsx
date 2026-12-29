@@ -77,6 +77,7 @@ export default async function ModeloPage({ params }: { params: Promise<{ templat
             sourceProtocolId={template.id}
             type={template.type}
             students={studentOptions}
+            empty={(content.data ?? []).length === 0}
           />
         </div>
         <div className="flex flex-col gap-1 border-t border-border pt-3">
