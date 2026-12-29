@@ -25,14 +25,34 @@ export type PeriodPreset = { label: string; href: string; active: boolean };
 const chipClass = "inline-flex h-8 items-center rounded-lg border px-3 text-sm font-medium transition-colors";
 
 // Cores do calendário (verde, amarelo e vermelho de status, e azul para o descanso): são cores de
-// significado e valem só aqui, o resto do app usa o roxo da marca. Sem estado = só o contorno.
-const CIRCLE_CLASS: Record<CircleState, string> = {
-  none: "border border-muted-foreground/60",
-  complete: "bg-green-500",
-  partial: "bg-amber-400",
-  missed: "bg-red-500",
-  rest: "bg-sky-400",
+// significado e valem só aqui, o resto do app usa o roxo da marca. Cada estado também tem uma forma
+// própria (cheio, meio, X, traço), para não depender só da cor (daltonismo). Sem estado = só o contorno.
+const MARK_COLOR: Record<CircleState, string> = {
+  none: "text-muted-foreground/60",
+  complete: "text-green-500",
+  partial: "text-amber-500",
+  missed: "text-red-500",
+  rest: "text-sky-500",
 };
+
+function StateMark({ state }: { state: CircleState }) {
+  return (
+    <svg viewBox="0 0 10 10" className={cn("size-2.5 shrink-0", MARK_COLOR[state])} aria-hidden="true">
+      {state === "none" && <circle cx="5" cy="5" r="4" fill="none" stroke="currentColor" strokeWidth="1" />}
+      {state === "complete" && <circle cx="5" cy="5" r="4.5" fill="currentColor" />}
+      {state === "partial" && (
+        <>
+          <circle cx="5" cy="5" r="3.8" fill="none" stroke="currentColor" strokeWidth="1.4" />
+          <path d="M5 1.2 A3.8 3.8 0 0 0 5 8.8 Z" fill="currentColor" />
+        </>
+      )}
+      {state === "missed" && (
+        <path d="M1.5 1.5 L8.5 8.5 M8.5 1.5 L1.5 8.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+      )}
+      {state === "rest" && <rect x="0.5" y="3.5" width="9" height="3" rx="1.5" fill="currentColor" />}
+    </svg>
+  );
+}
 
 const WORKOUT_LABEL: Record<CircleState, string | null> = {
   none: null,
@@ -59,12 +79,12 @@ function describeDay(date: string, marks: DayMarks | undefined) {
   return parts.join(", ");
 }
 
-// Sempre dois círculos: o da esquerda é o treino, o da direita a alimentação.
+// Sempre duas marcas: a da esquerda é o treino, a da direita a dieta.
 function Dots({ marks }: { marks: DayMarks | undefined }) {
   return (
-    <span className="flex h-2 items-center gap-1" aria-hidden="true">
-      <span className={cn("size-2 rounded-full", CIRCLE_CLASS[marks?.workout ?? "none"])} />
-      <span className={cn("size-2 rounded-full", CIRCLE_CLASS[marks?.diet ?? "none"])} />
+    <span className="flex h-2.5 items-center gap-1" aria-hidden="true">
+      <StateMark state={marks?.workout ?? "none"} />
+      <StateMark state={marks?.diet ?? "none"} />
     </span>
   );
 }
@@ -72,7 +92,7 @@ function Dots({ marks }: { marks: DayMarks | undefined }) {
 function LegendDot({ state, label }: { state: CircleState; label: string }) {
   return (
     <span className="flex items-center gap-1">
-      <span className={cn("size-2 rounded-full", CIRCLE_CLASS[state])} /> {label}
+      <StateMark state={state} /> {label}
     </span>
   );
 }
@@ -192,7 +212,7 @@ export function StatusCalendar({
           </div>
 
           <div className="flex flex-col gap-1 text-xs text-muted-foreground">
-            <p>Em cada dia, o círculo da esquerda é o treino e o da direita é a dieta.</p>
+            <p>Em cada dia, a marca da esquerda é o treino e a da direita é a dieta.</p>
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
               <LegendDot state="complete" label="completo" />
               <LegendDot state="partial" label="incompleto" />
@@ -200,7 +220,7 @@ export function StatusCalendar({
               <LegendDot state="rest" label="descanso" />
               <LegendDot state="none" label="sem avaliação" />
             </div>
-            <p>A cor aparece quando o dia termina. O dia de hoje, os dias sem protocolo e os dias com a tela desativada aparecem só com o contorno.</p>
+            <p>A marca aparece quando o dia termina. O dia de hoje, os dias sem protocolo e os dias com a tela desativada aparecem só com o contorno.</p>
           </div>
         </div>
 

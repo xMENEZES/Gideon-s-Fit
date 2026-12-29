@@ -77,8 +77,8 @@ export function monthCells(month: string): (string | null)[] {
 
 // ---- Marcas de cada dia ----
 
-// Cada dia do calendário tem dois círculos fixos: o da esquerda é o treino e o da direita a
-// alimentação. Estado de cada um:
+// Cada dia do calendário tem duas marcas fixas: a da esquerda é o treino e a da direita a
+// alimentação. Estado de cada uma:
 //   complete = verde (treino completo ou todas as refeições feitas)
 //   partial  = amarelo (fez uma parte, não importa quanto faltou)
 //   missed   = vermelho (nada feito)
