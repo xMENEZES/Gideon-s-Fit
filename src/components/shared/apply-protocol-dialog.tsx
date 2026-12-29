@@ -5,6 +5,7 @@ import { Send } from "lucide-react";
 import { toast } from "sonner";
 import { applyToStudents } from "@/lib/actions/templates";
 import { addDays, todayBR } from "@/lib/dates";
+import { emptySourceMessage } from "@/lib/template-content";
 import type { ProtocolType } from "@/lib/types/database.types";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -30,16 +31,20 @@ const DURATION_PRESETS = [
 
 // Aplica um modelo a vários alunos de uma vez. Cada aluno recebe uma cópia própria,
 // que o profissional pode editar depois sem afetar o modelo nem os outros alunos.
+// Modelo vazio (sem dias de treino ou sem refeições) não pode ser atribuído: a janela abre só com o
+// aviso, e o servidor também recusa.
 export function ApplyProtocolDialog({
   sourceProtocolId,
   type,
   students,
   label = "Atribuir a alunos",
+  empty = false,
 }: {
   sourceProtocolId: string;
   type: ProtocolType;
   students: StudentOption[];
   label?: string;
+  empty?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const [selected, setSelected] = useState<Set<string>>(new Set());
@@ -91,7 +96,9 @@ export function ApplyProtocolDialog({
           </DialogDescription>
         </DialogHeader>
 
-        {students.length === 0 ? (
+        {empty ? (
+          <p className="rounded-lg bg-muted p-3 text-sm">{emptySourceMessage(type)}</p>
+        ) : students.length === 0 ? (
           <p className="text-sm text-muted-foreground">Você ainda não tem alunos no seu time.</p>
         ) : (
           <div className="flex flex-col gap-4">
@@ -145,7 +152,7 @@ export function ApplyProtocolDialog({
         )}
 
         <DialogFooter>
-          <Button onClick={handleApply} disabled={pending || selected.size === 0}>
+          <Button onClick={handleApply} disabled={empty || pending || selected.size === 0}>
             {pending
               ? "Atribuindo..."
               : `Atribuir${selected.size ? ` a ${selected.size} ${selected.size === 1 ? "aluno" : "alunos"}` : ""}`}

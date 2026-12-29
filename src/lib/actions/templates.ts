@@ -6,6 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 import { getProfile, getSessionUserId } from "@/lib/auth/session";
 import { addDays, isIsoDate, todayBR } from "@/lib/dates";
 import { revalidateModule } from "@/lib/actions/revalidate";
+import { emptySourceMessage, sourceHasContent, type CountRows } from "@/lib/template-content";
 import type { ProtocolType } from "@/lib/types/database.types";
 
 const NAME_MAX = 80;
@@ -31,6 +32,12 @@ function validateEndDate(endDate: string) {
   if (endDate < today) return "A data de término não pode ser anterior a hoje.";
   if (endDate > addDays(today, 3 * 365)) return "A data de término pode ser de, no máximo, 3 anos a partir de hoje.";
   return null;
+}
+
+// Conta os dias (treino) ou as refeições (dieta) de um protocolo, sem trazer as linhas.
+function contentCounter(supabase: Awaited<ReturnType<typeof createClient>>): CountRows {
+  return (table, protocolId) =>
+    supabase.from(table).select("id", { count: "exact", head: true }).eq("protocol_id", protocolId);
 }
 
 function moduleOf(type: ProtocolType) {
@@ -172,6 +179,12 @@ export async function applyToStudents(
   }
 
   const supabase = await createClient();
+
+  // Modelo sem dias (ou sem refeições) não é atribuído: o aluno ficaria com um protocolo vazio.
+  const hasContent = await sourceHasContent(contentCounter(supabase), sourceProtocolId, type);
+  if (hasContent === null) return { error: "Não foi possível atribuir o protocolo. Tente novamente." };
+  if (!hasContent) return { error: emptySourceMessage(type) };
+
   let applied = 0;
   let failed = 0;
   for (const studentId of ids) {
@@ -223,6 +236,10 @@ export async function startFromSource(
     if (!data) return { error: "Esse aluno não tem um protocolo ativo deste tipo." };
     sourceProtocolId = data.id;
   }
+
+  const hasContent = await sourceHasContent(contentCounter(supabase), sourceProtocolId, type);
+  if (hasContent === null) return { error: "Não foi possível iniciar o protocolo. Tente novamente." };
+  if (!hasContent) return { error: emptySourceMessage(type, source.kind) };
 
   const { data, error } = await supabase.rpc("apply_protocol", {
     p_source_protocol_id: sourceProtocolId,

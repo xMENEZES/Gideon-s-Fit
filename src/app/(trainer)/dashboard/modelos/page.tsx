@@ -146,6 +146,7 @@ function TemplateSection({
                     type={template.type}
                     students={students}
                     label="Atribuir"
+                    empty={template.type === "workout" ? dayCount === 0 : mealCount === 0}
                   />
                 </div>
               </CardContent>
