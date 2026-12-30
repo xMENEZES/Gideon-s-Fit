@@ -17,14 +17,14 @@ const OPTIONS: {
     value: "trainer",
     title: "Uso profissional",
     description:
-      "Para personal trainers e nutricionistas. Monte protocolos de treino e/ou alimentação e acompanhe os alunos do seu time.",
+      "Para personal trainers e nutricionistas. Monte protocolos de treino, de alimentação ou dos dois e acompanhe os alunos do seu time.",
     icon: Dumbbell,
   },
   {
     value: "standard",
     title: "Uso pessoal",
     description:
-      "Para quem treina por conta própria. Monte seus protocolos de treino e/ou alimentação, gere um treino com o Gideon's ou entre no time de um profissional.",
+      "Para quem treina por conta própria. Monte seus protocolos de treino, de alimentação ou dos dois, gere um treino com o Gideon's ou entre no time de um profissional.",
     note: "Por segurança, o Gideon's não gera dietas. Se você já tem uma (de um nutricionista, por exemplo), pode cadastrá-la.",
     icon: User,
   },

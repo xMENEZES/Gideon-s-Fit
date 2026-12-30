@@ -98,10 +98,16 @@ type MealLog = ReturnType<typeof useMealLog>;
 
 // Botão redondo próprio (e não o Button "outline"): no tema escuro o outline força o próprio
 // fundo e borda e apagaria o preenchimento do botão marcado.
+// O botão inteiro (círculo + texto "Fiz"/"Não fiz" embaixo) é a área de toque; o círculo leva a
+// cor e o anel de foco.
+const TAP =
+  "group flex shrink-0 flex-col items-center gap-1 outline-none disabled:pointer-events-none disabled:opacity-50";
 const ROUND =
-  "inline-flex size-11 shrink-0 items-center justify-center rounded-full border-2 transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:opacity-50";
+  "inline-flex size-11 items-center justify-center rounded-full border-2 transition-colors group-focus-visible:ring-3 group-focus-visible:ring-ring/50";
+const CAPTION = "text-xs leading-none text-muted-foreground";
 
-// Dois botões redondos: ✓ (fiz) e ✕ (não fiz). Marcado = preenchido; tocar de novo desfaz.
+// Dois botões redondos: ✓ (fiz) e ✕ (não fiz), com o texto visível embaixo. Marcado = preenchido;
+// tocar de novo desfaz.
 function MealLogButtons({
   log,
   value,
@@ -114,38 +120,46 @@ function MealLogButtons({
   disabled?: boolean;
 }) {
   return (
-    <div role="group" aria-label={`Registro de ${mealName}`} className="flex items-center gap-2">
+    <div role="group" aria-label={`Registro de ${mealName}`} className="flex items-start gap-2">
       <button
         type="button"
-        className={cn(
-          ROUND,
-          value?.done === true
-            ? "border-primary-ink bg-primary text-primary-foreground"
-            : "border-border text-muted-foreground hover:border-primary-ink hover:text-primary-ink"
-        )}
+        className={TAP}
         disabled={log.pending || disabled}
         onClick={() => log.toggle(true)}
         aria-pressed={value?.done === true}
-        aria-label="Fiz"
         title={value?.done === true ? "Feita (toque para desfazer)" : "Marcar como feita"}
       >
-        <Check className="size-5" strokeWidth={3} />
+        <span
+          className={cn(
+            ROUND,
+            value?.done === true
+              ? "border-primary-ink bg-primary text-primary-foreground"
+              : "border-border text-muted-foreground group-hover:border-primary-ink group-hover:text-primary-ink"
+          )}
+        >
+          <Check className="size-5" strokeWidth={3} aria-hidden="true" />
+        </span>
+        <span className={CAPTION}>Fiz</span>
       </button>
       <button
         type="button"
-        className={cn(
-          ROUND,
-          value?.done === false
-            ? "border-destructive bg-destructive text-white"
-            : "border-border text-muted-foreground hover:border-destructive hover:text-destructive"
-        )}
+        className={TAP}
         disabled={log.pending || disabled}
         onClick={() => log.toggle(false)}
         aria-pressed={value?.done === false}
-        aria-label="Não fiz"
         title={value?.done === false ? "Não feita (toque para desfazer)" : "Marcar como não feita"}
       >
-        <X className="size-5" strokeWidth={3} />
+        <span
+          className={cn(
+            ROUND,
+            value?.done === false
+              ? "border-destructive bg-destructive text-white"
+              : "border-border text-muted-foreground group-hover:border-destructive group-hover:text-destructive"
+          )}
+        >
+          <X className="size-5" strokeWidth={3} aria-hidden="true" />
+        </span>
+        <span className={CAPTION}>Não fiz</span>
       </button>
     </div>
   );

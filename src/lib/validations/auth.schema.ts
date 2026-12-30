@@ -27,7 +27,7 @@ export const cadastroSchema = z
       .refine((value) => value === true, "Aceite os Termos de Uso e a Política de Privacidade para continuar"),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    message: "As senhas não coincidem",
+    message: "As senhas não coincidem.",
     path: ["confirmPassword"],
   });
 
@@ -45,7 +45,7 @@ export const redefinirSenhaSchema = z
     confirmPassword: z.string(),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    message: "As senhas não coincidem",
+    message: "As senhas não coincidem.",
     path: ["confirmPassword"],
   });
 
@@ -59,7 +59,7 @@ export const definirSenhaSchema = z
     confirmPassword: z.string(),
   })
   .refine((data) => data.password === data.confirmPassword, {
-    message: "As senhas não coincidem",
+    message: "As senhas não coincidem.",
     path: ["confirmPassword"],
   });
 

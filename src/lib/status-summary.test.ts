@@ -4,7 +4,12 @@ import { dietSummaryText, workoutSummaryText } from "@/lib/status-summary";
 describe("workoutSummaryText", () => {
   it("conta os dias treinados sobre os dias do protocolo", () => {
     expect(workoutSummaryText({ trainedCount: 3, range: new Array(8).fill("d") })).toBe("3 de 8 dias treinados");
-    expect(workoutSummaryText({ trainedCount: 0, range: ["2026-11-04"] })).toBe("0 de 1 dias treinados");
+  });
+
+  it("com 1 dia no período, a frase fica no singular", () => {
+    expect(workoutSummaryText({ trainedCount: 0, range: ["2026-11-04"] })).toBe("0 de 1 dia treinado");
+    expect(workoutSummaryText({ trainedCount: 1, range: ["2026-11-04"] })).toBe("1 de 1 dia treinado");
+    expect(workoutSummaryText({ trainedCount: 1, range: ["2026-11-04", "2026-11-05"] })).toBe("1 de 2 dias treinados");
   });
 
   it("sem protocolo ativo", () => {
