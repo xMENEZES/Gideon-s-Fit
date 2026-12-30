@@ -6,7 +6,7 @@ export const metadata = {
 };
 
 const CONTACT_EMAIL = "gabrielprojects97@gmail.com";
-const UPDATED_AT = "17 de dezembro de 2026";
+const UPDATED_AT = "29 de dezembro de 2026";
 
 const sections: { title: string; body: React.ReactNode }[] = [
   {
@@ -63,8 +63,8 @@ const sections: { title: string; body: React.ReactNode }[] = [
         <li>
           <strong>Chave de acesso (opcional):</strong> se você criar uma, guardamos só a parte pública
           da chave, o nome do aparelho (ex.: &quot;Android · Chrome&quot;) e as datas de criação e de
-          último uso. A digital, o rosto ou o PIN são conferidos pelo próprio aparelho e nunca chegam até
-          nós. Você pode remover a chave a qualquer momento em Configurações &gt; Conta e segurança.
+          último uso. O desbloqueio (como digital, rosto ou senha da tela) é conferido pelo próprio aparelho e
+          nunca chega até nós. Você pode remover a chave a qualquer momento em Configurações &gt; Conta e segurança.
         </li>
       </ul>
     ),

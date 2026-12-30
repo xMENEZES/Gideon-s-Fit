@@ -10,10 +10,11 @@ type DietSummaryInput = {
   expectedTotal: number;
 };
 
-// "3 de 8 dias treinados" ou "Sem protocolo ativo".
+// "3 de 8 dias treinados", "1 de 1 dia treinado" (o plural segue o total de dias) ou "Sem protocolo ativo".
 export function workoutSummaryText(workout: WorkoutSummaryInput | null): string {
   if (!workout) return "Sem protocolo ativo";
-  return `${workout.trainedCount} de ${workout.range.length} dias treinados`;
+  const total = workout.range.length;
+  return `${workout.trainedCount} de ${total} ${total === 1 ? "dia treinado" : "dias treinados"}`;
 }
 
 // "75% (9 de 12 refeições)", "Em andamento (1º dia)", "Sem refeições cadastradas" ou "Sem protocolo ativo".
