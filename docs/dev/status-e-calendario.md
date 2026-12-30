@@ -18,7 +18,7 @@ A aba **Status** mostra como a pessoa está cumprindo o protocolo: um calendári
 
 ## Resumo nos cards do profissional
 
-Cada card de "Alunos" mostra "Treino: X de Y dias treinados" e "Dieta: N% (feitas de previstas)". O resumo carrega em segundo plano (Suspense), para os nomes aparecerem sem esperar, e todos os cards compartilham **uma única consulta** para o time inteiro (`getTeamStatusSummaries`, com cache por requisição). A tela "Status do time" separada foi removida; `/dashboard/status` redireciona para `/dashboard`.
+Cada card de "Alunos" mostra "Treino: X de Y dias treinados" ("1 de 1 dia treinado" quando o período tem 1 dia) e "Dieta: N% (feitas de previstas)". O resumo carrega em segundo plano (Suspense), para os nomes aparecerem sem esperar, e todos os cards compartilham **uma única consulta** para o time inteiro (`getTeamStatusSummaries`, com cache por requisição). A tela "Status do time" separada foi removida; `/dashboard/status` redireciona para `/dashboard`.
 
 ## Onde está
 
