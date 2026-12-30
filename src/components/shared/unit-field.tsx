@@ -46,7 +46,7 @@ export function UnitField({
     <div className="flex flex-col gap-2">
       <Select value={selected} onValueChange={handleSelect} items={ITEMS}>
         <SelectTrigger id={id} className="h-9 w-full" aria-invalid={invalid}>
-          <SelectValue placeholder="Escolha a unidade" />
+          <SelectValue placeholder="Unidade" />
         </SelectTrigger>
         <SelectContent alignItemWithTrigger={false}>
           {ITEMS.map((item) => (
