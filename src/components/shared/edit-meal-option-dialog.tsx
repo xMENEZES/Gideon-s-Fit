@@ -72,7 +72,7 @@ export function EditMealOptionDialog({
         <DialogHeader>
           <DialogTitle>Editar opção da refeição</DialogTitle>
         </DialogHeader>
-        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
+        <form noValidate onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
             <Label htmlFor="label">Nome da opção</Label>
             <Input id="label" {...register("label")} />

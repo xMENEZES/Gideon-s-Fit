@@ -53,7 +53,7 @@ export function InviteTrainerDialog() {
             O profissional receberá um e-mail para definir nome e senha e acessar a conta.
           </DialogDescription>
         </DialogHeader>
-        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
+        <form noValidate onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
             <Label htmlFor="email">E-mail</Label>
             <Input id="email" type="email" {...register("email")} />

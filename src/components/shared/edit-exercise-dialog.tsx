@@ -136,7 +136,7 @@ export function EditExerciseDialog({
             {exercise.kind === "cardio" ? "Editar exercício de cardio" : "Editar exercício"}
           </DialogTitle>
         </DialogHeader>
-        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
+        <form noValidate onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
           <ExerciseFormFields
             kind={exercise.kind}
             register={register}

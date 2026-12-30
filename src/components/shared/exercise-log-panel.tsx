@@ -210,6 +210,7 @@ export function StrengthLogPanel({
     const multi = rows.length > 1;
     return (
       <form
+        noValidate
         ref={formRef}
         onSubmit={submit}
         aria-label={editing ? "Editar registro de hoje" : "Registrar carga"}
@@ -466,6 +467,7 @@ export function CardioLogPanel({
   if (open) {
     return (
       <form
+        noValidate
         ref={formRef}
         onSubmit={handleSubmit(onSubmit)}
         aria-label="Registrar sessão de cardio"

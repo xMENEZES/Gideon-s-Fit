@@ -71,7 +71,7 @@ export default function DefinirSenhaPage() {
           Informe seu nome e crie uma senha para acessar seus protocolos de treino e dieta.
         </CardDescription>
       </CardHeader>
-      <form onSubmit={handleSubmit(onSubmit)}>
+      <form noValidate onSubmit={handleSubmit(onSubmit)}>
         <CardContent className="flex flex-col gap-4">
           {serverError && (
             <Alert variant="destructive">

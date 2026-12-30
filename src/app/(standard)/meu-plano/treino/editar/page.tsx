@@ -21,6 +21,9 @@ export default async function MeuTreinoEditarPage() {
 
   const supabase = await createClient();
   const { protocol, days, failed } = await loadActiveWorkout(supabase, studentId);
+  // Treino vazio (sem protocolo, ou com protocolo e sem dias): o bloco "Como você quer começar?" aparece
+  // e o topo esconde os botões que ele já oferece.
+  const showStart = !protocol || (!failed && !days?.length);
 
   return (
     <div className="flex flex-col gap-4">
@@ -34,16 +37,19 @@ export default async function MeuTreinoEditarPage() {
         historyHref="/meu-plano/treino/historico"
         statusHref="/meu-plano/status"
         editable
-        extraActions={<GenerateWorkoutButton />}
+        extraActions={showStart ? null : <GenerateWorkoutButton />}
+        startOptionsShown={showStart}
       />
 
       {!protocol ? (
         <WorkoutStartOptions studentId={studentId} ownPlan protocolId={null} />
       ) : (
         <>
-          <div className="flex justify-end">
-            <AddWorkoutDayDialog studentId={studentId} protocolId={protocol.id} />
-          </div>
+          {!showStart && (
+            <div className="flex justify-end">
+              <AddWorkoutDayDialog studentId={studentId} protocolId={protocol.id} />
+            </div>
+          )}
 
           {failed ? (
             <p className="py-12 text-center text-muted-foreground">

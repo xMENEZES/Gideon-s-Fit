@@ -29,6 +29,7 @@ export function ProtocolHeader({
   templates,
   sourceStudents,
   extraActions,
+  startOptionsShown = false,
 }: {
   studentId: string;
   type: ProtocolType;
@@ -39,8 +40,14 @@ export function ProtocolHeader({
   templates?: SourceOption[];
   sourceStudents?: SourceOption[];
   extraActions?: React.ReactNode;
+  // A página mostra o bloco "Como você quer começar?" (treino ou dieta vazios): o topo esconde o que
+  // o bloco já oferece (Importar e, sem protocolo, o "Novo protocolo"), para não repetir as ações.
+  startOptionsShown?: boolean;
 }) {
   const remaining = protocol ? daysRemaining(protocol.end_date) : null;
+  const showImport = type === "workout" && !startOptionsShown;
+  const showStart = !(startOptionsShown && !protocol);
+  const hasActions = Boolean(extraActions) || showImport || showStart;
 
   return (
     <div className="flex flex-col gap-3 rounded-lg border border-border bg-card p-4">
@@ -87,19 +94,21 @@ export function ProtocolHeader({
               </Link>
             )}
           </div>
-          {editable && (
+          {editable && hasActions && (
             // No celular os botões ficam empilhados (Novo protocolo em cima) e ocupam a
             // largura toda; em telas maiores ficam lado a lado.
             <div className="flex flex-col-reverse gap-2 sm:flex-row sm:items-center sm:gap-3">
               {extraActions}
-              {type === "workout" && <ImportWorkoutDialog studentId={studentId} hasActiveProtocol={!!protocol} />}
-              <StartProtocolDialog
-                studentId={studentId}
-                type={type}
-                hasActiveProtocol={!!protocol}
-                templates={templates}
-                sourceStudents={sourceStudents}
-              />
+              {showImport && <ImportWorkoutDialog studentId={studentId} hasActiveProtocol={!!protocol} />}
+              {showStart && (
+                <StartProtocolDialog
+                  studentId={studentId}
+                  type={type}
+                  hasActiveProtocol={!!protocol}
+                  templates={templates}
+                  sourceStudents={sourceStudents}
+                />
+              )}
             </div>
           )}
         </div>

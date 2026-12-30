@@ -19,14 +19,14 @@ export const exerciseSchema = z
     name: z.string().max(120, "No máximo 120 caracteres"),
     sets: z.preprocess(
       emptyToUndefined,
-      z.coerce.number().int().min(1, "Mínimo 1 série").max(50).optional()
+      z.coerce.number().int("Informe um número inteiro").min(1, "Mínimo 1 série").max(50, "Máximo 50 séries").optional()
     ),
     reps: z.string().trim().max(40, "No máximo 40 caracteres").optional(),
     restSeconds: z.preprocess(
       emptyToUndefined,
       z.coerce
         .number()
-        .int()
+        .int("Informe um número inteiro de segundos")
         .min(5, "Mínimo 5 segundos")
         .max(3600, "Máximo 3600 segundos (60 minutos)")
         .optional()
@@ -41,7 +41,7 @@ export const exerciseSchema = z
       emptyToUndefined,
       z.coerce
         .number()
-        .int()
+        .int("Informe um número inteiro de minutos")
         .min(1, "Mínimo 1 minuto")
         .max(1440, "Máximo 1440 minutos (24 horas)")
         .optional()
@@ -141,7 +141,7 @@ export const cardioLogSchema = z
       emptyToUndefined,
       z.coerce
         .number()
-        .int()
+        .int("Informe um número inteiro de minutos")
         .min(1, "Mínimo 1 minuto")
         .max(1440, "Máximo 1440 minutos (24 horas)")
         .optional()

@@ -20,6 +20,9 @@ export default async function TreinoPage({
     loadActiveWorkout(supabase, studentId),
     loadProtocolSources(supabase, studentId, "workout"),
   ]);
+  // Treino vazio (sem protocolo, ou com protocolo e sem dias): o bloco "Como você quer começar?" aparece
+  // e o topo esconde os botões que ele já oferece.
+  const showStart = !protocol || (!failed && !days?.length);
 
   return (
     <div className="flex flex-col gap-4">
@@ -33,6 +36,7 @@ export default async function TreinoPage({
         templates={sources.templates}
         sourceStudents={sources.sourceStudents}
         extraActions={protocol ? <SaveAsTemplateDialog protocolId={protocol.id} /> : null}
+        startOptionsShown={showStart}
       />
 
       {!protocol ? (
@@ -45,9 +49,11 @@ export default async function TreinoPage({
         />
       ) : (
         <>
-          <div className="flex justify-end">
-            <AddWorkoutDayDialog studentId={studentId} protocolId={protocol.id} />
-          </div>
+          {!showStart && (
+            <div className="flex justify-end">
+              <AddWorkoutDayDialog studentId={studentId} protocolId={protocol.id} />
+            </div>
+          )}
 
           {failed ? (
             <p className="py-12 text-center text-muted-foreground">
