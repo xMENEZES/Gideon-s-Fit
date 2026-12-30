@@ -22,8 +22,8 @@ const noSubscription = () => () => {};
 const dateFormat = new Intl.DateTimeFormat("pt-BR", { dateStyle: "short", timeZone: "America/Sao_Paulo" });
 const formatDate = (iso?: string) => (iso ? dateFormat.format(new Date(iso)) : null);
 
-// Configurações > Conta e segurança: criar, ver e remover chaves de acesso (entrar com a digital, o
-// rosto ou o PIN do aparelho). Criar exige login recente (src/lib/passkey.ts). Veja
+// Configurações > Conta e segurança: criar, ver e remover chaves de acesso (entrar com o desbloqueio
+// do aparelho; o método, como digital, rosto ou PIN, é o que o aparelho aceitar). Criar exige login recente (src/lib/passkey.ts). Veja
 // docs/dev/chave-de-acesso.md.
 export function PasskeysCard() {
   const supported = useSyncExternalStore(noSubscription, passkeySupported, () => false);
@@ -87,7 +87,7 @@ export function PasskeysCard() {
       <CardHeader>
         <CardTitle>Chaves de acesso</CardTitle>
         <CardDescription>
-          Entre com a digital, o rosto ou o PIN do aparelho, sem digitar senha. A biometria não sai do aparelho.
+          Entre com o mesmo desbloqueio do seu aparelho, sem digitar senha. Esse desbloqueio não sai do aparelho.
         </CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">

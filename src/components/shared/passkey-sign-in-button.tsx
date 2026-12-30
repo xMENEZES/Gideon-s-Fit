@@ -108,6 +108,9 @@ export function PasskeySignInButton({ lastUsed = false, className }: { lastUsed?
           {status === "waiting" ? "Verificando..." : status === "signing" ? "Entrando..." : "Entrar com chave de acesso"}
         </Button>
       </div>
+      {/* Quem confere a pessoa é o aparelho (digital, rosto, PIN, padrão...), conforme o que estiver
+          configurado e for aceito nele; por isso o texto não promete um método específico. */}
+      <p className="text-center text-xs text-muted-foreground">Use o mesmo desbloqueio do seu aparelho, sem digitar senha</p>
       <TurnstileWidget captcha={widgetCaptcha} />
       {error && (
         <p role="alert" className="text-center text-sm text-destructive">
