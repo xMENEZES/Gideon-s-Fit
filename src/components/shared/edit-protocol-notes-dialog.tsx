@@ -70,7 +70,7 @@ export function EditProtocolNotesDialog({
         <DialogHeader>
           <DialogTitle>Observações gerais do protocolo</DialogTitle>
         </DialogHeader>
-        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
+        <form noValidate onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
             <Label htmlFor="notes">Observações</Label>
             <Textarea

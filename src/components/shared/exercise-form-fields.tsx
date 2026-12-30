@@ -141,7 +141,7 @@ export function ExerciseFormFields({
         <Input
           id="category"
           list={CATEGORY_DATALIST_ID}
-          placeholder="Ex.: Resistência, Funcional, Mobilidade"
+          placeholder="Ex.: Funcional, Mobilidade"
           maxLength={CATEGORY_MAX}
           autoComplete="off"
           {...register("category")}

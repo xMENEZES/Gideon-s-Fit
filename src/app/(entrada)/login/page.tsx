@@ -145,7 +145,7 @@ export default function LoginPage() {
 
           {emailOpen && (
             <Card id="login-email-form">
-              <form onSubmit={handleSubmit(onSubmit)}>
+              <form noValidate onSubmit={handleSubmit(onSubmit)}>
                 <CardContent className="flex flex-col gap-4">
                   {serverError && (
                     <Alert variant="destructive">

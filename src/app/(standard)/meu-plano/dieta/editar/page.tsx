@@ -5,6 +5,7 @@ import { AddMealDialog } from "@/components/shared/add-meal-dialog";
 import { DietDayTracker } from "@/components/shared/diet-day-tracker";
 import { addDays, todayBR } from "@/lib/dates";
 import { ProtocolHeader } from "@/components/shared/protocol-header";
+import { DietStartOptions } from "@/components/shared/diet-start-options";
 import { BackToTodayLink } from "@/components/shared/back-to-today-link";
 import { hasDietContent } from "@/lib/today";
 
@@ -25,6 +26,9 @@ export default async function MinhaDietaEditarPage() {
     from: addDays(today, -3),
     to: today,
   });
+  // Dieta vazia (sem protocolo, ou com protocolo e sem refeições): o bloco "Como você quer começar?"
+  // aparece e o topo esconde os botões que ele já oferece.
+  const showStart = !protocol || (!failed && !meals?.length);
 
   return (
     <div className="flex flex-col gap-4">
@@ -38,26 +42,25 @@ export default async function MinhaDietaEditarPage() {
         historyHref="/meu-plano/dieta/historico"
         statusHref="/meu-plano/status"
         editable
+        startOptionsShown={showStart}
       />
 
       {!protocol ? (
-        <p className="py-12 text-center text-muted-foreground">
-          Nenhum protocolo alimentar ativo. Toque em &quot;Novo protocolo&quot; para começar.
-        </p>
+        <DietStartOptions studentId={studentId} ownPlan protocolId={null} />
       ) : (
         <>
-          <div className="flex justify-end">
-            <AddMealDialog studentId={studentId} protocolId={protocol.id} />
-          </div>
+          {!showStart && (
+            <div className="flex justify-end">
+              <AddMealDialog studentId={studentId} protocolId={protocol.id} />
+            </div>
+          )}
 
           {failed ? (
             <p className="py-12 text-center text-muted-foreground">
               Não foi possível carregar as refeições. Atualize a página para tentar de novo.
             </p>
           ) : !meals?.length ? (
-            <p className="py-12 text-center text-muted-foreground">
-              Nenhuma refeição cadastrada ainda.
-            </p>
+            <DietStartOptions studentId={studentId} ownPlan protocolId={protocol.id} />
           ) : (
             <DietDayTracker
               meals={meals}

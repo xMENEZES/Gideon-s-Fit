@@ -6,7 +6,7 @@ export const metadata = {
 };
 
 const CONTACT_EMAIL = "gabrielprojects97@gmail.com";
-const UPDATED_AT = "17 de dezembro de 2026";
+const UPDATED_AT = "29 de dezembro de 2026";
 
 const link = "text-primary-ink underline";
 
@@ -30,8 +30,8 @@ const sections: { title: string; body: React.ReactNode }[] = [
     body: (
       <ul className="list-disc space-y-1 pl-5">
         <li>
-          Você pode entrar com sua conta Google, com e-mail e senha ou com uma chave de acesso (digital, rosto ou
-          PIN do aparelho) criada em Configurações &gt; Conta e segurança. As informações da conta devem ser verdadeiras e
+          Você pode entrar com sua conta Google, com e-mail e senha ou com uma chave de acesso (o mesmo
+          desbloqueio do aparelho, como digital, rosto ou senha da tela, conforme o aparelho aceitar) criada em Configurações &gt; Conta e segurança. As informações da conta devem ser verdadeiras e
           mantidas atualizadas.
         </li>
         <li>

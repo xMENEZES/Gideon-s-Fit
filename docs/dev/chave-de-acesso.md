@@ -2,7 +2,7 @@
 
 ## O que é
 
-Entrar com a digital, o rosto ou o PIN do aparelho, sem digitar senha. O aparelho guarda a chave privada; o Supabase guarda só a parte pública. Não há senha para vazar nem para digitar em página falsa. É opcional: e-mail e Google continuam valendo.
+Entrar com o desbloqueio do aparelho, sem digitar senha. O app não escolhe o método: o aparelho confere a pessoa com o que estiver configurado e for aceito para chave de acesso (no Android, digital ou PIN/padrão/senha da tela, e o rosto só onde o sistema o considera seguro; no iPhone, Face ID, Touch ID ou código; no Windows, o Windows Hello). Por isso os textos do app falam em "o mesmo desbloqueio do seu aparelho", sem prometer um método. O aparelho guarda a chave privada; o Supabase guarda só a parte pública. Não há senha para vazar nem para digitar em página falsa. É opcional: e-mail e Google continuam valendo.
 
 ## Regras
 

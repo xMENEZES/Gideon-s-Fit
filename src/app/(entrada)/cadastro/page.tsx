@@ -156,7 +156,7 @@ export default function CadastroPage() {
 
       {emailOpen && (
         <Card id="cadastro-email-form">
-          <form onSubmit={handleSubmit(onSubmit)}>
+          <form noValidate onSubmit={handleSubmit(onSubmit)}>
             <CardContent className="flex flex-col gap-4">
               <div className="flex flex-col gap-2">
                 <Label htmlFor="fullName">Nome completo</Label>

@@ -72,7 +72,7 @@ export function EditWorkoutDayDialog({
         <DialogHeader>
           <DialogTitle>Editar dia de treino</DialogTitle>
         </DialogHeader>
-        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
+        <form noValidate onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
             <Label htmlFor="name">Nome</Label>
             <Input id="name" {...register("name")} />

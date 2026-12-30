@@ -6,7 +6,8 @@ import { ImportWorkoutDialog } from "@/components/shared/import-workout-dialog";
 import { StartProtocolDialog, type SourceOption } from "@/components/shared/start-protocol-dialog";
 import { AddWorkoutDayDialog } from "@/components/shared/add-workout-day-dialog";
 
-function Option({
+// Uma forma de começar (ícone, título, descrição e o botão). Usada também na dieta vazia.
+export function StartOption({
   icon,
   title,
   description,
@@ -36,6 +37,8 @@ function Option({
 // No plano próprio são três (gerar, importar, montar do zero); no aluno do profissional, duas
 // (o gerador é só para o plano próprio). Com protocolo criado mas sem nenhum dia, "montar do zero"
 // abre o "Novo dia de treino"; sem protocolo, o "Novo protocolo" (que também usa modelos).
+// Enquanto este bloco aparece, a página esconde os botões repetidos do topo (ProtocolHeader
+// com `startOptionsShown` e o "Novo dia" acima da lista).
 export function WorkoutStartOptions({
   studentId,
   ownPlan,
@@ -66,24 +69,24 @@ export function WorkoutStartOptions({
       </div>
 
       {ownPlan && (
-        <Option
+        <StartOption
           icon={<Sparkles />}
           title="Gerar um treino para mim"
           description="Responda a algumas perguntas e receba uma sugestão pronta, que você pode editar depois."
         >
           <GenerateWorkoutButton variant="default" />
-        </Option>
+        </StartOption>
       )}
 
-      <Option
+      <StartOption
         icon={<FileSpreadsheet />}
         title="Importar uma planilha"
         description="Já tem o treino no Excel ou no Google Planilhas? Baixe o modelo do Gideon's, preencha e envie."
       >
         <ImportWorkoutDialog studentId={studentId} hasActiveProtocol={!!protocolId} />
-      </Option>
+      </StartOption>
 
-      <Option
+      <StartOption
         icon={<PencilLine />}
         title="Montar do zero"
         description={
@@ -105,7 +108,7 @@ export function WorkoutStartOptions({
             sourceStudents={sourceStudents}
           />
         )}
-      </Option>
+      </StartOption>
     </section>
   );
 }
