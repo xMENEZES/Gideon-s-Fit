@@ -25,7 +25,8 @@ function daysInMonth(year: number, month: number) {
 }
 
 // Substitui <input type="date">: o seletor nativo do Android aparece cortado dentro
-// do app instalado. Valor no formato "YYYY-MM-DD".
+// do app instalado. Valor no formato "YYYY-MM-DD". Dia e ano têm largura fixa (o ano com folga para
+// a seta do seletor no iPhone, que cortava "202…" em 375 px); quem encolhe é o mês.
 export function DateField({
   value,
   onChange,
@@ -56,7 +57,7 @@ export function DateField({
     <div className={cn("flex items-center gap-1.5", className)}>
       <select
         aria-label={`${label}: dia`}
-        className={cn(selectClass, "w-16")}
+        className={cn(selectClass, "w-16 shrink-0")}
         value={day}
         onChange={(e) => update(year, month, Number(e.target.value))}
       >
@@ -68,7 +69,7 @@ export function DateField({
       </select>
       <select
         aria-label={`${label}: mês`}
-        className={cn(selectClass, "flex-1")}
+        className={cn(selectClass, "min-w-0 flex-1")}
         value={month}
         onChange={(e) => update(year, Number(e.target.value), day)}
       >
@@ -80,7 +81,7 @@ export function DateField({
       </select>
       <select
         aria-label={`${label}: ano`}
-        className={cn(selectClass, "w-[4.5rem]")}
+        className={cn(selectClass, "w-20 shrink-0")}
         value={year}
         onChange={(e) => update(Number(e.target.value), month, day)}
       >
