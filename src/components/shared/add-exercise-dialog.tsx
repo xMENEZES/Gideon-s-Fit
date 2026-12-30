@@ -99,7 +99,7 @@ export function AddExerciseDialog({
         <DialogHeader>
           <DialogTitle>Novo exercício</DialogTitle>
         </DialogHeader>
-        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
+        <form noValidate onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
           <div className="grid grid-cols-2 gap-2" role="group" aria-label="Tipo de exercício">
             {KINDS.map((item) => (
               <Button

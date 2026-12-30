@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { deleteMyAccount } from "@/lib/actions/account";
 import { signOutForAccountDeletion } from "@/lib/actions/auth";
 import { RECENT_LOGIN_MINUTES } from "@/lib/session-policy";
+import { ACCOUNT_DELETED_KEY } from "@/lib/account-deleted";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -32,7 +33,12 @@ export function DeleteAccountForm({ email }: { email: string }) {
       toast.error(result.error);
       return;
     }
-    toast.success("Conta excluída.");
+    // O aviso aparece na tela inicial (a troca de página apagaria um aviso mostrado aqui).
+    try {
+      sessionStorage.setItem(ACCOUNT_DELETED_KEY, "1");
+    } catch {
+      // Sem acesso ao armazenamento: segue para a tela inicial sem o aviso.
+    }
     window.location.href = "/";
   }
 

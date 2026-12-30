@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Check, User, Users, type LucideIcon } from "lucide-react";
 import { BrandMark } from "@/components/shared/brand-mark";
+import { AccountDeletedNotice } from "@/components/shared/account-deleted-notice";
 import { Button } from "@/components/ui/button";
 
 // Página de divulgação (quem abre o app sem login). Mostra em dois cartões o que cada uso oferece,
@@ -22,6 +23,7 @@ const USES: { icon: LucideIcon; title: string; items: string[] }[] = [
 export default function Home() {
   return (
     <div className="flex min-h-dvh flex-1 flex-col bg-background px-6 py-5 sm:py-8 short:py-3">
+      <AccountDeletedNotice />
       <div className="mx-auto flex w-full max-w-md flex-1 flex-col gap-8 md:max-w-3xl short:gap-4">
         <header className="flex items-center gap-2.5">
           <BrandMark className="h-7 w-auto text-brand sm:h-8" />

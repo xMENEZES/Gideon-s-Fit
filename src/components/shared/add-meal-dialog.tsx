@@ -56,7 +56,7 @@ export function AddMealDialog({
         <DialogHeader>
           <DialogTitle>Nova refeição</DialogTitle>
         </DialogHeader>
-        <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
+        <form noValidate onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
             <Label htmlFor="name">Nome</Label>
             <Input id="name" placeholder="Café da manhã" {...register("name")} />

@@ -7,7 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { createClient } from "@/lib/supabase/client";
 import { esqueciSenhaSchema, type EsqueciSenhaInput } from "@/lib/validations/auth.schema";
 import { TurnstileWidget, useCaptcha } from "@/components/shared/turnstile-widget";
-import { CAPTCHA_MESSAGE } from "@/lib/auth-errors";
+import { CAPTCHA_MESSAGE, EMAIL_LIMIT_MESSAGE } from "@/lib/auth-errors";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -44,9 +44,11 @@ export default function EsqueciSenhaPage() {
       setServerError(
         error.code === "captcha_failed"
           ? CAPTCHA_MESSAGE
-          : error.status === 429
-            ? "Muitos pedidos seguidos. Aguarde alguns minutos e tente novamente."
-            : "Não foi possível enviar o e-mail agora. Tente novamente."
+          : error.code === "over_email_send_rate_limit"
+            ? EMAIL_LIMIT_MESSAGE
+            : error.status === 429
+              ? "Muitos pedidos seguidos. Aguarde alguns minutos e tente novamente."
+              : "Não foi possível enviar o e-mail agora. Tente novamente."
       );
       return;
     }
@@ -77,7 +79,7 @@ export default function EsqueciSenhaPage() {
         <CardTitle>Esqueci minha senha</CardTitle>
         <CardDescription>Informe seu e-mail para receber o link de redefinição.</CardDescription>
       </CardHeader>
-      <form onSubmit={handleSubmit(onSubmit)}>
+      <form noValidate onSubmit={handleSubmit(onSubmit)}>
         <CardContent className="flex flex-col gap-4">
           {serverError && (
             <Alert variant="destructive">
